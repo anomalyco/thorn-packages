@@ -1,12 +1,13 @@
 const native = thorn.import("../lib/native.js")
+const release = thorn.import("../lib/version.js")
+
+const version = release(thorn.version, "3.13.5")
 
 export default native({
   name: "python",
+  version,
   libraries: ["libsqlite3.so.0","libssl.so.3","libcrypto.so.3","libbz2.so.1.0","libffi.so.8","liblzma.so.5","libncursesw.so.6","libpanelw.so.6","libreadline.so.8","libz.so.1"],
-  source: {
-    url: "https://www.python.org/ftp/python/3.13.5/Python-3.13.5.tar.xz",
-    sha256: "93e583f243454e6e9e4588ca2c2662206ad961659863277afcdb96801647d640",
-  },
+  source: `https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz`,
   script: `
     ./configure --prefix="$out" --without-ensurepip
     make -j8

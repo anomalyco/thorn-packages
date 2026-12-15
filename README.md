@@ -1,57 +1,46 @@
 # thorn-packages
 
-The default package registry for Thorn. This repository supplies names, release records and recipes. It does not build packages on every update. The current catalog targets Linux x86-64.
+Thorn's default recipes. Each directory names a package. One file can build a whole version line. Adding a patch upstream does not require a commit here.
 
 ```sh
-thorn versions node
-thorn shell node@22.14.0
-thorn run node@22 -- node --version
+thorn shell postgres@17.6
+thorn run node@22.13.0 -- node --version
 ```
 
-Check this repository out next to `thorn`, or set `THORN_REGISTRY` to the absolute checkout path. `thorn.import("node@22.14.0")` returns a package regardless of who maintains the recipe.
+Check this repository out next to `thorn`, or set `THORN_REGISTRY` to the absolute checkout path. The current recipes target Linux x86-64.
 
-## Add a release
+## Resolution
 
-Each package has `releases.json`. Add a literal key for each **software** release. Do not make a branch per version. `aliases.latest` is the default selection, not a claim that a release is the newest upstream. Major and minor prefixes select the highest stable matching numeric release. A full version must exist.
+For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/thorn.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. The short `postgres@17` uses the recipe's default; no upstream version search happens.
+
+An exact version is never silently replaced. A missing archive or checksum fails. Bare names and `@latest` use `thorn.js` or, in its absence, the highest numeric recipe's default. `@lts` requires an explicit alias. `thorn versions NAME` lists recipe selectors, not all upstream releases.
+
+Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Shared JS helpers go in `lib/`.
+
+## Optional delegation
+
+If the upstream project maintains a root `thorn.js`, add routing rules only to that package's `delegate.json`. For instance, to leave local recipes for version 1 and hand version 2 to upstream:
 
 ```json
 {
-  "aliases": { "latest": "1.2.3" },
-  "releases": {
-    "1.2.3": {}
-  }
+  "2.*": "github.com/example/widget@tag:v{version}",
+  "2": "github.com/example/widget@tag:v2",
+  "latest": "github.com/example/widget@tag:latest"
 }
 ```
 
-For 1.2.3 Thorn looks for `1.2.3.js`, then `1.2.js`, `1.js` and `thorn.js`. Use `thorn.version` in that module. Keep private helper functions in the package directory or `../lib`. A `sha256` on a release can pin the default archive used by a recipe. For example, Node metadata comes from the upstream [release index](https://nodejs.org/dist/index.json) and each release's `SHASUMS256.txt`. Version coverage is explicit; there is no automatic version discovery.
+Only include rules matching the project's real refs. `2.*` applies to dotted versions like `2.4.1`; it doesn't match `2` itself. `*` matches numeric requests. Aliases require their own rule. Targets may specify a tag, branch or full commit. Literal `{version}` is replaced with the requested selector. The consuming lock pins the actual Git commit.
 
-The registry has no shared `thorn.lock`. Projects lock concrete selections. Keep recipes and helper history available. Do not delete the old recipe files at handoff.
-
-## Hand a package to its upstream project
-
-Suppose `widget` already has releases here. The upstream project commits `thorn.js` at its root and a `thorn.lock` for its external inputs. It can build its own source with `source: "."`. After confirming the owner, make one reviewable edit:
+Resolution tries the most specific match first. At each level a local recipe beats a rule of equal specificity: `2.4.1.js` beats the `2.4.1` rule; `2.4.js` beats `2.4.*`. Remove the corresponding local recipe if handing that whole line to upstream. A project with an existing lock keeps the old selection until an update.
 
 ```sh
-./registry delegate widget github.com/example/widget
-```
-
-This records the repository allowed to supply **new** releases. No published entry is redirected. For the first upstream release:
-
-```sh
-./registry release widget 2.0.0 --latest
-```
-
-The command defaults to the tag `v2.0.0`. Supply another tag or a full commit as an optional third argument, e.g. `./registry release widget 1.9.1 maintenance-1.9.1` for a backfill. The command fetches only the configured repository, checks for a regular `thorn.js` without executing it, and writes its full commit into the release record. `--latest` moves the default alias. Reusing an existing version is rejected.
-
-```sh
-./registry check HEAD
+./registry delegate widget '2.*' 'github.com/example/widget@tag:v{version}'
+./registry check
 git diff
 ```
 
-Submit the change for review. The CLI edits a checkout; it does not grant GitHub permissions or publish by itself. Owners can submit changes via pull requests without write access to other packages. Validate repository ownership at review. CI checks the index against its base and rejects deleted or modified historical release records. Never treat a package handoff as authority to sign arbitrary cache entries or alter past releases.
+The command edits the checkout for review. It does not grant repository access, execute upstream code, or authorize a binary cache. Confirm ownership when reviewing a delegation change.
 
-A delegated package **name** still selects a published version. `thorn.import("github.com/example/widget@main")` explicitly selects a Git branch instead. Upstream authors should keep published commits available.
+## Current examples
 
-## Bootstrap catalog
-
-Git, PostgreSQL, Python and ripgrep use source builds. Node uses Linux x64 binaries from nodejs.org; the current Node helper installs an archive, not a source checkout. These recipes are a development baseline with explicit tool and platform assumptions.
+Git, Python, PostgreSQL and ripgrep use source builds. Node installs upstream Linux x64 archives. Feature sets and toolchain assumptions are for the initial Arch Linux development environment.
