@@ -1,3 +1,11 @@
+const gcc = thorn.import("gcc")
+const make = thorn.import("make")
+const coreutils = thorn.import("coreutils")
+const perl = thorn.import("perl")
+const bison = thorn.import("bison")
+const flex = thorn.import("flex")
+const m4 = thorn.import("m4")
+
 const version = thorn.version
 const url = `https://ftp.postgresql.org/pub/source/v${version}/postgresql-${version}.tar.bz2`
 
@@ -5,10 +13,10 @@ export default thorn.build({
   name: "postgres",
   version,
   source: { url, checksums: `${url}.sha256` },
-  tools: ["sdk"],
+  tools: [gcc, make, coreutils, perl, bison, flex, m4],
   script: `
     mkdir -p "$out/lib/runtime"
-    cp -L /usr/lib/libz.so.1 "$out/lib/runtime/"
+    cp -L /usr/lib/x86_64-linux-gnu/libz.so.* "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
     ./configure --prefix="$out" --without-icu --without-readline

@@ -1,0 +1,11 @@
+const m4 = thorn.import("m4")
+
+export default thorn.unpack({
+  name: "bison",
+  version: "3.8.2",
+  sysroot: true,
+  requires: [m4],
+  archives: [
+    { url: "https://deb.debian.org/debian/pool/main/b/bison/bison_3.8.2+dfsg-1+b1_amd64.deb", sha256: "a414afd7519c53bfa33415ba5b951bc8b4906877004c49723ffda50a6033c3e8", prefix: "deb" },
+  ],
+})

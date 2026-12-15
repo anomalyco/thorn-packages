@@ -1,3 +1,4 @@
+const patchelf = thorn.import("patchelf")
 const version = thorn.version
 const folder = `https://nodejs.org/dist/v${version}`
 
@@ -10,5 +11,10 @@ export default thorn.build({
     url: `${folder}/node-v${version}-linux-x64.tar.xz`,
     checksums: `${folder}/SHASUMS256.txt`,
   },
-  script: 'cp -R bin lib include share "$out/"',
+  tools: [patchelf],
+  script: `
+    cp -R bin lib include share "$out/"
+    cp -L /usr/lib/x86_64-linux-gnu/{libatomic.so.1,libgcc_s.so.1,libstdc++.so.6} "$out/lib/"
+    patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/node"
+  `,
 })

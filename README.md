@@ -53,4 +53,6 @@ The command edits the checkout for review. It does not grant repository access, 
 
 ## Current examples
 
-Git, Python, PostgreSQL and ripgrep use source builds. Node installs upstream Linux x64 archives. Feature sets and toolchain assumptions are for the initial Arch Linux development environment.
+Git, Python, PostgreSQL and ripgrep use source builds. Node installs upstream Linux x64 archives. The compiler and its dependencies are ordinary packages. Use `const gcc = thorn.import("gcc")` and `tools: [gcc]`. When a tool needs other packages to run inside a build, declare those in its `requires` array.
+
+`thorn.unpack({ name, version, archives })` bootstraps tools without running installation scripts. Every entry pins an HTTPS URL and SHA-256. By default the top directory is stripped. A named `prefix` selects a subtree, while `"deb"` selects the development files in a Debian archive. With `sysroot: true` those files are merged under the sandbox's `/usr` when used as a build tool. File collisions fail. The host needs no distro packages.
