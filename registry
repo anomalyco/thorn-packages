@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Catalog changes are reviewable edits. This never pushes, builds or executes a recipe.
+set -euo pipefail
+cd "$(dirname "$0")"
+die() { echo "registry: $*" >&2; exit 1; }
+usage() {
+  echo 'usage: ./registry delegate NAME github.com/owner/repo'
+  echo '       ./registry release NAME VERSION [TAG_OR_FULL_COMMIT] [--latest]'
+  echo '       ./registry check [BASE_COMMIT]'
+}
+valid_repo() {
+  [[ $1 =~ ^github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ && $1 != *..* ]] || die "expected github.com/owner/repo"
+}
+check() {
+  local base=$1 file prev
+  if [[ -n $base ]];then
+    git rev-parse --verify "$base^{commit}" >/dev/null
+    while read -r file; do
+      [[ -f $file ]] || die "cannot remove $file"
+    done < <(git ls-tree -r --name-only "$base" | grep -E '^[^/]+/releases.json$')
+  fi
+  for file in */releases.json;do
+    jq -e '
+      def repo: type=="string" and test("^github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$");
+      def version: test("^[A-Za-z0-9][A-Za-z0-9._+-]*$");
+      . as $root |
+      (.releases|type=="object") and
+      (.owner==null or (.owner|repo)) and
+      (.releases|to_entries | all(
+        (.key|version) and (.value|type=="object") and
+        (.value.sha256==null or (.value.sha256|test("^[0-9a-f]{64}$"))) and
+        (.value.repository==null or (.value.repository|test("^github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@commit:[0-9a-f]{40}$")))
+      )) and
+      (.aliases|to_entries|all(. as $alias | (.key|version) and ($root.releases|has($alias.key)|not) and ($root.releases|has($alias.value))))
+    ' "$file" >/dev/null || die "invalid $file"
+    if [[ -n $base ]] && git cat-file -e "$base:$file" 2>/dev/null;then
+      prev=$(git show "$base:$file")
+      jq -e --argjson old "$prev" '
+        . as $now |
+        ($old.releases|to_entries|all(. as $r|$now.releases[$r.key]==$r.value)) and
+        (.releases|to_entries|all(. as $r|($old.releases|has($r.key)) or
+          (if $now.owner then ($r.value.repository // "" | startswith($now.owner+"@commit:"))
+           else $r.value.repository==null end)))
+      ' "$file" >/dev/null || die "$file: historical release changed or new release has wrong owner"
+    fi
+  done
+}
+case ${1:-} in
+  check) check "${2:-}";exit ;;
+  delegate|release) ;;
+  *) usage; exit 2 ;;
+esac
+name=${2:?missing package}
+[[ $name =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || die 'invalid name'
+file=$name/releases.json
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+if [[ -f $file ]];then cp "$file" "$tmp/current";else echo '{"aliases":{},"releases":{}}' > "$tmp/current";fi
+case $1 in
+  delegate)
+    [[ $# == 3 ]] || die 'expected NAME and repository'
+    valid_repo "$3"
+    jq --arg owner "$3" '.owner=$owner' "$tmp/current" > "$tmp/next" ;;
+  release)
+    version=${3:?missing version}
+    [[ $version =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]] || die 'invalid version'
+    owner=$(jq -er .owner "$tmp/current") || die 'delegate this name first'
+    valid_repo "$owner"
+    jq -e --arg v "$version" '.releases|has($v)|not' "$tmp/current" >/dev/null || die "$name@$version already published"
+    shift 3
+    ref=v$version
+    if [[ $# -gt 0 && $1 != --latest ]];then ref=$1;shift;fi
+    latest=false
+    if [[ ${1:-} == --latest ]];then latest=true;shift;fi
+    [[ $# == 0 ]] || die 'unexpected release option'
+    if [[ ! $ref =~ ^[0-9a-f]{40}$ ]];then
+      ref="refs/tags/$ref"
+      git check-ref-format "$ref" || die 'invalid tag'
+    fi
+    git init -q --bare "$tmp/check"
+    git -C "$tmp/check" fetch --no-tags --depth=1 "https://$owner" "$ref"
+    sha=$(git -C "$tmp/check" rev-parse 'FETCH_HEAD^{commit}')
+    [[ $(git -C "$tmp/check" ls-tree "$sha" -- thorn.js) =~ ^100(644|755) ]] || die 'expected thorn.js at the repository root'
+    jq --arg version "$version" --arg source "$owner@commit:$sha" --argjson latest "$latest" '
+      .releases[$version]={repository:$source} |
+      if ($latest or .aliases.latest==null) then .aliases.latest=$version else . end
+    ' "$tmp/current" > "$tmp/next" ;;
+esac
+mkdir -p "$name"
+mv "$tmp/next" "$file"
+echo "updated $file; review and commit the diff"
