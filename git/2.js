@@ -19,7 +19,7 @@ export default thorn.build({
     cp -L /usr/lib/{libcom_err.so.2,libgssapi_krb5.so.2,libk5crypto.so.3,libkrb5.so.3,libkrb5support.so.0} "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
-    make -j8 prefix="$out" NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
+    make -j8 prefix="$out" NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
       CURL_CONFIG=/usr/bin/curl-config all install
   `,
 })
