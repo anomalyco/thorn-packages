@@ -11,6 +11,7 @@ validate() {
     ))' "$1" >/dev/null || die "invalid delegation: $1"
 }
 case ${1:-} in
+  index) exec node index.mjs ;;
   resolve)
     [[ $# == 2 && $2 =~ ^[A-Za-z][A-Za-z0-9_-]*$ && -f $2/resolve.js ]] || die 'expected a package with resolve.js'
     exec node --input-type=module -e '
@@ -34,5 +35,5 @@ case ${1:-} in
     chmod 644 "$tmp"
     mv "$tmp" "$file"
     echo "updated $file; review and commit the diff" ;;
-  *) echo "usage: ./registry delegate NAME '25.*' 'github.com/owner/repo@tag:v{version}' | ./registry resolve NAME | ./registry check" >&2; exit 2 ;;
+  *) echo "usage: ./registry delegate NAME '25.*' 'github.com/owner/repo@tag:v{version}' | ./registry index | ./registry resolve NAME | ./registry check" >&2; exit 2 ;;
 esac

@@ -11,9 +11,9 @@ Check this repository out next to `thorn`, or set `THORN_REGISTRY` to the absolu
 
 ## Resolution
 
-For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/thorn.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. The short `postgres@17` uses the recipe's default; no upstream version search happens.
+For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/thorn.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. When an index is available, `postgres@17` selects its newest stable 17.x release. Without it, the recipe can provide a default.
 
-An exact version is never silently replaced. A missing archive or checksum fails. Bare names and `@latest` use `thorn.js` or, in its absence, the highest numeric recipe's default. `@lts` requires an explicit alias. `thorn versions NAME` lists recipe selectors, not all upstream releases.
+An exact version is never silently replaced. A missing archive or checksum fails. `thorn versions NAME` shows indexed releases and aliases, or recipe selectors when no index exists.
 
 Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Each numbered recipe is self-contained: keep its source URL, version default, tools, libraries and commands in that file.
 
@@ -23,7 +23,7 @@ Run `./registry resolve ripgrep` with Node 22.18+ to print the index data. The o
 
 [lib.js](lib.js) provides `githubReleases("owner/repo")` for stable numeric tags with an optional leading v. It follows GitHub release pagination, fails on incomplete fetches and returns distinct versions in descending numeric order. [ripgrep/resolve.js](ripgrep/resolve.js) limits the results to versions Thorn knows how to build. A project with other naming conventions can implement its own resolver.
 
-These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Publishing and consuming a hosted index are separate steps.
+These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Run `./registry index` to generate `.index/<name>.json` snapshots. These are generated data, not version lists to maintain in source. Thorn reads them at resolution time. Do not run resolvers from an untrusted checkout.
 
 ## Optional delegation
 
