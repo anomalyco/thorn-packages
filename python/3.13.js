@@ -14,7 +14,16 @@ export default thorn.build({
     cp -L /usr/lib/{libbrotlicommon.so.1,libbrotlidec.so.1,libbrotlienc.so.1} "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
-    ./configure --prefix="$out" --without-ensurepip
+    # CPython 3.13 uses OpenSSL 3, including on Arch with 4 as the system default.
+    if test -d /usr/include/openssl-3; then
+      mkdir -p /build/openssl/lib
+      ln -s /usr/include/openssl-3 /build/openssl/include
+      ln -s /usr/lib/libcrypto.so.3 /build/openssl/lib/libcrypto.so
+      ln -s /usr/lib/libssl.so.3 /build/openssl/lib/libssl.so
+      ./configure --prefix="$out" --without-ensurepip --with-openssl=/build/openssl
+    else
+      ./configure --prefix="$out" --without-ensurepip
+    fi
     make -j8
     make install
     ln -s python3 "$out/bin/python"
