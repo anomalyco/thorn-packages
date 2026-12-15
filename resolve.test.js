@@ -31,3 +31,16 @@ test("a failed page must not publish a partial index", async t => {
       : new Response(null, { status: 403 }))
   await assert.rejects(resolve(), /HTTP 403 on page 2/)
 })
+
+test("discover new Node majors without changing recipes or moving LTS", async t => {
+  const { default: node } = await import("./node/resolve.js")
+  const files = ["linux-x64"]
+  t.mock.method(globalThis, "fetch", async () => Response.json([
+    { version: "v28.0.0-rc.1", files },
+    { version: "v27.1.0", files },
+    { version: "v26.2.0", files: ["osx-x64-tar"], lts: "Example" },
+    { version: "v26.1.0", files, lts: "Example" },
+    { version: "v25.9.0", files },
+  ]))
+  assert.deepEqual(await node(), { versions: ["27.1.0", "26.1.0", "25.9.0"], aliases: { lts: "26.1.0" } })
+})
