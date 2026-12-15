@@ -1,11 +1,13 @@
-const rust = thorn.import("../lib/rust.js")
-const release = thorn.import("../lib/version.js")
+const version = !thorn.version || thorn.version === "16" ? "16.0.0" : thorn.version
 
-const version = release(thorn.version, "16.0.0")
-
-export default rust({
+export default thorn.build({
   name: "ripgrep",
   version,
-  bin: "rg",
   source: `https://codeload.github.com/BurntSushi/ripgrep/tar.gz/refs/tags/${version}`,
+  tools: ["rust", "cc"],
+  vendor: "cargo",
+  script: `
+    cargo build --frozen --release --bin rg
+    install -Dm755 target/release/rg "$out/bin/rg"
+  `,
 })

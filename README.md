@@ -15,7 +15,7 @@ For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/th
 
 An exact version is never silently replaced. A missing archive or checksum fails. Bare names and `@latest` use `thorn.js` or, in its absence, the highest numeric recipe's default. `@lts` requires an explicit alias. `thorn versions NAME` lists recipe selectors, not all upstream releases.
 
-Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Shared JS helpers go in `lib/`.
+Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Each numbered recipe is self-contained: keep its source URL, version default, tools, libraries and commands in that file.
 
 ## Optional delegation
 

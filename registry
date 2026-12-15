@@ -13,7 +13,6 @@ validate() {
 case ${1:-} in
   check)
     for dir in */; do
-      [[ $dir != lib/ ]] || continue
       if [[ -f ${dir}delegate.json ]];then validate "${dir}delegate.json";fi
       compgen -G "${dir}*.js" >/dev/null || [[ -f ${dir}delegate.json ]] || die "no recipe or delegation under $dir"
     done ;;
