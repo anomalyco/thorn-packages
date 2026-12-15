@@ -10,8 +10,9 @@ export default thorn.build({
   },
   script: `
     mkdir -p "$out/lib/runtime"
+    cp -L /usr/lib/lib{ssl,crypto}.so.[0-9]* "$out/lib/runtime/"
     cp -L /usr/lib/{libcurl.so.4,libexpat.so.1,libz.so.1,libzstd.so.1} "$out/lib/runtime/"
-    cp -L /usr/lib/{libssl.so.3,libcrypto.so.3,libssh2.so.1,libkeyutils.so.1} "$out/lib/runtime/"
+    cp -L /usr/lib/{libssh2.so.1,libkeyutils.so.1} "$out/lib/runtime/"
     cp -L /usr/lib/{libbrotlicommon.so.1,libbrotlidec.so.1,libbrotlienc.so.1} "$out/lib/runtime/"
     cp -L /usr/lib/{libidn2.so.0,libpsl.so.5,libunistring.so.5} "$out/lib/runtime/"
     cp -L /usr/lib/{libnghttp2.so.14,libnghttp3.so.9,libngtcp2.so.16,libngtcp2_crypto_ossl.so.0} "$out/lib/runtime/"
