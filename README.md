@@ -17,7 +17,7 @@ For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/de
 
 An exact version is never silently replaced. A missing archive or checksum fails. `thorn versions NAME` shows indexed releases and aliases, or recipe selectors when no index exists.
 
-Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Each numbered recipe is self-contained: keep its source URL, version default, tools, libraries and commands in that file.
+Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Each numbered recipe is self-contained: keep its source URL, tools, libraries and commands in that file.
 
 ## Registry-only discovery
 
