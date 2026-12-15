@@ -17,6 +17,14 @@ An exact version is never silently replaced. A missing archive or checksum fails
 
 Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Each numbered recipe is self-contained: keep its source URL, version default, tools, libraries and commands in that file.
 
+## Registry-only discovery
+
+Run `./registry resolve ripgrep` with Node 22.18+ to print the index data. The optional `resolve.js` default export takes no arguments. It returns all supported releases as `{ versions, aliases? }`, with strings for ordinary releases, `{ version, recipe }` for exceptions, and optional aliases mapping names to exact versions. A consumer can filter one result for listing or selecting a version.
+
+[lib.js](lib.js) provides `githubReleases("owner/repo")` for stable numeric tags with an optional leading v. It follows GitHub release pagination, fails on incomplete fetches and returns distinct versions in descending numeric order. [ripgrep/resolve.js](ripgrep/resolve.js) limits the results to versions Thorn knows how to build. A project with other naming conventions can implement its own resolver.
+
+These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Publishing and consuming a hosted index are separate steps.
+
 ## Optional delegation
 
 If the upstream project maintains a root `thorn.js`, add routing rules only to that package's `delegate.json`. For instance, to leave local recipes for version 1 and hand version 2 to upstream:
