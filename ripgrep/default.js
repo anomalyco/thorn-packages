@@ -1,4 +1,4 @@
-const version = !thorn.version || thorn.version === "16" ? "16.0.0" : thorn.version
+const version = thorn.version
 
 export default thorn.build({
   name: "ripgrep",

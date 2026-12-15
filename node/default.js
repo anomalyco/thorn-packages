@@ -1,4 +1,4 @@
-const version = !thorn.version || thorn.version === "24" ? "24.24.0" : thorn.version
+const version = thorn.version
 const folder = `https://nodejs.org/dist/v${version}`
 
 if (thorn.platform !== "linux-amd64") throw new Error("Node currently targets Linux x64")

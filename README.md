@@ -11,7 +11,9 @@ Check this repository out next to `thorn`, or set `THORN_REGISTRY` to the absolu
 
 ## Resolution
 
-For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/thorn.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. When an index is available, `postgres@17` selects its newest stable 17.x release. Without it, the recipe can provide a default.
+Use `default.js` when the same instructions work for every release. For example, [Node](node/default.js) reads `thorn.version` for all majors, including 12 through 26. Add a numbered file only when the instructions change. The index selects exact versions for major selectors and aliases such as `node@lts`.
+
+For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/default.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. When an index is available, `postgres@17` selects its newest stable 17.x release. For a fresh source checkout, run `./registry index` before using floating selectors. The release includes the generated indexes.
 
 An exact version is never silently replaced. A missing archive or checksum fails. `thorn versions NAME` shows indexed releases and aliases, or recipe selectors when no index exists.
 

@@ -1,4 +1,4 @@
-const version = !thorn.version || thorn.version === "3.13" ? "3.13.5" : thorn.version
+const version = thorn.version
 
 export default thorn.build({
   name: "python",

@@ -1,4 +1,4 @@
-const version = !thorn.version || thorn.version === "17" ? "17.5" : thorn.version
+const version = thorn.version
 const url = `https://ftp.postgresql.org/pub/source/v${version}/postgresql-${version}.tar.bz2`
 
 export default thorn.build({

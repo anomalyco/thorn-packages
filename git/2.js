@@ -1,4 +1,4 @@
-const version = !thorn.version || thorn.version === "2" ? "2.49.0" : thorn.version
+const version = thorn.version
 
 export default thorn.build({
   name: "git",
