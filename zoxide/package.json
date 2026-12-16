@@ -1,5 +1,6 @@
 {
   "description": "Jump to directories based on how often you visit them",
   "homepage": "https://github.com/ajeetdsouza/zoxide",
-  "build": "source"
+  "build": "source",
+  "license": "MIT"
 }

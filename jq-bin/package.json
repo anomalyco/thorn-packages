@@ -1,5 +1,6 @@
 {
   "description": "Process JSON on the command line (prebuilt)",
   "homepage": "https://github.com/jqlang/jq",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT"
 }

@@ -1,5 +1,6 @@
 {
   "description": "Orchestrate OpenTofu and Terraform configurations",
   "homepage": "https://terragrunt.gruntwork.io/",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT"
 }

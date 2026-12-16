@@ -1,5 +1,6 @@
 {
   "description": "GNU awk text processing language",
   "homepage": "https://www.gnu.org/software/gawk/",
-  "build": "source"
+  "build": "source",
+  "license": "GPL-3.0-or-later"
 }

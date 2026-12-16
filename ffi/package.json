@@ -1,5 +1,6 @@
 {
   "description": "Foreign function interface library",
   "homepage": "https://sourceware.org/libffi/",
-  "build": "source"
+  "build": "source",
+  "license": "MIT"
 }

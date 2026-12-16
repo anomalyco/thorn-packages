@@ -1,5 +1,6 @@
 {
   "description": "Find files and directories by name or pattern",
   "homepage": "https://github.com/sharkdp/fd",
-  "build": "source"
+  "build": "source",
+  "license": "MIT OR Apache-2.0"
 }

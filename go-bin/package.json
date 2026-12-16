@@ -1,5 +1,6 @@
 {
   "description": "Go compiler and developer tools (prebuilt)",
   "homepage": "https://go.dev/",
-  "build": "binary"
+  "build": "binary",
+  "license": "BSD-3-Clause"
 }

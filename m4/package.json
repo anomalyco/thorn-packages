@@ -1,5 +1,6 @@
 {
   "description": "GNU macro processor",
   "homepage": "https://www.gnu.org/software/m4/",
-  "build": "source"
+  "build": "source",
+  "license": "GPL-3.0-or-later"
 }

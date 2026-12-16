@@ -1,5 +1,6 @@
 {
   "description": "Perl interpreter and standard modules",
   "homepage": "https://www.perl.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "Artistic-1.0-Perl OR GPL-1.0-or-later"
 }

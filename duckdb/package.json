@@ -1,5 +1,6 @@
 {
   "description": "Command-line shell for the DuckDB analytical database",
   "homepage": "https://duckdb.org",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT"
 }

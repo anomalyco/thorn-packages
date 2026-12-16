@@ -1,5 +1,6 @@
 {
   "description": "Interactive JavaScript shell for MongoDB",
   "homepage": "https://www.mongodb.com/docs/mongodb-shell/",
-  "build": "binary"
+  "build": "binary",
+  "license": "Apache-2.0"
 }

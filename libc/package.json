@@ -1,5 +1,6 @@
 {
   "description": "GNU C library, loader and Linux headers",
   "homepage": "https://www.gnu.org/software/libc/",
-  "build": "bootstrap"
+  "build": "bootstrap",
+  "license": "LGPL-2.1-or-later"
 }

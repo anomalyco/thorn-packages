@@ -1,5 +1,6 @@
 {
   "description": "GNU text search utilities",
   "homepage": "https://www.gnu.org/software/grep/",
-  "build": "source"
+  "build": "source",
+  "license": "GPL-3.0-or-later"
 }

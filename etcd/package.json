@@ -1,5 +1,6 @@
 {
   "description": "Distributed key-value store with etcdctl and etcdutl",
   "homepage": "https://etcd.io",
-  "build": "binary"
+  "build": "binary",
+  "license": "Apache-2.0"
 }

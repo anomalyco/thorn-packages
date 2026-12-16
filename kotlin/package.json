@@ -1,5 +1,6 @@
 {
   "description": "Kotlin command-line compiler and runner for the JVM",
   "homepage": "https://kotlinlang.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "Apache-2.0"
 }

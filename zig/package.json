@@ -1,5 +1,6 @@
 {
   "description": "Zig compiler, build system and standard library",
   "homepage": "https://ziglang.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT"
 }

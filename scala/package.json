@@ -1,5 +1,6 @@
 {
   "description": "Scala compiler, runner and interactive shell for the JVM",
   "homepage": "https://www.scala-lang.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "Apache-2.0"
 }

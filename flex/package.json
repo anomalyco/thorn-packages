@@ -1,5 +1,6 @@
 {
   "description": "Lexical scanner generator",
   "homepage": "https://github.com/westes/flex",
-  "build": "binary"
+  "build": "binary",
+  "license": "BSD-3-Clause"
 }

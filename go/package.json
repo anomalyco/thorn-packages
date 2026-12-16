@@ -1,5 +1,6 @@
 {
   "description": "Go compiler and developer tools",
   "homepage": "https://go.dev/",
-  "build": "source"
+  "build": "source",
+  "license": "BSD-3-Clause"
 }

@@ -1,5 +1,6 @@
 {
   "description": "Interactive shell with programmable completion",
   "homepage": "https://www.zsh.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT-Modern-Variant"
 }

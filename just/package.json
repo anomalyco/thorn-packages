@@ -1,5 +1,6 @@
 {
   "description": "Run project commands defined in a justfile",
   "homepage": "https://github.com/casey/just",
-  "build": "source"
+  "build": "source",
+  "license": "CC0-1.0"
 }

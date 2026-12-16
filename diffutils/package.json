@@ -1,5 +1,6 @@
 {
   "description": "GNU file comparison tools",
   "homepage": "https://www.gnu.org/software/diffutils/",
-  "build": "source"
+  "build": "source",
+  "license": "GPL-3.0-or-later"
 }

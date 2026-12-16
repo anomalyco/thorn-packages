@@ -1,5 +1,6 @@
 {
   "description": "View files with syntax highlighting and Git annotations (prebuilt)",
   "homepage": "https://github.com/sharkdp/bat",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT OR Apache-2.0"
 }

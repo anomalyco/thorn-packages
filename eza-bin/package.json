@@ -1,5 +1,6 @@
 {
   "description": "List files with colors, icons and Git status (prebuilt)",
   "homepage": "https://github.com/eza-community/eza",
-  "build": "binary"
+  "build": "binary",
+  "license": "EUPL-1.2"
 }

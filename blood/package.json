@@ -1,5 +1,6 @@
 {
   "description": "Blood compiler and standard library (private GitHub access required)",
   "homepage": "https://blood-lang.org/",
-  "build": "source on Linux, binary on Apple Silicon"
+  "build": "source on Linux, binary on Apple Silicon",
+  "license": "MIT"
 }

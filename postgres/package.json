@@ -1,5 +1,6 @@
 {
   "description": "PostgreSQL relational database server and client",
   "homepage": "https://www.postgresql.org/",
-  "build": "source"
+  "build": "source",
+  "license": "PostgreSQL"
 }

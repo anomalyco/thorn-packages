@@ -1,5 +1,6 @@
 {
   "description": "Development libraries for bzip2 and XZ",
   "homepage": "https://tukaani.org/xz/",
-  "build": "binary"
+  "build": "binary",
+  "license": "bzip2-1.0.6 AND LicenseRef-public-domain"
 }

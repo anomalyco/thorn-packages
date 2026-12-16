@@ -1,5 +1,6 @@
 {
   "description": "Clang and LLD seed for building compilers",
   "homepage": "https://clang.llvm.org/",
-  "build": "bootstrap"
+  "build": "bootstrap",
+  "license": "Apache-2.0 WITH LLVM-exception"
 }

@@ -1,5 +1,6 @@
 {
   "description": "Ruby interpreter with RubyGems and Bundler",
   "homepage": "https://www.ruby-lang.org/",
-  "build": "source"
+  "build": "source",
+  "license": "Ruby OR BSD-2-Clause"
 }

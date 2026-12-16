@@ -1,5 +1,6 @@
 {
   "description": "Just-in-time compiler for Lua",
   "homepage": "https://luajit.org/",
-  "build": "source"
+  "build": "source",
+  "license": "MIT"
 }

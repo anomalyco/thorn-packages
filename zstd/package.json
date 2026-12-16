@@ -1,5 +1,6 @@
 {
   "description": "Zstandard compression runtime library",
   "homepage": "https://facebook.github.io/zstd/",
-  "build": "source"
+  "build": "source",
+  "license": "BSD-3-Clause OR GPL-2.0-only"
 }

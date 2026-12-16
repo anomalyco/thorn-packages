@@ -1,5 +1,6 @@
 {
   "description": "Embedded SQL database library and headers",
   "homepage": "https://sqlite.org/",
-  "build": "source"
+  "build": "source",
+  "license": "blessing"
 }

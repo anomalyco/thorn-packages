@@ -1,5 +1,6 @@
 {
   "description": "Visualize disk usage by directory",
   "homepage": "https://github.com/bootandy/dust",
-  "build": "source"
+  "build": "source",
+  "license": "Apache-2.0"
 }

@@ -1,5 +1,6 @@
 {
   "description": "MongoDB document database server and sharding router",
   "homepage": "https://www.mongodb.com",
-  "build": "binary"
+  "build": "binary",
+  "license": "SSPL-1.0"
 }

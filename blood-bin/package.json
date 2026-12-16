@@ -1,5 +1,6 @@
 {
   "description": "Prebuilt Blood compiler and standard library (private GitHub access required)",
   "homepage": "https://blood-lang.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT"
 }

@@ -1,5 +1,6 @@
 {
   "description": "Build and test software across multiple languages",
   "homepage": "https://bazel.build/",
-  "build": "binary"
+  "build": "binary",
+  "license": "Apache-2.0"
 }

@@ -1,5 +1,6 @@
 {
   "description": "GNU Bourne Again Shell",
   "homepage": "https://www.gnu.org/software/bash/",
-  "build": "source"
+  "build": "source",
+  "license": "GPL-3.0-or-later"
 }

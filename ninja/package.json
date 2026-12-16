@@ -1,5 +1,6 @@
 {
   "description": "Fast build tool for generated build files",
   "homepage": "https://ninja-build.org/",
-  "build": "binary"
+  "build": "binary",
+  "license": "Apache-2.0"
 }

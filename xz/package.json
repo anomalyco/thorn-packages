@@ -1,5 +1,6 @@
 {
   "description": "XZ and LZMA compression utilities",
   "homepage": "https://tukaani.org/xz/",
-  "build": "source"
+  "build": "source",
+  "license": "LicenseRef-public-domain AND GPL-2.0-or-later"
 }

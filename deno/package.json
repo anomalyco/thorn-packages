@@ -1,5 +1,6 @@
 {
   "description": "Secure runtime for JavaScript, TypeScript and WebAssembly",
   "homepage": "https://deno.com/",
-  "build": "binary"
+  "build": "binary",
+  "license": "MIT"
 }

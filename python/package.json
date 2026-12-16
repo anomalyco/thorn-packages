@@ -1,5 +1,6 @@
 {
   "description": "Python interpreter and standard library",
   "homepage": "https://www.python.org/",
-  "build": "source"
+  "build": "source",
+  "license": "PSF-2.0"
 }

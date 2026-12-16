@@ -1,5 +1,6 @@
 {
   "description": "In-memory data store and command-line client",
   "homepage": "https://redis.io",
-  "build": "source"
+  "build": "source",
+  "license": "BSD-3-Clause"
 }

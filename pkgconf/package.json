@@ -1,5 +1,6 @@
 {
   "description": "Resolve compiler and linker flags using pkg-config",
   "homepage": "https://pkgconf.org/",
-  "build": "source"
+  "build": "source",
+  "license": "ISC"
 }

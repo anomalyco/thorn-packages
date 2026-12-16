@@ -1,5 +1,6 @@
 {
   "description": "Minimal example package",
   "homepage": "https://github.com/anomalyco/thorn",
-  "build": "source"
+  "build": "source",
+  "license": "MIT"
 }
