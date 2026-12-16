@@ -17,5 +17,7 @@ export default thorn.build({
     ./configure --prefix="$out" --disable-nls --disable-shared
     make -j6
     make install
+    mkdir -p "$out/share/licenses/xz"
+    cp COPYING "$out/share/licenses/xz/"
   `,
 })

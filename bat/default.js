@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin bat
     install -Dm755 target/release/bat "$out/bin/bat"
+    mkdir -p "$out/share/licenses/bat"
+    cp LICENSE-APACHE LICENSE-MIT NOTICE "$out/share/licenses/bat/"
   `,
 })

@@ -15,5 +15,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp fd "$out/bin/fd"
     chmod 755 "$out/bin/fd"
+    mkdir -p "$out/share/licenses/fd-bin"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/fd-bin/"
   `,
 })

@@ -16,5 +16,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin fd
     install -Dm755 target/release/fd "$out/bin/fd"
+    mkdir -p "$out/share/licenses/fd"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/fd/"
   `,
 })

@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin btm
     install -Dm755 target/release/btm "$out/bin/btm"
+    mkdir -p "$out/share/licenses/bottom"
+    cp LICENSE "$out/share/licenses/bottom/"
   `,
 })

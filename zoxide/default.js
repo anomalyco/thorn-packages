@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin zoxide
     install -Dm755 target/release/zoxide "$out/bin/zoxide"
+    mkdir -p "$out/share/licenses/zoxide"
+    cp LICENSE "$out/share/licenses/zoxide/"
   `,
 })

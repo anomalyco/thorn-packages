@@ -16,5 +16,7 @@ export default thorn.build({
     make -j4
     mkdir -p "$out/bin"
     install -m755 tree "$out/bin/tree"
+    mkdir -p "$out/share/licenses/tree"
+    cp LICENSE "$out/share/licenses/tree/"
   `,
 })

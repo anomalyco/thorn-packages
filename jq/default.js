@@ -19,5 +19,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     install -m755 jq "$out/bin/jq"
     "$out/bin/jq" -en '"thorn" | test("^thorn$")'
+    mkdir -p "$out/share/licenses/jq"
+    cp COPYING "$out/share/licenses/jq/"
   `,
 })

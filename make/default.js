@@ -15,5 +15,7 @@ export default thorn.build({
     sh build.sh
     ./make -j4
     ./make install
+    mkdir -p "$out/share/licenses/make"
+    cp COPYING "$out/share/licenses/make/"
   `,
 })

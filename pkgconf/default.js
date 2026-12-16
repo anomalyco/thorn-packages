@@ -17,5 +17,7 @@ export default thorn.build({
     make -j6
     make install
     ln -s pkgconf "$out/bin/pkg-config"
+    mkdir -p "$out/share/licenses/pkgconf"
+    cp COPYING "$out/share/licenses/pkgconf/"
   `,
 })

@@ -18,5 +18,7 @@ export default thorn.build({
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
+    mkdir -p "$out/share/licenses/zlib"
+    cp LICENSE "$out/share/licenses/zlib/"
   `,
 })

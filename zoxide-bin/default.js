@@ -17,5 +17,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp zoxide "$out/bin/zoxide"
     chmod 755 "$out/bin/zoxide"
+    mkdir -p "$out/share/licenses/zoxide-bin"
+    cp LICENSE "$out/share/licenses/zoxide-bin/"
   `,
 })

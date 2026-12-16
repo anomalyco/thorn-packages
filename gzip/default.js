@@ -17,5 +17,7 @@ export default thorn.build({
     ./configure --prefix="$out"
     make -j6
     make install
+    mkdir -p "$out/share/licenses/gzip"
+    cp COPYING "$out/share/licenses/gzip/"
   `,
 })

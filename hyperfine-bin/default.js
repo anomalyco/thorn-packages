@@ -15,5 +15,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp hyperfine "$out/bin/hyperfine"
     chmod 755 "$out/bin/hyperfine"
+    mkdir -p "$out/share/licenses/hyperfine-bin"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/hyperfine-bin/"
   `,
 })

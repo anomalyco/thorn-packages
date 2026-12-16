@@ -18,5 +18,7 @@ export default thorn.build({
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
+    mkdir -p "$out/share/licenses/gmp"
+    cp COPYING COPYING.LESSERv3 "$out/share/licenses/gmp/"
   `,
 })

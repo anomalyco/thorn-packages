@@ -15,5 +15,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp bat "$out/bin/bat"
     chmod 755 "$out/bin/bat"
+    mkdir -p "$out/share/licenses/bat-bin"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/bat-bin/"
   `,
 })

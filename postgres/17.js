@@ -23,5 +23,7 @@ export default thorn.build({
     ./configure --prefix="$out" --without-icu --without-readline
     make -j8
     make install
+    mkdir -p "$out/share/licenses/postgres"
+    cp COPYRIGHT "$out/share/licenses/postgres/"
   `,
 })

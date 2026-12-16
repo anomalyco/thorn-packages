@@ -33,5 +33,7 @@ export default thorn.build({
     ./configure --prefix="$out" --disable-install-doc --disable-yjit --disable-dtrace debugflags=-g0
     make -j8
     make install
+    mkdir -p "$out/share/licenses/ruby"
+    cp COPYING "$out/share/licenses/ruby/"
   `,
 })

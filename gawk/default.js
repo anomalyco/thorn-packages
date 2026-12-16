@@ -17,5 +17,7 @@ export default thorn.build({
     ./configure --prefix="$out" --disable-nls
     make -j6
     make install
+    mkdir -p "$out/share/licenses/gawk"
+    cp COPYING "$out/share/licenses/gawk/"
   `,
 })

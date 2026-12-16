@@ -30,5 +30,7 @@ export default thorn.build({
     make -j8
     make install
     ln -s python3 "$out/bin/python"
+    mkdir -p "$out/share/licenses/python"
+    cp LICENSE "$out/share/licenses/python/"
   `,
 })

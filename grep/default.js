@@ -17,5 +17,7 @@ export default thorn.build({
     ./configure --prefix="$out" --disable-nls
     make -j6
     make install
+    mkdir -p "$out/share/licenses/grep"
+    cp COPYING "$out/share/licenses/grep/"
   `,
 })

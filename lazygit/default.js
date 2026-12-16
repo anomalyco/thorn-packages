@@ -13,5 +13,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     go build -mod=vendor -trimpath -buildvcs=false -ldflags="-X main.version=0.68.0 -X main.buildSource=thorn" -o "$out/bin/lazygit" .
+    mkdir -p "$out/share/licenses/lazygit"
+    cp LICENSE "$out/share/licenses/lazygit/"
   `,
 })

@@ -14,5 +14,7 @@ export default thorn.build({
     cp -R meson.py mesonbuild "$out/lib/"
     printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' "$python" "$out/lib/meson.py" > "$out/bin/meson"
     chmod 755 "$out/bin/meson"
+    mkdir -p "$out/share/licenses/meson"
+    cp COPYING "$out/share/licenses/meson/"
   `,
 })

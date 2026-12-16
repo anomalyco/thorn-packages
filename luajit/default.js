@@ -13,5 +13,7 @@ export default thorn.build({
   script: `
     make -j8 PREFIX="$out"
     make install PREFIX="$out"
+    mkdir -p "$out/share/licenses/luajit"
+    cp COPYRIGHT "$out/share/licenses/luajit/"
   `,
 })

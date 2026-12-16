@@ -17,5 +17,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp lazygit "$out/bin/lazygit"
     chmod 755 "$out/bin/lazygit"
+    mkdir -p "$out/share/licenses/lazygit-bin"
+    cp LICENSE "$out/share/licenses/lazygit-bin/"
   `,
 })

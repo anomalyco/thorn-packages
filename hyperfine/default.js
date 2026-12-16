@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin hyperfine
     install -Dm755 target/release/hyperfine "$out/bin/hyperfine"
+    mkdir -p "$out/share/licenses/hyperfine"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/hyperfine/"
   `,
 })

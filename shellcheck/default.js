@@ -15,5 +15,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp shellcheck "$out/bin/shellcheck"
     chmod 755 "$out/bin/shellcheck"
+    mkdir -p "$out/share/licenses/shellcheck"
+    cp LICENSE.txt "$out/share/licenses/shellcheck/"
   `,
 })

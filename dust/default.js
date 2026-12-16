@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin dust
     install -Dm755 target/release/dust "$out/bin/dust"
+    mkdir -p "$out/share/licenses/dust"
+    cp LICENSE "$out/share/licenses/dust/"
   `,
 })

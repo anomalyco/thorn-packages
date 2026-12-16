@@ -19,5 +19,7 @@ export default thorn.build({
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/libtinfo.so.6 "$out/lib/"
     patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/vim"
+    mkdir -p "$out/share/licenses/vim"
+    cp LICENSE "$out/share/licenses/vim/"
   `,
 })

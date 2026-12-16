@@ -27,5 +27,7 @@ export default thorn.build({
 
     make -j8 LDFLAGS="$LDFLAGS" prefix="$out" INSTALL_SYMLINKS=YesPlease NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
       CURL_CONFIG=/usr/bin/curl-config all install
+    mkdir -p "$out/share/licenses/git"
+    cp COPYING "$out/share/licenses/git/"
   `,
 })

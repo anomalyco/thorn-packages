@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin tldr
     install -Dm755 target/release/tldr "$out/bin/tldr"
+    mkdir -p "$out/share/licenses/tealdeer"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/tealdeer/"
   `,
 })

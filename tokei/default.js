@@ -14,5 +14,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin tokei
     install -Dm755 target/release/tokei "$out/bin/tokei"
+    mkdir -p "$out/share/licenses/tokei"
+    cp LICENCE-APACHE LICENCE-MIT "$out/share/licenses/tokei/"
   `,
 })

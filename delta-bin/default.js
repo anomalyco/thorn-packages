@@ -15,5 +15,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp delta "$out/bin/delta"
     chmod 755 "$out/bin/delta"
+    mkdir -p "$out/share/licenses/delta-bin"
+    cp LICENSE "$out/share/licenses/delta-bin/"
   `,
 })

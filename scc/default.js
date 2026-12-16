@@ -13,5 +13,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     go build -mod=vendor -trimpath -buildvcs=false -o "$out/bin/scc" .
+    mkdir -p "$out/share/licenses/scc"
+    cp LICENSE "$out/share/licenses/scc/"
   `,
 })

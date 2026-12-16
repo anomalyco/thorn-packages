@@ -15,5 +15,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin delta
     install -Dm755 target/release/delta "$out/bin/delta"
+    mkdir -p "$out/share/licenses/delta"
+    cp LICENSE "$out/share/licenses/delta/"
   `,
 })

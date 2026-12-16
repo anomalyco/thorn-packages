@@ -14,5 +14,7 @@ export default thorn.build({
   script: `
     cargo build --frozen --release -j6 --bin eza
     install -Dm755 target/release/eza "$out/bin/eza"
+    mkdir -p "$out/share/licenses/eza"
+    cp LICENSE.txt "$out/share/licenses/eza/"
   `,
 })
