@@ -17,5 +17,7 @@ export default thorn.build({
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/{libgcc_s.so.1,libstdc++.so.6} "$out/lib/"
     patchelf --force-rpath --set-rpath '$ORIGIN/../lib' "$out/bin/hx"
+    mkdir -p "$out/share/licenses/helix"
+    cp LICENSE "$out/share/licenses/helix/"
   `,
 })

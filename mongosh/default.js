@@ -12,5 +12,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 bin/mongosh bin/mongosh_crypt_v1.so "$out/bin/"
+    mkdir -p "$out/share/licenses/mongosh"
+    cp LICENSE-crypt-library LICENSE-mongosh "$out/share/licenses/mongosh/"
   `,
 })

@@ -16,5 +16,7 @@ export default thorn.build({
       sed -i "1a export JAVA_HOME='$jdk'" "$command"
       chmod +x "$command"
     done
+    mkdir -p "$out/share/licenses/scala"
+    cp LICENSE NOTICE "$out/share/licenses/scala/"
   `,
 })

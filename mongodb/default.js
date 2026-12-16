@@ -12,5 +12,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 bin/mongod bin/mongos "$out/bin/"
+    mkdir -p "$out/share/licenses/mongodb"
+    cp LICENSE-Community.txt "$out/share/licenses/mongodb/"
   `,
 })

@@ -13,5 +13,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 caddy "$out/bin/"
+    mkdir -p "$out/share/licenses/caddy"
+    cp LICENSE "$out/share/licenses/caddy/"
   `,
 })

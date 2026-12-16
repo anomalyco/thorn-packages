@@ -13,5 +13,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 influx "$out/bin/"
+    mkdir -p "$out/share/licenses/influxdb-cli"
+    cp LICENSE "$out/share/licenses/influxdb-cli/"
   `,
 })

@@ -16,5 +16,7 @@ export default thorn.build({
     sed -i 's/ROOT:string() \\.\\. /cache .. /' "$out/main.lua"
     sed -i 's/fs.path(METAPATH) \\/ "spell/ROOT \\/ "meta" \\/ "spell/' "$out/script/provider/spell.lua"
     chmod 755 "$out/bin/lua-language-server"
+    mkdir -p "$out/share/licenses/lua-language-server"
+    cp LICENSE "$out/share/licenses/lua-language-server/"
   `,
 })

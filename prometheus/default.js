@@ -12,5 +12,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 prometheus promtool "$out/bin/"
+    mkdir -p "$out/share/licenses/prometheus"
+    cp LICENSE NOTICE "$out/share/licenses/prometheus/"
   `,
 })

@@ -11,5 +11,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp atuin "$out/bin/atuin"
     chmod 755 "$out/bin/atuin"
+    mkdir -p "$out/share/licenses/atuin"
+    cp LICENSE "$out/share/licenses/atuin/"
   `,
 })

@@ -12,5 +12,7 @@ export default thorn.build({
   tools: [coreutils],
   script: `
     install -Dm755 kubectx "$out/bin/kubectx"
+    mkdir -p "$out/share/licenses/kubectx"
+    cp LICENSE "$out/share/licenses/kubectx/"
   `,
 })

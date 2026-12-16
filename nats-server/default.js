@@ -12,5 +12,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 nats-server "$out/bin/"
+    mkdir -p "$out/share/licenses/nats-server"
+    cp LICENSE "$out/share/licenses/nats-server/"
   `,
 })

@@ -11,5 +11,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp watchexec "$out/bin/watchexec"
     chmod 755 "$out/bin/watchexec"
+    mkdir -p "$out/share/licenses/watchexec"
+    cp LICENSE "$out/share/licenses/watchexec/"
   `,
 })

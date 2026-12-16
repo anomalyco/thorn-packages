@@ -36,5 +36,7 @@ export default thorn.build({
     rm -f "$out/bin/"*.bat "$out/bin/"*.ps1
     chmod +x "$out/bin/"*
     sed -i "s|^ERTS_BIN=$|ERTS_BIN='$erlbin/'|" "$out/bin/elixir"
+    mkdir -p "$out/share/licenses/elixir"
+    cp LICENSE "$out/share/licenses/elixir/"
   `,
 })

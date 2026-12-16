@@ -11,5 +11,7 @@ export default thorn.build({
   tools: [coreutils],
   script: `
     install -Dm755 helm "$out/bin/helm"
+    mkdir -p "$out/share/licenses/helm"
+    cp LICENSE "$out/share/licenses/helm/"
   `,
 })

@@ -13,5 +13,7 @@ export default thorn.build({
   script: `
     mkdir -p "$out/bin"
     install -m755 litestream "$out/bin/"
+    mkdir -p "$out/share/licenses/litestream"
+    cp LICENSE "$out/share/licenses/litestream/"
   `,
 })

@@ -12,5 +12,7 @@ export default thorn.build({
   tools: [coreutils],
   script: `
     install -Dm755 tofu "$out/bin/tofu"
+    mkdir -p "$out/share/licenses/opentofu"
+    cp LICENSE "$out/share/licenses/opentofu/"
   `,
 })

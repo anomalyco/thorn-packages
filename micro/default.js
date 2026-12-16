@@ -12,5 +12,7 @@ export default thorn.build({
   script: `
     install -Dm755 micro "$out/bin/micro"
     install -Dm644 micro.1 "$out/share/man/man1/micro.1"
+    mkdir -p "$out/share/licenses/micro"
+    cp LICENSE LICENSE-THIRD-PARTY "$out/share/licenses/micro/"
   `,
 })

@@ -12,5 +12,7 @@ export default thorn.build({
   tools: [coreutils],
   script: `
     install -Dm755 k9s "$out/bin/k9s"
+    mkdir -p "$out/share/licenses/k9s"
+    cp LICENSE "$out/share/licenses/k9s/"
   `,
 })

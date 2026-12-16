@@ -12,5 +12,7 @@ export default thorn.build({
     mkdir -p "$out/bin"
     cp task "$out/bin/task"
     chmod 755 "$out/bin/task"
+    mkdir -p "$out/share/licenses/task"
+    cp LICENSE "$out/share/licenses/task/"
   `,
 })
