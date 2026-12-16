@@ -1,0 +1,5 @@
+{
+  "description": "Standalone OCI image builder (Linux x86-64, private Blood access required to build)",
+  "homepage": "https://github.com/anomalyco/bpack",
+  "build": "source"
+}

@@ -86,6 +86,13 @@ Set `build` in `package.json` so `thorn info` can show the method offline withou
 
 Make uses upstream's `build.sh` with no Make input. The GCC bootstrap package includes prebuilt support libraries so building zlib, zstd and GMP doesn't depend on the regular GCC package that consumes them. The compiler itself is still prebuilt. Source-built development libraries use `sysroot: true` just like unpacked ones.
 
+## bpack
+
+`THORN_GITHUB_REPO=anomalyco/blood-private thorn install bpack` builds the
+[standalone OCI image builder](https://github.com/anomalyco/bpack) on Linux
+x86-64. The registry delegates to bpack's pinned source recipe. Building
+requires private Blood access through `gh`; running the static binary does not.
+
 ## OpenCode
 
 `thorn install opencode` builds the headless CLI from the pinned upstream source with `bun@1.4.4`, the committed model catalog, and ripgrep. It requires Thorn 0.3.3 or newer for `bun.lock` support.
