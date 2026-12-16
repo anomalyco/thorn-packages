@@ -1,4 +1,5 @@
 {
   "description": "Resolve compiler and linker flags using pkg-config",
-  "homepage": "https://pkgconf.org/"
+  "homepage": "https://pkgconf.org/",
+  "build": "source"
 }

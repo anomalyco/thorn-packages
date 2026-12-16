@@ -1,4 +1,5 @@
 {
   "description": "Find bugs in shell scripts with static analysis",
-  "homepage": "https://github.com/koalaman/shellcheck"
+  "homepage": "https://github.com/koalaman/shellcheck",
+  "build": "binary"
 }

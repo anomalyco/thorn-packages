@@ -1,4 +1,5 @@
 {
   "description": "Format shell scripts",
-  "homepage": "https://github.com/mvdan/sh"
+  "homepage": "https://github.com/mvdan/sh",
+  "build": "binary"
 }

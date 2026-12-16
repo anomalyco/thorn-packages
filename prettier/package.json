@@ -1,4 +1,5 @@
 {
   "description": "Opinionated code formatter",
-  "homepage": "https://prettier.io/"
+  "homepage": "https://prettier.io/",
+  "build": "binary"
 }

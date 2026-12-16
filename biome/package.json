@@ -1,4 +1,5 @@
 {
   "description": "Formatter and linter for web projects",
-  "homepage": "https://biomejs.dev/"
+  "homepage": "https://biomejs.dev/",
+  "build": "binary"
 }

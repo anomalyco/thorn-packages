@@ -1,4 +1,5 @@
 {
   "description": "List files with colors, icons and Git status",
-  "homepage": "https://github.com/eza-community/eza"
+  "homepage": "https://github.com/eza-community/eza",
+  "build": "source"
 }

@@ -1,13 +1,32 @@
+const binary = thorn.import("go-bin")
 const version = "1.27.5"
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported Go platform")
 
-const archive = mac ? {
-  url: "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz",
-  sha256: "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
-} : {
-  url: "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz",
-  sha256: "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
-}
+// Go is self-hosting. The previous release is used only to build the new one.
+const seed = mac ? null : thorn.unpack({
+  name: "go-seed",
+  version: "1.26.11",
+  platform: thorn.platform,
+  archives: [{
+    url: "https://dl.google.com/go/go1.26.11.linux-amd64.tar.gz",
+    sha256: "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+  }],
+})
 
-export default thorn.unpack({ name: "go", version, archives: [archive], platform: thorn.platform })
+export default mac ? binary : thorn.build({
+  name: "go",
+  version,
+  source: {
+    url: "https://dl.google.com/go/go1.27.5.src.tar.gz",
+    sha256: "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779",
+  },
+  env: { GOROOT_BOOTSTRAP: seed.path(), GOTOOLCHAIN: "local", GOPROXY: "off", GOMAXPROCS: "8" },
+  script: `
+    cd src
+    CGO_ENABLED=0 ./make.bash
+    cd ..
+    rm -rf pkg/obj
+    cp -R bin lib pkg src VERSION go.env LICENSE "$out/"
+  `,
+})

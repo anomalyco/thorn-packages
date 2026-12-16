@@ -1,13 +1,21 @@
 const libc = thorn.import("libc")
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
 
-export default thorn.unpack({
+export default thorn.build({
   name: "pkgconf",
   version: "1.8.1",
-  sysroot: true,
+  source: {
+    url: "https://distfiles.ariadne.space/pkgconf/pkgconf-1.8.1.tar.xz",
+    sha256: "644361ada2942be05655d4452eb018791647c31bba429b287f1f68deb2dc6840",
+  },
   requires: [libc],
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/p/pkgconf/pkgconf_1.8.1-1_amd64.deb", sha256: "4e3ce982b5fedc6c6119268435504a64f5ffcc6d93aaecaea902d816eba1215f", prefix: "deb" },
-    { url: "https://deb.debian.org/debian/pool/main/p/pkgconf/pkgconf-bin_1.8.1-1_amd64.deb", sha256: "8fb5a8f83e46ad04b4cf02651ceec56c0611a335cf0d30780d859a95d0400174", prefix: "deb" },
-    { url: "https://deb.debian.org/debian/pool/main/p/pkgconf/libpkgconf3_1.8.1-1_amd64.deb", sha256: "da01fb901123ae498c36387a32240e09e1f2866810146c5a574273f7eaf31093", prefix: "deb" },
-  ],
+  tools: [gcc, coreutils, make],
+  script: `
+    ./configure --prefix="$out" --disable-shared --with-pkg-config-dir=/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig
+    make -j6
+    make install
+    ln -s pkgconf "$out/bin/pkg-config"
+  `,
 })

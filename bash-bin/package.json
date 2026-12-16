@@ -1,0 +1,5 @@
+{
+  "description": "GNU Bourne Again Shell (prebuilt)",
+  "homepage": "https://www.gnu.org/software/bash/",
+  "build": "binary"
+}

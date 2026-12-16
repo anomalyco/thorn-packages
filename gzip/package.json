@@ -1,0 +1,5 @@
+{
+  "description": "GNU gzip compression utilities",
+  "homepage": "https://www.gnu.org/software/gzip/",
+  "build": "source"
+}

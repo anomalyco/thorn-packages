@@ -1,4 +1,5 @@
 {
   "description": "Search text recursively with rg",
-  "homepage": "https://github.com/BurntSushi/ripgrep"
+  "homepage": "https://github.com/BurntSushi/ripgrep",
+  "build": "source"
 }

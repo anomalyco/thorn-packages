@@ -1,4 +1,5 @@
 {
   "description": "Run build tasks defined in a YAML Taskfile",
-  "homepage": "https://github.com/go-task/task"
+  "homepage": "https://github.com/go-task/task",
+  "build": "binary"
 }

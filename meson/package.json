@@ -1,4 +1,5 @@
 {
   "description": "Build system for native software projects",
-  "homepage": "https://mesonbuild.com/"
+  "homepage": "https://mesonbuild.com/",
+  "build": "binary"
 }

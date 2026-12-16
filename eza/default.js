@@ -1,14 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "eza",
   version: "0.23.5",
   source: {
-    url: "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-musl.tar.gz",
-    sha256: "e06eebab74b73d6b7d51a796a353824b001bea82df077706382e100815d28904",
-    strip: 0,
+    url: "https://codeload.github.com/eza-community/eza/tar.gz/refs/tags/v0.23.5",
+    sha256: "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp eza "$out/bin/eza"
-    chmod 755 "$out/bin/eza"
+    cargo build --frozen --release -j6 --bin eza
+    install -Dm755 target/release/eza "$out/bin/eza"
   `,
 })

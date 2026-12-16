@@ -1,0 +1,5 @@
+{
+  "description": "XZ and LZMA compression utilities",
+  "homepage": "https://tukaani.org/xz/",
+  "build": "source"
+}

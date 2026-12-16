@@ -1,4 +1,5 @@
 {
   "description": "View files with syntax highlighting and Git annotations",
-  "homepage": "https://github.com/sharkdp/bat"
+  "homepage": "https://github.com/sharkdp/bat",
+  "build": "source"
 }

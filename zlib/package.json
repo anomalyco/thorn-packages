@@ -1,4 +1,5 @@
 {
   "description": "DEFLATE compression library",
-  "homepage": "https://zlib.net/"
+  "homepage": "https://zlib.net/",
+  "build": "source"
 }

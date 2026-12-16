@@ -1,4 +1,5 @@
 {
   "description": "Python package and project manager",
-  "homepage": "https://docs.astral.sh/uv/"
+  "homepage": "https://docs.astral.sh/uv/",
+  "build": "binary"
 }

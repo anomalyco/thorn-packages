@@ -1,0 +1,5 @@
+{
+  "description": "GNU text search utilities",
+  "homepage": "https://www.gnu.org/software/grep/",
+  "build": "source"
+}

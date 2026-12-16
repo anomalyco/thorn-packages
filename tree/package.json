@@ -1,4 +1,5 @@
 {
   "description": "Display directory contents as a tree",
-  "homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree"
+  "homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
+  "build": "source"
 }

@@ -1,0 +1,5 @@
+{
+  "description": "GNU core utilities and bootstrap shell tools (prebuilt)",
+  "homepage": "https://www.gnu.org/software/coreutils/",
+  "build": "binary"
+}

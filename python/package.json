@@ -1,4 +1,5 @@
 {
   "description": "Python interpreter and standard library",
-  "homepage": "https://www.python.org/"
+  "homepage": "https://www.python.org/",
+  "build": "source"
 }

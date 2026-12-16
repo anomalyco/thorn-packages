@@ -1,8 +1,22 @@
-export default thorn.unpack({
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
+const m4 = thorn.import("m4")
+
+export default thorn.build({
   name: "gmp",
   version: "6.2.1",
+  source: {
+    url: "https://ftp.gnu.org/gnu/gmp/gmp-6.2.1.tar.xz",
+    sha256: "fd4829912cddd12f84181c3451cc752be224643e87fac497b69edddadc49b4f2",
+  },
+  tools: [gcc, coreutils, make, m4],
   sysroot: true,
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/g/gmp/libgmp10_6.2.1+dfsg1-1.1_amd64.deb", sha256: "187aedef2ed763f425c1e523753b9719677633c7eede660401739e9c893482bd", prefix: "deb" },
-  ],
+  script: `
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --build=x86_64-linux-gnu --disable-assembly
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+  `,
 })

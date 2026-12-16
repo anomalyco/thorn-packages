@@ -1,9 +1,23 @@
-export default thorn.unpack({
+const libc = thorn.import("libc")
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
+
+export default thorn.build({
   name: "sqlite",
   version: "3.40.1",
+  source: {
+    url: "https://www.sqlite.org/2022/sqlite-autoconf-3400100.tar.gz",
+    sha256: "2c5dea207fa508d765af1ef620b637dcb06572afa6f01f0815bd5bbf864b33d9",
+  },
+  requires: [libc],
+  tools: [gcc, coreutils, make],
   sysroot: true,
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-0_3.40.1-2+deb12u2_amd64.deb", sha256: "a8d78b40e9b4e422224aeebfe0e4dfc243f6acf3532490b0c05480d4283d41e2", prefix: "deb" },
-    { url: "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-dev_3.40.1-2+deb12u2_amd64.deb", sha256: "afb550eb103e717000a2c7adae2e06e3eebd2952bf7d243ae2f1ca8594307563", prefix: "deb" },
-  ],
+  script: `
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-readline --disable-dynamic-extensions
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+  `,
 })

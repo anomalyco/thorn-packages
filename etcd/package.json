@@ -1,4 +1,5 @@
 {
   "description": "Distributed key-value store with etcdctl and etcdutl",
-  "homepage": "https://etcd.io"
+  "homepage": "https://etcd.io",
+  "build": "binary"
 }

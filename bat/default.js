@@ -1,13 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "bat",
   version: "0.27.0",
   source: {
-    url: "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c",
+    url: "https://codeload.github.com/sharkdp/bat/tar.gz/refs/tags/v0.27.0",
+    sha256: "e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp bat "$out/bin/bat"
-    chmod 755 "$out/bin/bat"
+    cargo build --frozen --release -j6 --bin bat
+    install -Dm755 target/release/bat "$out/bin/bat"
   `,
 })

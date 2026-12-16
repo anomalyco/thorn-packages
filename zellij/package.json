@@ -1,4 +1,5 @@
 {
   "description": "Terminal multiplexer and workspace manager",
-  "homepage": "https://zellij.dev/"
+  "homepage": "https://zellij.dev/",
+  "build": "binary"
 }

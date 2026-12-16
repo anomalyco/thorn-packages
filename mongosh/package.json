@@ -1,4 +1,5 @@
 {
   "description": "Interactive JavaScript shell for MongoDB",
-  "homepage": "https://www.mongodb.com/docs/mongodb-shell/"
+  "homepage": "https://www.mongodb.com/docs/mongodb-shell/",
+  "build": "binary"
 }

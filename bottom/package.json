@@ -1,4 +1,5 @@
 {
   "description": "Monitor CPU, memory, disks and processes in the terminal",
-  "homepage": "https://github.com/ClementTsang/bottom"
+  "homepage": "https://github.com/ClementTsang/bottom",
+  "build": "source"
 }

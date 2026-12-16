@@ -1,9 +1,21 @@
-export default thorn.unpack({
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
+
+export default thorn.build({
   name: "expat",
   version: "2.5.0",
+  source: {
+    url: "https://github.com/libexpat/libexpat/releases/download/R_2_5_0/expat-2.5.0.tar.xz",
+    sha256: "ef2420f0232c087801abf705e89ae65f6257df6b7931d37846a193ef2e8cdcbe",
+  },
+  tools: [gcc, coreutils, make],
   sysroot: true,
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/e/expat/libexpat1_2.5.0-1+deb12u2_amd64.deb", sha256: "2255e62fc22a86d2c544b8a3f516da9aee19383ad5742722ab4ce7f66a30dbc8", prefix: "deb" },
-    { url: "https://deb.debian.org/debian/pool/main/e/expat/libexpat1-dev_2.5.0-1+deb12u2_amd64.deb", sha256: "757279c1ce56ca88ca519e4c01cffd94e8480ce936f53fe9b0d61dc1bab20394", prefix: "deb" },
-  ],
+  script: `
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --without-docbook --without-tests --without-examples --without-xmlwf
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+  `,
 })

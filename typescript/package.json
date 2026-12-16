@@ -1,4 +1,5 @@
 {
   "description": "TypeScript compiler and language service",
-  "homepage": "https://www.typescriptlang.org/"
+  "homepage": "https://www.typescriptlang.org/",
+  "build": "binary"
 }

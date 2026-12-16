@@ -1,4 +1,5 @@
 {
   "description": "Run project commands defined in a justfile",
-  "homepage": "https://github.com/casey/just"
+  "homepage": "https://github.com/casey/just",
+  "build": "source"
 }

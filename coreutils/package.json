@@ -1,4 +1,5 @@
 {
   "description": "GNU command-line utilities for files and text",
-  "homepage": "https://www.gnu.org/software/coreutils/"
+  "homepage": "https://www.gnu.org/software/coreutils/",
+  "build": "source"
 }

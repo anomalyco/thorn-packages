@@ -1,4 +1,5 @@
 {
   "description": "Lexical scanner generator",
-  "homepage": "https://github.com/westes/flex"
+  "homepage": "https://github.com/westes/flex",
+  "build": "binary"
 }

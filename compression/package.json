@@ -1,4 +1,5 @@
 {
   "description": "Development libraries for bzip2 and XZ",
-  "homepage": "https://tukaani.org/xz/"
+  "homepage": "https://tukaani.org/xz/",
+  "build": "binary"
 }

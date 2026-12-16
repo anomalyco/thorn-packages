@@ -1,4 +1,5 @@
 {
   "description": "Find files and directories by name or pattern",
-  "homepage": "https://github.com/sharkdp/fd"
+  "homepage": "https://github.com/sharkdp/fd",
+  "build": "source"
 }

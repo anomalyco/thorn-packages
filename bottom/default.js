@@ -1,14 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "bottom",
   version: "0.15.0",
   source: {
-    url: "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-unknown-linux-musl.tar.gz",
-    sha256: "c66d6a0148102f107800919cd0ff6cce8767ae998f3c954b72e37a7f769e3ae2",
-    strip: 0,
+    url: "https://codeload.github.com/ClementTsang/bottom/tar.gz/refs/tags/0.15.0",
+    sha256: "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp btm "$out/bin/btm"
-    chmod 755 "$out/bin/btm"
+    cargo build --frozen --release -j6 --bin btm
+    install -Dm755 target/release/btm "$out/bin/btm"
   `,
 })

@@ -1,4 +1,5 @@
 {
   "description": "Switch between Kubernetes contexts",
-  "homepage": "https://github.com/ahmetb/kubectx"
+  "homepage": "https://github.com/ahmetb/kubectx",
+  "build": "binary"
 }

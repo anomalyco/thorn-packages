@@ -1,4 +1,5 @@
 {
   "description": "Customize Kubernetes manifests without templates",
-  "homepage": "https://kustomize.io/"
+  "homepage": "https://kustomize.io/",
+  "build": "binary"
 }

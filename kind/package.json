@@ -1,4 +1,5 @@
 {
   "description": "Run local Kubernetes clusters in containers",
-  "homepage": "https://kind.sigs.k8s.io/"
+  "homepage": "https://kind.sigs.k8s.io/",
+  "build": "binary"
 }

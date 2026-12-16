@@ -1,14 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "zoxide",
   version: "0.11.0",
   source: {
-    url: "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0",
-    strip: 0,
+    url: "https://codeload.github.com/ajeetdsouza/zoxide/tar.gz/refs/tags/v0.11.0",
+    sha256: "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp zoxide "$out/bin/zoxide"
-    chmod 755 "$out/bin/zoxide"
+    cargo build --frozen --release -j6 --bin zoxide
+    install -Dm755 target/release/zoxide "$out/bin/zoxide"
   `,
 })

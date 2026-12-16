@@ -13,4 +13,5 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: ./registry check
+      - run: ./registry index --check
       - run: node --test resolve.test.js

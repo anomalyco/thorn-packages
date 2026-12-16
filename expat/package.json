@@ -1,4 +1,5 @@
 {
   "description": "Streaming XML parser library",
-  "homepage": "https://libexpat.github.io/"
+  "homepage": "https://libexpat.github.io/",
+  "build": "source"
 }

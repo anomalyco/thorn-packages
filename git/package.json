@@ -1,4 +1,5 @@
 {
   "description": "Distributed version control",
-  "homepage": "https://git-scm.com/"
+  "homepage": "https://git-scm.com/",
+  "build": "source"
 }

@@ -1,4 +1,5 @@
 {
   "description": "Python type checker and language server",
-  "homepage": "https://docs.astral.sh/ty/"
+  "homepage": "https://docs.astral.sh/ty/",
+  "build": "binary"
 }

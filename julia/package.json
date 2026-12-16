@@ -1,4 +1,5 @@
 {
   "description": "Julia language runtime for technical and scientific computing",
-  "homepage": "https://julialang.org/"
+  "homepage": "https://julialang.org/",
+  "build": "binary"
 }

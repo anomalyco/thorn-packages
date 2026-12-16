@@ -1,4 +1,5 @@
 {
   "description": "Zstandard compression runtime library",
-  "homepage": "https://facebook.github.io/zstd/"
+  "homepage": "https://facebook.github.io/zstd/",
+  "build": "source"
 }

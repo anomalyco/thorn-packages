@@ -1,14 +1,16 @@
+const go = thorn.import("go")
+
 export default thorn.build({
   name: "lazygit",
   version: "0.68.0",
   source: {
-    url: "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz",
-    sha256: "a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4",
-    strip: 0,
+    url: "https://codeload.github.com/jesseduffield/lazygit/tar.gz/refs/tags/v0.68.0",
+    sha256: "aca5ce2875c11c9933b50c3858299893848cbdb140100d26481303a6cda8822f",
   },
+  tools: [go],
+  env: { CGO_ENABLED: "0", GOPROXY: "off", GOTOOLCHAIN: "local", GOMAXPROCS: "6" },
   script: `
     mkdir -p "$out/bin"
-    cp lazygit "$out/bin/lazygit"
-    chmod 755 "$out/bin/lazygit"
+    go build -mod=vendor -trimpath -buildvcs=false -ldflags="-X main.version=0.68.0 -X main.buildSource=thorn" -o "$out/bin/lazygit" .
   `,
 })

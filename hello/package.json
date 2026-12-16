@@ -1,4 +1,5 @@
 {
   "description": "Minimal example package",
-  "homepage": "https://github.com/anomalyco/thorn"
+  "homepage": "https://github.com/anomalyco/thorn",
+  "build": "source"
 }

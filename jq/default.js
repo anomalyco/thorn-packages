@@ -1,14 +1,22 @@
+const libc = thorn.import("libc")
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
+
 export default thorn.build({
   name: "jq",
   version: "1.8.2",
   source: {
-    url: "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64",
-    sha256: "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f",
-    file: "jq",
+    url: "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz",
+    sha256: "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af",
   },
+  requires: [libc],
+  tools: [gcc, coreutils, make],
   script: `
+    ./configure --prefix="$out" --with-oniguruma=builtin --disable-shared --disable-docs --disable-maintainer-mode
+    make -j6
     mkdir -p "$out/bin"
-    cp jq "$out/bin/jq"
-    chmod 755 "$out/bin/jq"
+    install -m755 jq "$out/bin/jq"
+    "$out/bin/jq" -en '"thorn" | test("^thorn$")'
   `,
 })

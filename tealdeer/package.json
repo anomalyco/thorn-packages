@@ -1,4 +1,5 @@
 {
   "description": "Look up command examples from the tldr pages",
-  "homepage": "https://github.com/tealdeer-rs/tealdeer"
+  "homepage": "https://github.com/tealdeer-rs/tealdeer",
+  "build": "source"
 }

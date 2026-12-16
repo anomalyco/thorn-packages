@@ -1,4 +1,5 @@
 {
   "description": "Build and test software across multiple languages",
-  "homepage": "https://bazel.build/"
+  "homepage": "https://bazel.build/",
+  "build": "binary"
 }

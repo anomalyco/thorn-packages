@@ -1,4 +1,5 @@
 {
   "description": "Manage infrastructure as code",
-  "homepage": "https://developer.hashicorp.com/terraform"
+  "homepage": "https://developer.hashicorp.com/terraform",
+  "build": "binary"
 }

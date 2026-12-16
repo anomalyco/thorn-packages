@@ -1,4 +1,5 @@
 {
   "description": "PHP command-line interpreter with bundled extensions",
-  "homepage": "https://www.php.net/"
+  "homepage": "https://www.php.net/",
+  "build": "binary"
 }

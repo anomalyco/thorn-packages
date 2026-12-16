@@ -1,0 +1,5 @@
+{
+  "description": "Count lines of code and estimate code complexity (prebuilt)",
+  "homepage": "https://github.com/boyter/scc",
+  "build": "binary"
+}

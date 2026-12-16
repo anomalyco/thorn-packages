@@ -1,4 +1,5 @@
 {
   "description": "Perl interpreter and standard modules",
-  "homepage": "https://www.perl.org/"
+  "homepage": "https://www.perl.org/",
+  "build": "binary"
 }

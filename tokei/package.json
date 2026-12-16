@@ -1,4 +1,5 @@
 {
   "description": "Count lines of code, comments and blanks by language",
-  "homepage": "https://github.com/XAMPPRocky/tokei"
+  "homepage": "https://github.com/XAMPPRocky/tokei",
+  "build": "source"
 }

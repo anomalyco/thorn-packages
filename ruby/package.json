@@ -1,4 +1,5 @@
 {
   "description": "Ruby interpreter with RubyGems and Bundler",
-  "homepage": "https://www.ruby-lang.org/"
+  "homepage": "https://www.ruby-lang.org/",
+  "build": "source"
 }

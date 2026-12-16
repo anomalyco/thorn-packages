@@ -1,14 +1,16 @@
+const go = thorn.import("go")
+
 export default thorn.build({
   name: "scc",
   version: "4.1.0",
   source: {
-    url: "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Linux_x86_64.tar.gz",
-    sha256: "c7328436d3027f4357d3d7853f7dc3ac2bbcb4ca08f1adad91a27c593884079b",
-    strip: 0,
+    url: "https://codeload.github.com/boyter/scc/tar.gz/refs/tags/v4.1.0",
+    sha256: "4f3cf36010c542b10d5582afb91c668b26889160b184deee21b4319347030a7c",
   },
+  tools: [go],
+  env: { CGO_ENABLED: "0", GOPROXY: "off", GOTOOLCHAIN: "local", GOMAXPROCS: "6" },
   script: `
     mkdir -p "$out/bin"
-    cp scc "$out/bin/scc"
-    chmod 755 "$out/bin/scc"
+    go build -mod=vendor -trimpath -buildvcs=false -o "$out/bin/scc" .
   `,
 })

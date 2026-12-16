@@ -1,4 +1,5 @@
 {
   "description": "Modal editor with built-in language server support",
-  "homepage": "https://helix-editor.com/"
+  "homepage": "https://helix-editor.com/",
+  "build": "binary"
 }

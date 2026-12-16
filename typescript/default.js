@@ -1,4 +1,4 @@
-const coreutils = thorn.import("coreutils")
+const coreutils = thorn.import("coreutils-bin")
 const node = thorn.import("node@22.13.0")
 
 export default thorn.build({

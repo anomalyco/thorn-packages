@@ -1,13 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "dust",
   version: "1.2.8",
   source: {
-    url: "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "4480bb9a3936f23cd9a1d5681618821f7f431ae47af0794be99f2baa5a88a60f",
+    url: "https://codeload.github.com/bootandy/dust/tar.gz/refs/tags/v1.2.8",
+    sha256: "2df7ea0258025b2061e1a1819ee7fc48b69fbf8c084c5f0e51a457f37695453e",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp dust "$out/bin/dust"
-    chmod 755 "$out/bin/dust"
+    cargo build --frozen --release -j6 --bin dust
+    install -Dm755 target/release/dust "$out/bin/dust"
   `,
 })

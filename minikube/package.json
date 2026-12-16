@@ -1,4 +1,5 @@
 {
   "description": "Run Kubernetes locally",
-  "homepage": "https://minikube.sigs.k8s.io/"
+  "homepage": "https://minikube.sigs.k8s.io/",
+  "build": "binary"
 }

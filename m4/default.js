@@ -1,11 +1,22 @@
 const libc = thorn.import("libc")
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
 
-export default thorn.unpack({
+export default thorn.build({
   name: "m4",
   version: "1.4.19",
-  sysroot: true,
+  source: {
+    url: "https://ftp.gnu.org/gnu/m4/m4-1.4.19.tar.xz",
+    sha256: "63aede5c6d33b6d9b13511cd0be2cac046f2e70fd0a07aa9573a04a82783af96",
+  },
   requires: [libc],
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/m/m4/m4_1.4.19-3_amd64.deb", sha256: "b2dd7bfca426712416e651bb5ff6dabe7d05e4caebbac61d714dbe261b31e4c3", prefix: "deb" },
-  ],
+  tools: [gcc, coreutils, make],
+  sysroot: true,
+  script: `
+    export FORCE_UNSAFE_CONFIGURE=1
+    ./configure --prefix="$out" --disable-nls
+    make -j6
+    make install
+  `,
 })

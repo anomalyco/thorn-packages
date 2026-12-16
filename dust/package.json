@@ -1,4 +1,5 @@
 {
   "description": "Visualize disk usage by directory",
-  "homepage": "https://github.com/bootandy/dust"
+  "homepage": "https://github.com/bootandy/dust",
+  "build": "source"
 }

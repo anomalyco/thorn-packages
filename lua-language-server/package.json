@@ -1,4 +1,5 @@
 {
   "description": "Language server for Lua",
-  "homepage": "https://luals.github.io/"
+  "homepage": "https://luals.github.io/",
+  "build": "binary"
 }

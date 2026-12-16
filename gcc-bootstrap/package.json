@@ -1,0 +1,5 @@
+{
+  "description": "GCC seed with prebuilt support libraries",
+  "homepage": "https://gcc.gnu.org/",
+  "build": "bootstrap"
+}

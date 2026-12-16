@@ -1,4 +1,5 @@
 {
   "description": "Cross-platform build system generator",
-  "homepage": "https://cmake.org/"
+  "homepage": "https://cmake.org/",
+  "build": "binary"
 }

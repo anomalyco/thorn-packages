@@ -1,4 +1,5 @@
 {
   "description": "Command-line client for InfluxDB 2",
-  "homepage": "https://docs.influxdata.com/influxdb/v2/tools/influx-cli/"
+  "homepage": "https://docs.influxdata.com/influxdb/v2/tools/influx-cli/",
+  "build": "binary"
 }

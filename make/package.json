@@ -1,4 +1,5 @@
 {
   "description": "GNU Make build automation",
-  "homepage": "https://www.gnu.org/software/make/"
+  "homepage": "https://www.gnu.org/software/make/",
+  "build": "source"
 }

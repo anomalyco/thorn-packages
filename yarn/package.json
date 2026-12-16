@@ -1,4 +1,5 @@
 {
   "description": "Yarn Classic JavaScript package manager",
-  "homepage": "https://classic.yarnpkg.com/"
+  "homepage": "https://classic.yarnpkg.com/",
+  "build": "binary"
 }

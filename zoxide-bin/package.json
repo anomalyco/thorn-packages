@@ -1,0 +1,5 @@
+{
+  "description": "Jump to directories based on how often you visit them (prebuilt)",
+  "homepage": "https://github.com/ajeetdsouza/zoxide",
+  "build": "binary"
+}

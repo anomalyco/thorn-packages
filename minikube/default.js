@@ -1,4 +1,4 @@
-const coreutils = thorn.import("coreutils")
+const coreutils = thorn.import("coreutils-bin")
 
 export default thorn.build({
   name: "minikube",

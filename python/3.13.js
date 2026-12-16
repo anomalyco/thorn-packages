@@ -1,6 +1,6 @@
 const gcc = thorn.import("gcc")
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils")
+const coreutils = thorn.import("coreutils-bin")
 const pkgconf = thorn.import("pkgconf")
 const openssl = thorn.import("openssl")
 const sqlite = thorn.import("sqlite")

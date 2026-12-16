@@ -1,4 +1,5 @@
 {
   "description": "Extensible modal text editor",
-  "homepage": "https://www.vim.org/"
+  "homepage": "https://www.vim.org/",
+  "build": "source"
 }

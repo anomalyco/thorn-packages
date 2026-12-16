@@ -1,4 +1,5 @@
 {
   "description": "GNU C++ and compiler runtime libraries",
-  "homepage": "https://gcc.gnu.org/"
+  "homepage": "https://gcc.gnu.org/",
+  "build": "bootstrap"
 }

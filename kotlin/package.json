@@ -1,4 +1,5 @@
 {
   "description": "Kotlin command-line compiler and runner for the JVM",
-  "homepage": "https://kotlinlang.org/"
+  "homepage": "https://kotlinlang.org/",
+  "build": "binary"
 }

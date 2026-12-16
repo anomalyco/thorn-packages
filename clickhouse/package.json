@@ -1,4 +1,5 @@
 {
   "description": "Column-oriented database with local SQL engine and client",
-  "homepage": "https://clickhouse.com"
+  "homepage": "https://clickhouse.com",
+  "build": "binary"
 }

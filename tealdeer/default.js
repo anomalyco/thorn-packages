@@ -1,14 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "tealdeer",
   version: "1.9.1",
   source: {
-    url: "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-x86_64-musl",
-    sha256: "5a9c3f0691b9cf375ee5c99de802885f3d50498cf686a539e2ddda028eb6b4f6",
-    file: "tldr",
+    url: "https://codeload.github.com/tealdeer-rs/tealdeer/tar.gz/refs/tags/v1.9.1",
+    sha256: "78e7dbfcc2c8975c143a9746b073a3af875cdee72819bc383fbd411bae2c553c",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp tldr "$out/bin/tldr"
-    chmod 755 "$out/bin/tldr"
+    cargo build --frozen --release -j6 --bin tldr
+    install -Dm755 target/release/tldr "$out/bin/tldr"
   `,
 })

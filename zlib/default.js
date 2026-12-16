@@ -1,9 +1,22 @@
-export default thorn.unpack({
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
+
+export default thorn.build({
   name: "zlib",
-  version: "1.2.13.dfsg",
+  version: "1.2.13",
+  source: {
+    url: "https://zlib.net/fossils/zlib-1.2.13.tar.gz",
+    sha256: "b3a24de97a8fdbc835b9833169501030b8977031bcb54b3b3ac13740f846ab30",
+  },
+  tools: [gcc, coreutils, make],
   sysroot: true,
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.2.13.dfsg-1_amd64.deb", sha256: "d7dd1d1411fedf27f5e27650a6eff20ef294077b568f4c8c5e51466dc7c08ce4", prefix: "deb" },
-    { url: "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.2.13.dfsg-1_amd64.deb", sha256: "f9ce531f60cbd5df37996af9370e0171be96902a17ec2bdbd8d62038c354094f", prefix: "deb" },
-  ],
+  script: `
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
+    make -j6
+    make test
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+  `,
 })

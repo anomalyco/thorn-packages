@@ -1,4 +1,5 @@
 {
   "description": "Extensible Vim-based text editor",
-  "homepage": "https://neovim.io/"
+  "homepage": "https://neovim.io/",
+  "build": "binary"
 }

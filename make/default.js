@@ -1,11 +1,19 @@
 const libc = thorn.import("libc")
+const gcc = thorn.import("gcc-bootstrap")
 
-export default thorn.unpack({
+export default thorn.build({
   name: "make",
   version: "4.3",
-  sysroot: true,
+  source: {
+    url: "https://ftp.gnu.org/gnu/make/make-4.3.tar.gz",
+    sha256: "e05fdde47c5f7ca45cb697e973894ff4f5d79e13b750ed57d7b66d8defc78e19",
+  },
   requires: [libc],
-  archives: [
-    { url: "https://deb.debian.org/debian/pool/main/m/make-dfsg/make_4.3-4.1_amd64.deb", sha256: "a1a83af8cbd854af887b72ad196b1f4af58387815e21ced1000253a116a46e2a", prefix: "deb" },
-  ],
+  tools: [gcc],
+  script: `
+    ./configure --prefix="$out" --disable-dependency-tracking --disable-nls --without-guile
+    sh build.sh
+    ./make -j4
+    ./make install
+  `,
 })

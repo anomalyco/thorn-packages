@@ -1,4 +1,5 @@
 {
   "description": "Elixir compiler, interactive shell and Mix build tool with Erlang/OTP",
-  "homepage": "https://elixir-lang.org/"
+  "homepage": "https://elixir-lang.org/",
+  "build": "binary"
 }

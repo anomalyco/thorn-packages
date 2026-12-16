@@ -1,0 +1,5 @@
+{
+  "description": "Clang and LLD seed for building compilers",
+  "homepage": "https://clang.llvm.org/",
+  "build": "bootstrap"
+}

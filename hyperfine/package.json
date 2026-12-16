@@ -1,4 +1,5 @@
 {
   "description": "Benchmark command-line programs",
-  "homepage": "https://github.com/sharkdp/hyperfine"
+  "homepage": "https://github.com/sharkdp/hyperfine",
+  "build": "source"
 }

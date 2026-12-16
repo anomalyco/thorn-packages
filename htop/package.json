@@ -1,4 +1,5 @@
 {
   "description": "Interactive process viewer",
-  "homepage": "https://htop.dev/"
+  "homepage": "https://htop.dev/",
+  "build": "binary"
 }

@@ -1,4 +1,5 @@
 {
   "description": "Package manager for Node.js",
-  "homepage": "https://www.npmjs.com/"
+  "homepage": "https://www.npmjs.com/",
+  "build": "binary"
 }

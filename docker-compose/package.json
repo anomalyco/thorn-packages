@@ -1,4 +1,5 @@
 {
   "description": "Define and run multi-container Docker applications",
-  "homepage": "https://docs.docker.com/compose/"
+  "homepage": "https://docs.docker.com/compose/",
+  "build": "binary"
 }

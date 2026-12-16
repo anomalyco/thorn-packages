@@ -1,4 +1,5 @@
 {
   "description": "JavaScript linter with editor integration",
-  "homepage": "https://quick-lint-js.com/"
+  "homepage": "https://quick-lint-js.com/",
+  "build": "binary"
 }

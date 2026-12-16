@@ -1,4 +1,5 @@
 {
   "description": "Time series monitoring server and promtool CLI",
-  "homepage": "https://prometheus.io"
+  "homepage": "https://prometheus.io",
+  "build": "binary"
 }

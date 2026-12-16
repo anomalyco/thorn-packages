@@ -1,13 +1,19 @@
+const make = thorn.import("make")
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "fd",
   version: "10.5.2",
   source: {
-    url: "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "7e2d07fa2b8807642aaec67b7e2972a9fbe4db26fcb340a7372392db42b26694",
+    url: "https://codeload.github.com/sharkdp/fd/tar.gz/refs/tags/v10.5.2",
+    sha256: "8991b6504cac33c00528050622dfe3f2a0db1be1a6faf99f69b46d1a8f737dc5",
   },
+  tools: [rust, gcc, coreutils, make],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp fd "$out/bin/fd"
-    chmod 755 "$out/bin/fd"
+    cargo build --frozen --release -j6 --bin fd
+    install -Dm755 target/release/fd "$out/bin/fd"
   `,
 })

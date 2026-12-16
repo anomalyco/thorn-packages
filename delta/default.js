@@ -1,13 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "delta",
   version: "0.23.0",
   source: {
-    url: "https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "1472cad04c27ef25e986a04bdec77f8eb0c2ba3b1a8c9c0a5ac5440e2a10c17a",
+    url: "https://codeload.github.com/dandavison/delta/tar.gz/refs/tags/0.23.0",
+    sha256: "ee7923901d85343cd44133da35de30ec050fd5c67318c416f8173990535c54fb",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp delta "$out/bin/delta"
-    chmod 755 "$out/bin/delta"
+    cargo build --frozen --release -j6 --bin delta
+    install -Dm755 target/release/delta "$out/bin/delta"
   `,
 })

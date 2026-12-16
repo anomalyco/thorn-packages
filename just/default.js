@@ -1,14 +1,18 @@
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+
 export default thorn.build({
   name: "just",
   version: "1.59.0",
   source: {
-    url: "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e",
-    strip: 0,
+    url: "https://codeload.github.com/casey/just/tar.gz/refs/tags/1.59.0",
+    sha256: "20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa",
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp just "$out/bin/just"
-    chmod 755 "$out/bin/just"
+    cargo build --frozen --release -j6 --bin just
+    install -Dm755 target/release/just "$out/bin/just"
   `,
 })

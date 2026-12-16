@@ -1,4 +1,5 @@
 {
   "description": "Synchronize files locally or remotely",
-  "homepage": "https://rsync.samba.org/"
+  "homepage": "https://rsync.samba.org/",
+  "build": "binary"
 }

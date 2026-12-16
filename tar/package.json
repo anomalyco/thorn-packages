@@ -1,4 +1,5 @@
 {
   "description": "GNU tape archive utility",
-  "homepage": "https://www.gnu.org/software/tar/"
+  "homepage": "https://www.gnu.org/software/tar/",
+  "build": "source"
 }

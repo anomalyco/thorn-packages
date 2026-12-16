@@ -1,4 +1,5 @@
 {
   "description": "In-memory data store and command-line client",
-  "homepage": "https://redis.io"
+  "homepage": "https://redis.io",
+  "build": "source"
 }

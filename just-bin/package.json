@@ -1,0 +1,5 @@
+{
+  "description": "Run project commands defined in a justfile (prebuilt)",
+  "homepage": "https://github.com/casey/just",
+  "build": "binary"
+}

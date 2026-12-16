@@ -1,4 +1,5 @@
 {
   "description": "Kubernetes command-line client",
-  "homepage": "https://kubernetes.io/docs/reference/kubectl/"
+  "homepage": "https://kubernetes.io/docs/reference/kubectl/",
+  "build": "binary"
 }

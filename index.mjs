@@ -48,6 +48,10 @@ try {
     if (!folder.isDirectory() || folder.name.startsWith(".")) continue
     const name = folder.name
     const files = await readdir(name)
+    const { build } = JSON.parse(await readFile(`${name}/package.json`, "utf8"))
+    if (!["source", "binary", "bootstrap", "source on Linux, binary on Apple Silicon"].includes(build)) {
+      throw new Error(`missing or invalid build method for ${name}`)
+    }
     const path = `.index/${name}.json`
     let result
     if (files.includes("resolve.js")) {

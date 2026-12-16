@@ -1,4 +1,4 @@
-const coreutils = thorn.import("coreutils")
+const coreutils = thorn.import("coreutils-bin")
 const patchelf = thorn.import("patchelf")
 
 export default thorn.build({

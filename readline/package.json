@@ -1,4 +1,5 @@
 {
   "description": "Interactive line editing library and terminal headers",
-  "homepage": "https://tiswww.case.edu/php/chet/readline/rltop.html"
+  "homepage": "https://tiswww.case.edu/php/chet/readline/rltop.html",
+  "build": "binary"
 }

@@ -1,4 +1,5 @@
 {
   "description": "MongoDB document database server and sharding router",
-  "homepage": "https://www.mongodb.com"
+  "homepage": "https://www.mongodb.com",
+  "build": "binary"
 }

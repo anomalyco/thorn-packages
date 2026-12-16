@@ -1,4 +1,5 @@
 {
   "description": "Docker command-line client",
-  "homepage": "https://docs.docker.com/reference/cli/docker/"
+  "homepage": "https://docs.docker.com/reference/cli/docker/",
+  "build": "binary"
 }

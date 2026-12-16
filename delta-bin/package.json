@@ -1,0 +1,5 @@
+{
+  "description": "View Git diffs with syntax highlighting and side-by-side comparisons (prebuilt)",
+  "homepage": "https://github.com/dandavison/delta",
+  "build": "binary"
+}

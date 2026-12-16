@@ -1,4 +1,5 @@
 {
   "description": "Streaming replication and recovery for SQLite databases",
-  "homepage": "https://litestream.io"
+  "homepage": "https://litestream.io",
+  "build": "binary"
 }

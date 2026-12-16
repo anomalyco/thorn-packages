@@ -1,4 +1,5 @@
 {
   "description": "Orchestrate OpenTofu and Terraform configurations",
-  "homepage": "https://terragrunt.gruntwork.io/"
+  "homepage": "https://terragrunt.gruntwork.io/",
+  "build": "binary"
 }

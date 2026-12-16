@@ -1,4 +1,5 @@
 {
   "description": "Zig compiler, build system and standard library",
-  "homepage": "https://ziglang.org/"
+  "homepage": "https://ziglang.org/",
+  "build": "binary"
 }

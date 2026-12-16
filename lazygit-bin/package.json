@@ -1,0 +1,5 @@
+{
+  "description": "Terminal interface for Git (prebuilt)",
+  "homepage": "https://github.com/jesseduffield/lazygit",
+  "build": "binary"
+}

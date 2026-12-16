@@ -61,7 +61,15 @@ THORN_GITHUB_REPO=anomalyco/blood-private thorn install blood
 blood --version
 ```
 
-Native compilation requires Clang 16+ or Xcode Command Line Tools. Use `./registry index --offline` after adding an exact release mapping. A delegation made exclusively of exact three-part releases gets an index for versions and prefix selection.
+On Linux, `blood` builds the tagged source with the previous compiler seed and generates the matching standard library. `blood-bin` selects the pinned release archive. On Apple Silicon both currently use the release. Native compilation requires Clang 16+ or Xcode Command Line Tools. Use `./registry index --offline` after adding an exact release mapping. A delegation made exclusively of exact three-part releases gets an index for versions and prefix selection.
+
+## Source builds and bootstrap inputs
+
+Prefer a pinned source archive and an explicit build script. Use a previous compiler release to break self-hosting cycles. Keep prebuilt alternatives under `NAME-bin` when converting user-facing programs, and label seed packages clearly. A cache hit for a source build does not change its classification.
+
+Set `build` in `package.json` so `thorn info` can show the method offline without evaluating the recipe. Use `source` for a local build, `binary` for a prebuilt distribution (including scripts that just repackage one), or `bootstrap` for foundation tools. Document platform exceptions explicitly. This describes the final artifact, not the full dependency closure.
+
+Make uses upstream's `build.sh` with no Make input. The GCC bootstrap package includes prebuilt support libraries so building zlib, zstd and GMP doesn't depend on the regular GCC package that consumes them. The compiler itself is still prebuilt. Source-built development libraries use `sysroot: true` just like unpacked ones.
 
 ## Current examples
 

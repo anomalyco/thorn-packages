@@ -1,4 +1,5 @@
 {
   "description": "Foreign function interface library",
-  "homepage": "https://sourceware.org/libffi/"
+  "homepage": "https://sourceware.org/libffi/",
+  "build": "source"
 }
