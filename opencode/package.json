@@ -1,0 +1,5 @@
+{
+  "description": "OpenCode CLI (headless, built from source)",
+  "homepage": "https://opencode.ai/",
+  "build": "source"
+}

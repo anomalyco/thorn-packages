@@ -1,9 +1,11 @@
+const libc = thorn.import("libc", { platform: "linux-amd64" })
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported bun platform")
 
 export default thorn.build({
   name: "bun",
   version: "1.4.4",
+  requires: mac ? [] : [libc],
   source: mac ? {
     url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-aarch64.zip",
     sha256: "c240d7f0ccb90c263a849fcdb09b7ee62630d921348ed6aafda86b9d577bc510",

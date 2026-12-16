@@ -86,6 +86,10 @@ Set `build` in `package.json` so `thorn info` can show the method offline withou
 
 Make uses upstream's `build.sh` with no Make input. The GCC bootstrap package includes prebuilt support libraries so building zlib, zstd and GMP doesn't depend on the regular GCC package that consumes them. The compiler itself is still prebuilt. Source-built development libraries use `sysroot: true` just like unpacked ones.
 
+## OpenCode
+
+`thorn install opencode` builds the headless CLI from the pinned upstream source with `bun@1.4.4`, the committed model catalog, and ripgrep. It requires Thorn 0.3.3 or newer for `bun.lock` support.
+
 ## Current examples
 
 Git, Python, PostgreSQL and ripgrep use source builds. Node installs upstream Linux x64 archives. The compiler and its dependencies are ordinary packages. Use `const gcc = thorn.import("gcc")` and `tools: [gcc]`. When a tool needs other packages to run inside a build, declare those in its `requires` array.
