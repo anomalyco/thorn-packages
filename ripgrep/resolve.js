@@ -1,6 +1,5 @@
-import { githubReleases } from "../lib.js"
+import checksums from "./checksums.js"
 
 export default async function resolve() {
-  const versions = await githubReleases("BurntSushi/ripgrep")
-  return { versions: versions.filter(version => /^(15|16)\./.test(version)) }
+  return { versions: Object.keys(checksums) }
 }
