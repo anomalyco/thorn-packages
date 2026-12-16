@@ -1,4 +1,7 @@
 const gcc = thorn.import("gcc")
+const zlib = thorn.import("zlib")
+const zstd = thorn.import("zstd")
+const gmp = thorn.import("gmp")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const perl = thorn.import("perl")
@@ -12,7 +15,7 @@ const version = thorn.version
 export default thorn.build({
   name: "git",
   version,
-  tools: [gcc, make, coreutils, perl, curl, openssl, expat, ffi],
+  tools: [gcc, zlib, zstd, gmp, make, coreutils, perl, curl, openssl, expat, ffi],
   source: {
     url: `https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz`,
     checksums: "https://www.kernel.org/pub/software/scm/git/sha256sums.asc",

@@ -1,4 +1,5 @@
 const gcc = thorn.import("gcc")
+const zlib = thorn.import("zlib")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const perl = thorn.import("perl")
@@ -13,7 +14,7 @@ export default thorn.build({
   name: "postgres",
   version,
   source: { url, checksums: `${url}.sha256` },
-  tools: [gcc, make, coreutils, perl, bison, flex, m4],
+  tools: [gcc, zlib, make, coreutils, perl, bison, flex, m4],
   script: `
     mkdir -p "$out/lib/runtime"
     cp -L /usr/lib/x86_64-linux-gnu/libz.so.* "$out/lib/runtime/"

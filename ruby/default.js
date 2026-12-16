@@ -10,6 +10,8 @@ const yaml = thorn.unpack({
 })
 
 const gcc = thorn.import("gcc")
+const zlib = thorn.import("zlib")
+const gmp = thorn.import("gmp")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const pkgconf = thorn.import("pkgconf")
@@ -23,7 +25,7 @@ export default thorn.build({
     url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz",
     sha256: "6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589",
   },
-  tools: [gcc, make, coreutils, pkgconf, openssl, ffi, yaml],
+  tools: [gcc, zlib, gmp, make, coreutils, pkgconf, openssl, ffi, yaml],
   script: `
     mkdir -p "$out/lib/runtime"
     cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,crypt,z,ffi,yaml-0,gmp}.so.* "$out/lib/runtime/"

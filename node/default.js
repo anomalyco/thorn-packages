@@ -1,4 +1,5 @@
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
+const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
 const version = thorn.version
 const folder = `https://nodejs.org/dist/v${version}`
 const mac = thorn.platform === "darwin-arm64"
@@ -13,7 +14,7 @@ export default thorn.build({
     url: `${folder}/node-v${version}-${archive}`,
     checksums: `${folder}/SHASUMS256.txt`,
   },
-  tools: mac ? [] : [patchelf],
+  tools: mac ? [] : [patchelf, cxxruntime],
   script: mac ? 'cp -R bin lib include share "$out/"' : `
     cp -R bin lib include share "$out/"
     cp -L /usr/lib/x86_64-linux-gnu/{libatomic.so.1,libgcc_s.so.1,libstdc++.so.6} "$out/lib/"

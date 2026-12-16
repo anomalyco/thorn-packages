@@ -1,4 +1,5 @@
 const gcc = thorn.import("gcc")
+const zlib = thorn.import("zlib")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const pkgconf = thorn.import("pkgconf")
@@ -19,7 +20,7 @@ export default thorn.build({
     url: `https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz`,
     sha256: checksums[version],
   },
-  tools: [gcc, make, coreutils, pkgconf, openssl, sqlite, ffi, readline, compression],
+  tools: [gcc, zlib, make, coreutils, pkgconf, openssl, sqlite, ffi, readline, compression],
   script: `
     mkdir -p "$out/lib/runtime"
     cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,sqlite3,ffi,ncursesw,panelw,readline,tinfo,bz2,lzma,z}.so.* "$out/lib/runtime/"
