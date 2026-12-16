@@ -22,10 +22,11 @@ case ${1:-} in
     for dir in */; do
       if [[ -f ${dir}delegate.json ]];then validate "${dir}delegate.json";fi
       compgen -G "${dir}*.js" >/dev/null || [[ -f ${dir}delegate.json ]] || die "no recipe or delegation under $dir"
-    done ;;
+    done
+    exec node index.mjs --check ;;
   delegate)
     [[ $# == 4 && $2 =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || die "expected NAME PATTERN TARGET"
-    mkdir -p "$2"
+    [[ -f $2/package.json ]] || die "add $2/package.json with build, description, homepage and license first"
     file="$2/delegate.json"
     tmp=$(mktemp "$2/.delegate.XXXXXXXX")
     trap 'rm -f "$tmp"' EXIT

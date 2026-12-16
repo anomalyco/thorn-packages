@@ -38,6 +38,25 @@ function validate(name, result) {
   }
 }
 
+// A prebuilt Linux download must refuse other platforms rather than install an unusable binary.
+async function lint(name, files) {
+  for (const recipe of files.filter(file => file.endsWith(".js") && file !== "resolve.js")) {
+    const code = await readFile(`${name}/${recipe}`, "utf8")
+    if (code.includes("thorn.build(") && /https:\/\/[^"'`\s]*(linux|x86_64|amd64|x64)/i.test(code) && !code.includes("thorn.platform")) {
+      throw new Error(`${name}/${recipe} downloads a Linux archive without checking thorn.platform`)
+    }
+  }
+}
+
+const builds = ["source", "binary", "bootstrap", "source on Linux, binary on Apple Silicon"]
+function metadata(name, pkg) {
+  if (!builds.includes(pkg.build)) throw new Error(`missing or invalid build method for ${name}`)
+  for (const key of ["description", "homepage", "license"]) {
+    if (typeof pkg[key] !== "string" || !pkg[key]) throw new Error(`missing ${key} in ${name}/package.json`)
+  }
+  if (!pkg.homepage.startsWith("https://")) throw new Error(`invalid homepage for ${name}`)
+}
+
 const [mode] = process.argv.slice(2)
 if (mode && !["--offline", "--check"].includes(mode)) throw new Error("usage: ./registry index [--offline | --check]")
 const dir = `.index.tmp-${process.pid}`
@@ -48,13 +67,12 @@ try {
     if (!folder.isDirectory() || folder.name.startsWith(".")) continue
     const name = folder.name
     const files = await readdir(name)
-    const { build } = JSON.parse(await readFile(`${name}/package.json`, "utf8"))
-    if (!["source", "binary", "bootstrap", "source on Linux, binary on Apple Silicon"].includes(build)) {
-      throw new Error(`missing or invalid build method for ${name}`)
-    }
+    metadata(name, JSON.parse(await readFile(`${name}/package.json`, "utf8")))
+    await lint(name, files)
     const path = `.index/${name}.json`
     let result
     if (files.includes("resolve.js")) {
+      // Resolvers may contact upstream, so --offline and --check only re-validate their snapshots.
       if (mode) result = JSON.parse(await readFile(path, "utf8"))
       else {
         const { default: resolve } = await import(`./${name}/resolve.js`)
