@@ -7,7 +7,7 @@ thorn shell postgres@17.6
 thorn run node@22.13.0 -- node --version
 ```
 
-Use `thorn search` to browse the local catalog and `thorn info jq` to inspect a recipe selection. Run `thorn registry update` to fetch the latest snapshot from this repository. For local development, set `THORN_REGISTRY` to the absolute path of a checkout. Most recipes target Linux x86-64. Node, Go, Bun and Deno also declare Apple Silicon archives.
+Use `thorn search` to browse the local catalog and `thorn info jq` to inspect a recipe selection. Run `thorn registry update` to fetch the latest snapshot from this repository. For local development, set `THORN_REGISTRY` to the absolute path of a checkout. Most recipes target Linux x86-64. Apple Silicon packages include Node, Go, Bun, Deno, jq, fd, bat, just, zoxide, hyperfine, delta, bottom, dust, tealdeer, fzf, gh, lazygit, direnv, yq, shellcheck, starship, uv, scc, ripgrep. Check `thorn info NAME` for source versus prebuilt platform differences.
 
 ## Cache hints
 

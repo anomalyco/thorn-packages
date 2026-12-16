@@ -1,6 +1,7 @@
-const go = thorn.import("go")
+const binary = thorn.import("lazygit-bin")
+const go = thorn.import("go", { platform: "linux-amd64" })
 
-export default thorn.build({
+export default thorn.platform === "darwin-arm64" ? binary : thorn.build({
   name: "lazygit",
   version: "0.68.0",
   source: {

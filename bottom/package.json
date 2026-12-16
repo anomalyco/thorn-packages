@@ -1,5 +1,5 @@
 {
   "description": "Monitor CPU, memory, disks and processes in the terminal",
   "homepage": "https://github.com/ClementTsang/bottom",
-  "build": "source"
+  "build": "source on Linux, binary on Apple Silicon"
 }

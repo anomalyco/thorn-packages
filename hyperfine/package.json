@@ -1,5 +1,5 @@
 {
   "description": "Benchmark command-line programs",
   "homepage": "https://github.com/sharkdp/hyperfine",
-  "build": "source"
+  "build": "source on Linux, binary on Apple Silicon"
 }

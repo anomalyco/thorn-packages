@@ -1,9 +1,10 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
-const make = thorn.import("make")
+const binary = thorn.import("jq-bin")
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const make = thorn.import("make", { platform: "linux-amd64" })
 
-export default thorn.build({
+export default thorn.platform === "darwin-arm64" ? binary : thorn.build({
   name: "jq",
   version: "1.8.2",
   source: {

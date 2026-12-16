@@ -1,8 +1,9 @@
-const gcc = thorn.import("gcc")
-const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin")
+const binary = thorn.import("dust-bin")
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
 
-export default thorn.build({
+export default thorn.platform === "darwin-arm64" ? binary : thorn.build({
   name: "dust",
   version: "1.2.8",
   source: {

@@ -1,5 +1,5 @@
 {
   "description": "Process JSON on the command line",
   "homepage": "https://github.com/jqlang/jq",
-  "build": "source"
+  "build": "source on Linux, binary on Apple Silicon"
 }

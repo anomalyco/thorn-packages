@@ -1,9 +1,10 @@
-const make = thorn.import("make")
-const gcc = thorn.import("gcc")
-const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin")
+const binary = thorn.import("fd-bin")
+const make = thorn.import("make", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
 
-export default thorn.build({
+export default thorn.platform === "darwin-arm64" ? binary : thorn.build({
   name: "fd",
   version: "10.5.2",
   source: {
