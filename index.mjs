@@ -38,10 +38,14 @@ function validate(name, result) {
   }
 }
 
-// A prebuilt Linux download must refuse other platforms rather than install an unusable binary.
+// Every URL source pins a checksum, and a prebuilt Linux download must refuse
+// other platforms rather than install an unusable binary.
 async function lint(name, files) {
   for (const recipe of files.filter(file => file.endsWith(".js") && file !== "resolve.js")) {
     const code = await readFile(`${name}/${recipe}`, "utf8")
+    const urls = code.match(/\burl:/g)?.length ?? 0
+    const pins = code.match(/\b(sha256|checksums):/g)?.length ?? 0
+    if (urls > pins || /source:\s*["'`]https:/.test(code)) throw new Error(`${name}/${recipe} has a URL source without a pinned checksum`)
     if (code.includes("thorn.build(") && /https:\/\/[^"'`\s]*(linux|x86_64|amd64|x64)/i.test(code) && !code.includes("thorn.platform")) {
       throw new Error(`${name}/${recipe} downloads a Linux archive without checking thorn.platform`)
     }
