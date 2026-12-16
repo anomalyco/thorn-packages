@@ -1,5 +1,7 @@
 # thorn-packages
 
+**New packages should build from source.** Pin source code, declare the tools, and compile in the sandbox. A warm cache makes that build fast to install. Prebuilt alternatives belong under `NAME-bin`. Existing binary-only entries are migration work. See [the recipe policy](AGENTS.md).
+
 Thorn's default recipes. Each directory names a package. One file can build a whole version line. Adding a patch upstream does not require a commit here.
 
 ```sh
@@ -78,7 +80,7 @@ On Linux, `blood` builds the tagged source with the previous compiler seed and g
 
 ## Source builds and bootstrap inputs
 
-Prefer a pinned source archive and an explicit build script. Use a previous compiler release to break self-hosting cycles. Keep prebuilt alternatives under `NAME-bin` when converting user-facing programs, and label seed packages clearly. A cache hit for a source build does not change its classification.
+Use a pinned source archive and an explicit build script. Use a previous compiler release to break self-hosting cycles. Keep prebuilt alternatives under `NAME-bin` when converting user-facing programs, and label seed packages clearly. A cache hit for a source build does not change its classification.
 
 Set `build` in `package.json` so `thorn info` can show the method offline without evaluating the recipe. Use `source` for a local build, `binary` for a prebuilt distribution (including scripts that just repackage one), or `bootstrap` for foundation tools. Document platform exceptions explicitly. This describes the final artifact, not the full dependency closure.
 
