@@ -9,6 +9,19 @@ thorn run node@22.13.0 -- node --version
 
 Use `thorn search` to browse the local catalog and `thorn info jq` to inspect a recipe selection. Run `thorn registry update` to fetch the latest snapshot from this repository. For local development, set `THORN_REGISTRY` to the absolute path of a checkout. Most recipes target Linux x86-64. Node, Go, Bun and Deno also declare Apple Silicon archives.
 
+## Cache hints
+
+`cache.json` maps build IDs to canonical output digests, including build tools.
+It lets Thorn look up a signed program before installing the compiler. Update
+it from reviewed public pack indexes after publication, keeping older entries
+for locked recipes. The index contains no URLs or executable code.
+
+```sh
+jq -s '.[0] + (.[1].records | map({key: .id, value: .digest}) | from_entries)' \
+  cache.json /path/to/reviewed-index.json | jq -S . > cache.json.new &&
+  mv cache.json.new cache.json
+```
+
 ## Resolution
 
 Use `default.js` when the same instructions work for every release. For example, [Node](node/default.js) reads `thorn.version` for all majors, including 12 through 26. Add a numbered file only when the instructions change. The index selects exact versions for major selectors and aliases such as `node@lts`.
