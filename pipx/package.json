@@ -1,0 +1,4 @@
+{
+  "description": "Run Python applications in isolated virtual environments",
+  "homepage": "https://pipx.pypa.io/"
+}

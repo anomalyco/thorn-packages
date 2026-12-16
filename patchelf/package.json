@@ -1,0 +1,4 @@
+{
+  "description": "Edit ELF interpreters and runtime library paths",
+  "homepage": "https://github.com/NixOS/patchelf"
+}

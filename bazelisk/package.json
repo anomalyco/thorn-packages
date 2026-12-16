@@ -1,0 +1,4 @@
+{
+  "description": "Select and run the Bazel version specified by a project",
+  "homepage": "https://github.com/bazelbuild/bazelisk"
+}

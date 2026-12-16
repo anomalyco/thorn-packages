@@ -1,0 +1,4 @@
+{
+  "description": "NATS messaging server with JetStream support",
+  "homepage": "https://nats.io"
+}

@@ -1,0 +1,4 @@
+{
+  "description": "Streaming replication and recovery for SQLite databases",
+  "homepage": "https://litestream.io"
+}

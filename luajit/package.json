@@ -1,0 +1,4 @@
+{
+  "description": "Just-in-time compiler for Lua",
+  "homepage": "https://luajit.org/"
+}

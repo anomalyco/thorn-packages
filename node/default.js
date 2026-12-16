@@ -1,18 +1,19 @@
-const patchelf = thorn.import("patchelf")
+const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 const version = thorn.version
 const folder = `https://nodejs.org/dist/v${version}`
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported Node platform")
 
-if (thorn.platform !== "linux-amd64") throw new Error("Node currently targets Linux x64")
-
+const archive = mac ? "darwin-arm64.tar.gz" : "linux-x64.tar.xz"
 export default thorn.build({
   name: "node",
   version,
   source: {
-    url: `${folder}/node-v${version}-linux-x64.tar.xz`,
+    url: `${folder}/node-v${version}-${archive}`,
     checksums: `${folder}/SHASUMS256.txt`,
   },
-  tools: [patchelf],
-  script: `
+  tools: mac ? [] : [patchelf],
+  script: mac ? 'cp -R bin lib include share "$out/"' : `
     cp -R bin lib include share "$out/"
     cp -L /usr/lib/x86_64-linux-gnu/{libatomic.so.1,libgcc_s.so.1,libstdc++.so.6} "$out/lib/"
     patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/node"

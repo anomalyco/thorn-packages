@@ -1,0 +1,4 @@
+{
+  "description": "Kubernetes command-line client",
+  "homepage": "https://kubernetes.io/docs/reference/kubectl/"
+}

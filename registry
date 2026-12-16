@@ -11,7 +11,7 @@ validate() {
     ))' "$1" >/dev/null || die "invalid delegation: $1"
 }
 case ${1:-} in
-  index) exec node index.mjs ;;
+  index) shift; exec node index.mjs "$@" ;;
   resolve)
     [[ $# == 2 && $2 =~ ^[A-Za-z][A-Za-z0-9_-]*$ && -f $2/resolve.js ]] || die 'expected a package with resolve.js'
     exec node --input-type=module -e '

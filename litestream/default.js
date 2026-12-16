@@ -1,0 +1,16 @@
+const coreutils = thorn.import("coreutils")
+
+export default thorn.build({
+  name: "litestream",
+  version: "0.5.21",
+  source: {
+    url: "https://github.com/benbjohnson/litestream/releases/download/v0.5.21/litestream-0.5.21-linux-x86_64.tar.gz",
+    sha256: "c6bf22d41d4d33a1b7bdcab72babba74f412d20b3404ac4079dd32902c914cb6",
+    strip: 0,
+  },
+  tools: [coreutils],
+  script: `
+    mkdir -p "$out/bin"
+    install -m755 litestream "$out/bin/"
+  `,
+})

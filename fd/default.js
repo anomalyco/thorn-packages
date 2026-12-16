@@ -1,0 +1,13 @@
+export default thorn.build({
+  name: "fd",
+  version: "10.5.2",
+  source: {
+    url: "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-unknown-linux-musl.tar.gz",
+    sha256: "7e2d07fa2b8807642aaec67b7e2972a9fbe4db26fcb340a7372392db42b26694",
+  },
+  script: `
+    mkdir -p "$out/bin"
+    cp fd "$out/bin/fd"
+    chmod 755 "$out/bin/fd"
+  `,
+})

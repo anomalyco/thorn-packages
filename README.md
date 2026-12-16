@@ -7,13 +7,13 @@ thorn shell postgres@17.6
 thorn run node@22.13.0 -- node --version
 ```
 
-Check this repository out next to `thorn`, or set `THORN_REGISTRY` to the absolute checkout path. The current recipes target Linux x86-64.
+Use `thorn search` to browse the local catalog and `thorn info jq` to inspect a recipe selection. Run `thorn registry update` to fetch the latest snapshot from this repository. For local development, set `THORN_REGISTRY` to the absolute path of a checkout. Most recipes target Linux x86-64. Node, Go, Bun and Deno also declare Apple Silicon archives.
 
 ## Resolution
 
 Use `default.js` when the same instructions work for every release. For example, [Node](node/default.js) reads `thorn.version` for all majors, including 12 through 26. Add a numbered file only when the instructions change. The index selects exact versions for major selectors and aliases such as `node@lts`.
 
-For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/default.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. When an index is available, `postgres@17` selects its newest stable 17.x release. For a fresh source checkout, run `./registry index` before using floating selectors. The release includes the generated indexes.
+For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/default.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. When an index is available, `postgres@17` selects its newest stable 17.x release. Snapshots in `.index/` travel with the recipes in Git. Run `thorn registry update` to refresh a client explicitly.
 
 An exact version is never silently replaced. A missing archive or checksum fails. `thorn versions NAME` shows indexed releases and aliases, or recipe selectors when no index exists.
 
@@ -25,7 +25,7 @@ Run `./registry resolve ripgrep` with Node 22.18+ to print the index data. The o
 
 [lib.js](lib.js) provides `githubReleases("owner/repo")` for stable numeric tags with an optional leading v. It follows GitHub release pagination, fails on incomplete fetches and returns distinct versions in descending numeric order. [ripgrep/resolve.js](ripgrep/resolve.js) limits the results to versions Thorn knows how to build. A project with other naming conventions can implement its own resolver.
 
-These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Run `./registry index` to generate `.index/<name>.json` snapshots. These are generated data, not version lists to maintain in source. Thorn reads them at resolution time. Do not run resolvers from an untrusted checkout.
+These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Run `./registry index` to generate `.index/<name>.json` snapshots. Commit the generated data alongside your changes. For a fixed release, declare the version once as a literal in the recipe. `./registry index --offline` regenerates fixed pins without contacting upstream; `./registry index --check` verifies snapshots without changing them. Add a `package.json` with `description` and `homepage` for search. Thorn reads them at resolution time. Do not run resolvers from an untrusted checkout.
 
 ## Optional delegation
 

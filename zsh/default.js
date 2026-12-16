@@ -1,0 +1,8 @@
+export default thorn.unpack({
+  name: "zsh",
+  version: "5.9",
+  links: { "bin/zsh": "zsh-static" },
+  archives: [
+    { url: "https://deb.debian.org/debian/pool/main/z/zsh/zsh-static_5.9-4+b15_amd64.deb", sha256: "d5cb242b3a4d7a536540c30b4ea003d2e7f3d18a30fc2721f6ba11fbac99bfa8", prefix: "deb" },
+  ],
+})

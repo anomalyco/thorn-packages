@@ -1,0 +1,4 @@
+{
+  "description": "Customize Kubernetes manifests without templates",
+  "homepage": "https://kustomize.io/"
+}

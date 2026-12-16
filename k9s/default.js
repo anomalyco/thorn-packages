@@ -1,0 +1,15 @@
+const coreutils = thorn.import("coreutils")
+
+export default thorn.build({
+  name: "k9s",
+  version: "0.60.0",
+  source: {
+    url: "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz",
+    sha256: "5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d",
+    strip: 0,
+  },
+  tools: [coreutils],
+  script: `
+    install -Dm755 k9s "$out/bin/k9s"
+  `,
+})

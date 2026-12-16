@@ -1,0 +1,4 @@
+{
+  "description": "Run Kubernetes locally",
+  "homepage": "https://minikube.sigs.k8s.io/"
+}

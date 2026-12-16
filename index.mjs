@@ -1,14 +1,24 @@
-import { readdir, rmdir, mkdir, writeFile, rename } from "node:fs/promises"
+import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises"
 
-const dir = `.index.tmp-${process.pid}`
-await mkdir(dir)
-for (const folder of await readdir(".", {withFileTypes:true})) {
-  if (!folder.isDirectory() || folder.name.startsWith(".")) continue
-  const name = folder.name
-  if (!(await readdir(name)).includes("resolve.js")) continue
-  const {default: resolve} = await import(`./${name}/resolve.js`)
-  const result = await resolve()
-  const valid = s => typeof s === "string" && /^[A-Za-z0-9][A-Za-z0-9._+-]*$/.test(s)
+// Fixed releases carry the pin in the recipe. Read it as data, without loading
+// a build script or keeping a second inventory of versions by hand.
+async function fixed(name, files) {
+  const recipes = files.filter(file => file.endsWith(".js"))
+  const versions = []
+  for (const recipe of recipes) {
+    const code = await readFile(`${name}/${recipe}`, "utf8")
+    const exported = code.slice(code.lastIndexOf("export default"))
+    const match = exported.match(/^\s*version:\s*["']([^"']+)["']/m) ??
+      code.match(/^const version = ["']([^"']+)["']/m)
+    if (!match) throw new Error(`expected a literal version or resolve.js for ${name}/${recipe}`)
+    versions.push(match[1])
+  }
+  if (!versions.length && files.includes("delegate.json")) return
+  return { versions, fixed: true }
+}
+
+const valid = s => typeof s === "string" && /^[A-Za-z0-9][A-Za-z0-9._+-]*$/.test(s) && !s.includes("..")
+function validate(name, result) {
   const seen = new Set()
   for (const item of result.versions) {
     const version = typeof item === "string" ? item : item.version
@@ -19,9 +29,45 @@ for (const folder of await readdir(".", {withFileTypes:true})) {
   for (const [alias, version] of Object.entries(result.aliases ?? {})) {
     if (!valid(alias) || seen.has(alias) || !seen.has(version)) throw new Error(`invalid ${name} alias ${alias}`)
   }
-  console.log(`${name}: ${seen.size} releases`)
-  await writeFile(`${dir}/${name}.json`, JSON.stringify(result) + "\n")
 }
-await mkdir(".index", {recursive:true})
-for (const file of await readdir(dir)) await rename(`${dir}/${file}`, `.index/${file}`)
-await rmdir(dir)
+
+const [mode] = process.argv.slice(2)
+if (mode && !["--offline", "--check"].includes(mode)) throw new Error("usage: ./registry index [--offline | --check]")
+const dir = `.index.tmp-${process.pid}`
+await mkdir(dir)
+try {
+  let count = 0
+  for (const folder of await readdir(".", { withFileTypes: true })) {
+    if (!folder.isDirectory() || folder.name.startsWith(".")) continue
+    const name = folder.name
+    const files = await readdir(name)
+    const path = `.index/${name}.json`
+    let result
+    if (files.includes("resolve.js")) {
+      if (mode) result = JSON.parse(await readFile(path, "utf8"))
+      else {
+        const { default: resolve } = await import(`./${name}/resolve.js`)
+        result = await resolve()
+      }
+    } else result = await fixed(name, files)
+    if (!result) continue
+    validate(name, result)
+    const data = JSON.stringify(result) + "\n"
+    if (mode === "--check" && data !== await readFile(path, "utf8")) throw new Error(`stale index for ${name}`)
+    await writeFile(`${dir}/${name}.json`, data)
+    count++
+  }
+  const current = await readdir(dir)
+  await mkdir(".index", { recursive: true })
+  for (const file of await readdir(".index")) {
+    if (!file.endsWith(".json") || current.includes(file)) continue
+    if (mode === "--check") throw new Error(`stale index: ${file}`)
+    await rm(`.index/${file}`)
+  }
+  if (mode !== "--check") {
+    for (const file of current) await rename(`${dir}/${file}`, `.index/${file}`)
+  }
+  console.log(`${count} package indexes ${mode === "--check" ? "verified" : "generated"}`)
+} finally {
+  await rm(dir, { recursive: true, force: true })
+}

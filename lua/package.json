@@ -1,0 +1,4 @@
+{
+  "description": "Lua interpreter, bytecode compiler and development library",
+  "homepage": "https://www.lua.org/"
+}
