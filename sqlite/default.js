@@ -5,16 +5,16 @@ const make = thorn.import("make")
 
 export default thorn.build({
   name: "sqlite",
-  version: "3.40.1",
+  version: "3.55.0",
   source: {
-    url: "https://www.sqlite.org/2022/sqlite-autoconf-3400100.tar.gz",
-    sha256: "2c5dea207fa508d765af1ef620b637dcb06572afa6f01f0815bd5bbf864b33d9",
+    url: "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz",
+    sha256: "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
   },
   requires: [libc],
   tools: [gcc, coreutils, make],
   sysroot: true,
   script: `
-    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-readline --disable-dynamic-extensions
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-readline --disable-load-extension
     make -j6
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"

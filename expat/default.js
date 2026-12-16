@@ -4,10 +4,10 @@ const make = thorn.import("make")
 
 export default thorn.build({
   name: "expat",
-  version: "2.5.0",
+  version: "2.11.0",
   source: {
-    url: "https://github.com/libexpat/libexpat/releases/download/R_2_5_0/expat-2.5.0.tar.xz",
-    sha256: "ef2420f0232c087801abf705e89ae65f6257df6b7931d37846a193ef2e8cdcbe",
+    url: "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+    sha256: "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
   },
   tools: [gcc, coreutils, make],
   sysroot: true,

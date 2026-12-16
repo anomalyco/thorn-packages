@@ -4,10 +4,10 @@ const make = thorn.import("make")
 
 export default thorn.build({
   name: "zlib",
-  version: "1.2.13",
+  version: "1.4",
   source: {
-    url: "https://zlib.net/fossils/zlib-1.2.13.tar.gz",
-    sha256: "b3a24de97a8fdbc835b9833169501030b8977031bcb54b3b3ac13740f846ab30",
+    url: "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
+    sha256: "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
   },
   tools: [gcc, coreutils, make],
   sysroot: true,
