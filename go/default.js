@@ -1,20 +1,17 @@
-const binary = thorn.import("go-bin")
 const version = "1.27.5"
-const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported Go platform")
+if (thorn.platform !== "linux-amd64") throw new Error(`go builds from source only on linux-amd64; use go-bin on ${thorn.platform}`)
 
 // Go is self-hosting. The previous release is used only to build the new one.
-const seed = mac ? null : thorn.unpack({
+const seed = thorn.unpack({
   name: "go-seed",
   version: "1.26.11",
-  platform: thorn.platform,
   archives: [{
     url: "https://dl.google.com/go/go1.26.11.linux-amd64.tar.gz",
     sha256: "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
   }],
 })
 
-export default mac ? binary : thorn.build({
+export default thorn.build({
   name: "go",
   version,
   source: {

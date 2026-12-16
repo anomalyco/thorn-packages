@@ -1,5 +1,5 @@
 {
   "description": "Go compiler and developer tools",
   "homepage": "https://go.dev/",
-  "build": "source on Linux, binary on Apple Silicon"
+  "build": "source"
 }

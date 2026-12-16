@@ -1,5 +1,5 @@
 {
   "description": "Visualize disk usage by directory",
   "homepage": "https://github.com/bootandy/dust",
-  "build": "source on Linux, binary on Apple Silicon"
+  "build": "source"
 }

@@ -1,7 +1,7 @@
-const binary = thorn.import("scc-bin")
-const go = thorn.import("go", { platform: "linux-amd64" })
+if (thorn.platform !== "linux-amd64") throw new Error(`scc builds from source only on linux-amd64; use scc-bin on ${thorn.platform}`)
+const go = thorn.import("go")
 
-export default thorn.platform === "darwin-arm64" ? binary : thorn.build({
+export default thorn.build({
   name: "scc",
   version: "4.1.0",
   source: {

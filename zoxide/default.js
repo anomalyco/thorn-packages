@@ -1,9 +1,9 @@
-const binary = thorn.import("zoxide-bin")
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
-const rust = thorn.import("rust", { platform: "linux-amd64" })
-const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+if (thorn.platform !== "linux-amd64") throw new Error(`zoxide builds from source only on linux-amd64; use zoxide-bin on ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
 
-export default thorn.platform === "darwin-arm64" ? binary : thorn.build({
+export default thorn.build({
   name: "zoxide",
   version: "0.11.0",
   source: {
