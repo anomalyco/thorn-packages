@@ -14,7 +14,7 @@ export default thorn.build({
   tools: [gcc, coreutils, make],
   sysroot: true,
   script: `
-    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-readline --disable-load-extension
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-readline --disable-load-extension --soname=legacy
     make -j6
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
