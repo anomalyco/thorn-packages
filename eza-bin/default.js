@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`eza-bin is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "eza-bin",
   version: "0.23.5",

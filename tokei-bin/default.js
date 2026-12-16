@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`tokei-bin is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "tokei-bin",
   version: "12.1.2",

@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`ninja is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "ninja",
   version: "1.13.2",

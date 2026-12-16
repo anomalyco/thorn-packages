@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`elixir is only available for linux-amd64, not ${thorn.platform}`)
 const otp = thorn.build({
   name: "erlang-otp",
   version: "28.5.0.9",

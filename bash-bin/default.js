@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`bash-bin is only available for linux-amd64, not ${thorn.platform}`)
 const patchelf = thorn.import("patchelf")
 const pkg = thorn.unpack({
   name: "bash-debian",

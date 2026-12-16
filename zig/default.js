@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`zig is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "zig",
   version: "0.16.0",

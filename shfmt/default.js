@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`shfmt is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "shfmt",
   version: "3.15.0",

@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`bazel is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "bazel",
   version: "9.3.3",

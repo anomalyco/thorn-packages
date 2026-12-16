@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`java is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "java",
   version: "21.0.13.1",

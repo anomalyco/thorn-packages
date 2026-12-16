@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`fish is only available for linux-amd64, not ${thorn.platform}`)
 const patchelf = thorn.import("patchelf")
 const pkg = thorn.unpack({
   name: "fish-debian",

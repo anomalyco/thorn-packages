@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`cmake is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "cmake",
   version: "4.2.3",

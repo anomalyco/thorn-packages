@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`php is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "php",
   version: "8.5.8",

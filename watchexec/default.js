@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`watchexec is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "watchexec",
   version: "2.9.1",

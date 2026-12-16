@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`ruby is only available for linux-amd64, not ${thorn.platform}`)
 const yaml = thorn.unpack({
   name: "libyaml",
   version: "0.2.5",

@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`meson is only available for linux-amd64, not ${thorn.platform}`)
 const python = thorn.unpack({
   name: "cpython",
   version: "3.13.18",

@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`biome is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
 const patchelf = thorn.import("patchelf")
 

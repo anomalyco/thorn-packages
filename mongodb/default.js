@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`mongodb is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
 
 export default thorn.build({

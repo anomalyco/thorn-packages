@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`task is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "task",
   version: "3.55.0",

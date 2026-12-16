@@ -1,3 +1,5 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`atuin is only available for linux-amd64, not ${thorn.platform}`)
+
 export default thorn.build({
   name: "atuin",
   version: "18.28.0",
