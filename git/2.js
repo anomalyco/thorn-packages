@@ -22,7 +22,7 @@ export default thorn.build({
     cp -a /usr/lib/x86_64-linux-gnu/lib{curl,expat,z,zstd,gmp,ssl,crypto,ssh2,keyutils,brotlicommon,brotlidec,idn2,psl,unistring,nghttp2,com_err,gssapi_krb5,k5crypto,krb5,krb5support,ldap-2.5,lber-2.5,sasl2,gnutls,nettle,hogweed,ffi,p11-kit,tasn1,rtmp}.so.* "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
-    make -j8 LDFLAGS="$LDFLAGS" prefix="$out" NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
+    make -j8 LDFLAGS="$LDFLAGS" prefix="$out" INSTALL_SYMLINKS=YesPlease NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
       CURL_CONFIG=/usr/bin/curl-config all install
   `,
 })
