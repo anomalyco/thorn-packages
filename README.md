@@ -51,6 +51,18 @@ git diff
 
 The command edits the checkout for review. It does not grant repository access, execute upstream code, or authorize a binary cache. Confirm ownership when reviewing a delegation change.
 
+### Private releases
+
+The [Blood entry](blood/delegate.json) pins the upstream recipe by commit. The public registry contains neither the compiler nor the recipe. With repository access, an authenticated GitHub CLI, and a Thorn build supporting private delegations:
+
+```sh
+thorn registry update
+THORN_GITHUB_REPO=anomalyco/blood-private thorn install blood
+blood --version
+```
+
+Native compilation requires Clang 16+ or Xcode Command Line Tools. Use `./registry index --offline` after adding an exact release mapping. A delegation made exclusively of exact three-part releases gets an index for versions and prefix selection.
+
 ## Current examples
 
 Git, Python, PostgreSQL and ripgrep use source builds. Node installs upstream Linux x64 archives. The compiler and its dependencies are ordinary packages. Use `const gcc = thorn.import("gcc")` and `tools: [gcc]`. When a tool needs other packages to run inside a build, declare those in its `requires` array.

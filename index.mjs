@@ -13,7 +13,14 @@ async function fixed(name, files) {
     if (!match) throw new Error(`expected a literal version or resolve.js for ${name}/${recipe}`)
     versions.push(match[1])
   }
-  if (!versions.length && files.includes("delegate.json")) return
+  if (!versions.length && files.includes("delegate.json")) {
+    const rules = JSON.parse(await readFile(`${name}/delegate.json`, "utf8"))
+    // Exact release delegations already contain the entire version inventory.
+    // Leave patterns and floating refs to the normal delegation selector.
+    const selectors = Object.keys(rules)
+    if (!selectors.every(s => /^\d+\.\d+\.\d+$/.test(s))) return
+    versions.push(...selectors)
+  }
   return { versions, fixed: true }
 }
 
