@@ -1,12 +1,5 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`meson is only available for linux-amd64, not ${thorn.platform}`)
-const python = thorn.unpack({
-  name: "cpython",
-  version: "3.13.18",
-  archives: [{
-    url: "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
-    sha256: "ff74eb4cbfedf13968cb04545b4626bbcd1c05bf976f7dbaa625cb5143ef44b7",
-  }],
-})
+const python = thorn.import("python@3.13.18")
 
 export default thorn.build({
   name: "meson",
