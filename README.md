@@ -9,7 +9,7 @@ thorn shell postgres@17.6
 thorn run node@22.13.0 -- node --version
 ```
 
-Use `thorn search` to browse the local catalog and `thorn info jq` to inspect a recipe selection. Run `thorn registry update` to fetch the latest snapshot from this repository. For local development, set `THORN_REGISTRY` to the absolute path of a checkout. Most recipes target Linux x86-64. Apple Silicon packages include Node, Go, Bun, Deno, jq, fd, bat, just, zoxide, hyperfine, delta, bottom, dust, tealdeer, fzf, gh, lazygit, direnv, yq, shellcheck, starship, uv, scc, ripgrep. Check `thorn info NAME` for source versus prebuilt platform differences.
+Use `thorn search` to browse the local catalog and `thorn info jq` to inspect a recipe selection. Run `thorn registry update` to fetch the latest snapshot from this repository. For local development, set `THORN_REGISTRY` to the absolute path of a checkout. Most recipes target Linux x86-64 and fail on other platforms with an explicit error. Apple Silicon packages include Node, Bun, Deno, fzf, gh, direnv, yq, shellcheck, starship, uv and ripgrep, the npm, pnpm, yarn, TypeScript and Prettier wrappers, and the prebuilt `go-bin`, `jq-bin`, `fd-bin`, `bat-bin`, `just-bin`, `zoxide-bin`, `hyperfine-bin`, `delta-bin`, `bottom-bin`, `dust-bin`, `tealdeer-bin`, `lazygit-bin` and `scc-bin`. Source recipes such as `go` and `jq` build only on Linux and point to their `-bin` package elsewhere. ripgrep is the one exception: OpenCode's recipe needs it on Apple Silicon, so it uses the upstream release there. Check `thorn info NAME` for source versus prebuilt platform differences.
 
 ## Cache hints
 
@@ -30,7 +30,7 @@ Use `default.js` when the same instructions work for every release. For example,
 
 For `postgres@17.6`, try `postgres/17.6.js`, `postgres/17.js`, then `postgres/default.js`. The selected recipe gets `thorn.version` and produces a package. [postgres/17.js](postgres/17.js) constructs its archive and upstream checksum URL from the requested version. It handles 17.5, 17.6 and other compatible 17.x releases. When an index is available, `postgres@17` selects its newest stable 17.x release. Snapshots in `.index/` travel with the recipes in Git. Run `thorn registry update` to refresh a client explicitly.
 
-An exact version is never silently replaced. A missing archive or checksum fails. `thorn versions NAME` shows indexed releases and aliases, or recipe selectors when no index exists.
+An exact version is never silently replaced. A missing archive or checksum fails. Every URL source pins a SHA-256, either in the recipe or, for version lines, in the package's `checksums.js` (see [python](python/checksums.js)), which the recipe imports with `thorn.import("./checksums.js")` and its resolver lists as the index. Node, Git and PostgreSQL read upstream's published checksum file instead; that guards against corruption but adds no authenticity beyond HTTPS. `thorn versions NAME` shows indexed releases and aliases, or recipe selectors when no index exists.
 
 Projects record the chosen recipe, version, source digest and any Git pins in their own `thorn.lock`. Preserve repository history so a fresh machine can reconstruct old recipes. Each numbered recipe is self-contained: keep its source URL, tools, libraries and commands in that file.
 
@@ -38,9 +38,9 @@ Projects record the chosen recipe, version, source digest and any Git pins in th
 
 Run `./registry resolve ripgrep` with Node 22.18+ to print the index data. The optional `resolve.js` default export takes no arguments. It returns all supported releases as `{ versions, aliases? }`, with strings for ordinary releases, `{ version, recipe }` for exceptions, and optional aliases mapping names to exact versions. A consumer can filter one result for listing or selecting a version.
 
-[lib.js](lib.js) provides `githubReleases("owner/repo")` for stable numeric tags with an optional leading v. It follows GitHub release pagination, fails on incomplete fetches and returns distinct versions in descending numeric order. [ripgrep/resolve.js](ripgrep/resolve.js) limits the results to versions Thorn knows how to build. A project with other naming conventions can implement its own resolver.
+List only releases the recipe has been built against. [git/resolve.js](git/resolve.js) starts at 2.40, and [ripgrep/resolve.js](ripgrep/resolve.js) lists the releases in its `checksums.js`.
 
-These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Run `./registry index` to generate `.index/<name>.json` snapshots. Commit the generated data alongside your changes. For a fixed release, declare the version once as a literal in the recipe. `./registry index --offline` regenerates fixed pins without contacting upstream; `./registry index --check` verifies snapshots without changing them. Add a `package.json` with `description` and `homepage` for search. Thorn reads them at resolution time. Do not run resolvers from an untrusted checkout.
+These are ordinary JavaScript modules for registry maintainers. The Thorn CLI does not execute them. Run `./registry index` to generate `.index/<name>.json` snapshots. Commit the generated data alongside your changes. For a fixed release, declare the version once as a literal in the recipe. `./registry index --offline` regenerates fixed pins without contacting upstream; `./registry index --check` verifies snapshots without changing them. Both only re-validate the snapshots of packages with a `resolve.js`, since resolvers may contact upstream. `./registry check` validates delegations, `package.json` files, platform guards and index freshness. Add a `package.json` with `description`, `homepage`, `build` and an SPDX `license` for search. Thorn reads them at resolution time. Do not run resolvers from an untrusted checkout.
 
 ## Optional delegation
 
@@ -84,7 +84,7 @@ Use a pinned source archive and an explicit build script. Use a previous compile
 
 Set `build` in `package.json` so `thorn info` can show the method offline without evaluating the recipe. Use `source` for a local build, `binary` for a prebuilt distribution (including scripts that just repackage one), or `bootstrap` for foundation tools. Document platform exceptions explicitly. This describes the final artifact, not the full dependency closure.
 
-Make uses upstream's `build.sh` with no Make input. The GCC bootstrap package includes prebuilt support libraries so building zlib, zstd and GMP doesn't depend on the regular GCC package that consumes them. The compiler itself is still prebuilt. Source-built development libraries use `sysroot: true` just like unpacked ones.
+Make uses upstream's `build.sh` with no Make input. The GCC bootstrap package includes prebuilt support libraries so building zlib, zstd and GMP doesn't depend on the regular GCC package that consumes them. The regular `gcc` package copies it without those libraries and requires the source-built ones instead. The compiler itself is still prebuilt. Debian archives are pinned through `snapshot.debian.org`, which never deletes superseded builds. Source-built development libraries use `sysroot: true` just like unpacked ones.
 
 ## bpack
 
