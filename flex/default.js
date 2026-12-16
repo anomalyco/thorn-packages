@@ -6,6 +6,6 @@ export default thorn.unpack({
   sysroot: true,
   requires: [m4],
   archives: [
-    { url: "https://deb.debian.org/debian/pool/main/f/flex/flex_2.6.4-8.2_amd64.deb", sha256: "da3fd55dbb6aff4f7b3187580813e0ef707d0c596402e37c8fd144df60003636", prefix: "deb" },
+    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/f/flex/flex_2.6.4-8.2_amd64.deb", sha256: "da3fd55dbb6aff4f7b3187580813e0ef707d0c596402e37c8fd144df60003636", prefix: "deb" },
   ],
 })

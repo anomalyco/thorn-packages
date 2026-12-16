@@ -6,6 +6,6 @@ export default thorn.unpack({
   sysroot: true,
   requires: [libc, cxxruntime],
   archives: [
-    { url: "https://deb.debian.org/debian/pool/main/p/patchelf/patchelf_0.14.3-1+b1_amd64.deb", sha256: "0364b90e81faabbb9569076063952c7bcbf07f83d954a2f2602a163d65be60e6", prefix: "deb" },
+    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/p/patchelf/patchelf_0.14.3-1+b1_amd64.deb", sha256: "0364b90e81faabbb9569076063952c7bcbf07f83d954a2f2602a163d65be60e6", prefix: "deb" },
   ],
 })
