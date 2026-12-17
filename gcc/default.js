@@ -5,6 +5,7 @@ const gmp = thorn.import("gmp")
 const mpfr = thorn.import("mpfr")
 const mpc = thorn.import("mpc")
 const isl = thorn.import("isl")
+const binutils = thorn.import("binutils")
 const libc = thorn.import("libc")
 
 const version = thorn.version
@@ -16,9 +17,9 @@ export default thorn.build({
   source: {
     url: `https://mirrors.ocf.berkeley.edu/gnu/gcc/gcc-${version}/gcc-${version}.tar.xz`,
   },
-  requires: [libc, gmp, mpfr, mpc, isl],
+  requires: [libc, gmp, mpfr, mpc, isl, binutils],
   tools: [bootstrap, make, coreutils],
-  env: { gmp: gmp.path(), mpfr: mpfr.path(), mpc: mpc.path(), isl: isl.path() },
+  env: { gmp: gmp.path(), mpfr: mpfr.path(), mpc: mpc.path(), isl: isl.path(), binutils: binutils.path() },
   script: `
     deps="$PWD/deps"
     mkdir -p "$deps/include" "$deps/lib"
@@ -36,7 +37,7 @@ export default thorn.build({
       --disable-libsanitizer --disable-libssp --disable-libquadmath --disable-libvtv \
       --disable-libgomp --disable-libatomic --disable-libitm --disable-libstdcxx-pch \
       --disable-werror --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
-    make -j6
+    make -j8
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
@@ -47,11 +48,13 @@ export default thorn.build({
       cp -L "$file" "$out/lib/runtime/"
     done
     cp -L "$deps/lib/"*.so* "$out/lib/runtime/"
+    cp -a "$binutils/bin/." "$out/bin/"
+    cd ..
     mkdir -p "$out/share/licenses/gcc"
     cp COPYING3 COPYING3.LIB COPYING.RUNTIME COPYING "$out/share/licenses/gcc/"
-    for dep in gmp mpfr mpc isl; do
+    for dep in gmp mpfr mpc isl binutils; do
       case "$dep" in
-        gmp) src="$gmp";; mpfr) src="$mpfr";; mpc) src="$mpc";; isl) src="$isl";;
+        gmp) src="$gmp";; mpfr) src="$mpfr";; mpc) src="$mpc";; isl) src="$isl";; binutils) src="$binutils";;
       esac
       if [ -d "$src/share/licenses/$dep" ]; then cp -R "$src/share/licenses/$dep" "$out/share/licenses/"; fi
     done

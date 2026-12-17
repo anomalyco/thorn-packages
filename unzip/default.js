@@ -4,7 +4,7 @@ const coreutils = thorn.import("coreutils-bin")
 const libc = thorn.import("libc")
 
 const version = thorn.version
-const compact = version.replace(/\./g, "")
+const compact = version.split(".").join("")
 
 export default thorn.build({
   name: "unzip",

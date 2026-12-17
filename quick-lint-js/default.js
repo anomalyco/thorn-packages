@@ -17,7 +17,7 @@ export default thorn.build({
   requires: [libc],
   tools: [gcc, cmake, ninja, coreutils, patchelf],
   script: `
-    CC=gcc CXX=g++ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    CC=gcc CXX=g++ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DBUILD_TESTING=OFF -DQUICK_LINT_JS_ENABLE_BENCHMARKS=OFF -DQUICK_LINT_JS_ENABLE_VSCODE=OFF
     cmake --build build --target quick-lint-js -j6
     install -Dm755 build/quick-lint-js "$out/bin/quick-lint-js"
