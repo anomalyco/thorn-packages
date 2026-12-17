@@ -57,5 +57,8 @@ lto = "off"
 EOF
     export CARGO_NET_OFFLINE=true
     ./x.py install --skip-stage0-validation
+    mkdir -p "$out/share/licenses/rust"
+    cp LICENSE-APACHE LICENSE-MIT COPYRIGHT "$out/share/licenses/rust/"
+    cp -R LICENSES "$out/share/licenses/rust/"
   `,
 })
