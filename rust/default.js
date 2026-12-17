@@ -42,6 +42,7 @@ locked-deps = true
 jobs = 4
 [install]
 prefix = "$out"
+sysconfdir = "etc"
 [llvm]
 download-ci-llvm = false
 ninja = true
