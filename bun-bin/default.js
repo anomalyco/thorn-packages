@@ -14,6 +14,7 @@ export default thorn.build({
   source: mac ? {
     url: `https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip`,
   } : {
+    // The baseline (non-AVX2) build, so OpenCode's linux-x64-baseline target matches.
     url: `https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64-baseline.zip`,
   },
   script: `
