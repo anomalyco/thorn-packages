@@ -1,13 +1,13 @@
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "tokei",
-  version: "12.1.2",
+  version,
   source: {
-    url: "https://codeload.github.com/XAMPPRocky/tokei/tar.gz/refs/tags/v12.1.2",
-    sha256: "81ef14ab8eaa70a68249a299f26f26eba22f342fb8e22fca463b08080f436e50",
+    url: `https://codeload.github.com/XAMPPRocky/tokei/tar.gz/refs/tags/v${version}`,
   },
   tools: [rust, gcc, coreutils],
   vendor: "cargo",

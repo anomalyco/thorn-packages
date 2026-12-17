@@ -2,13 +2,13 @@ if (thorn.platform !== "linux-amd64") throw new Error(`just builds from source o
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "just",
-  version: "1.59.0",
+  version,
   source: {
-    url: "https://codeload.github.com/casey/just/tar.gz/refs/tags/1.59.0",
-    sha256: "20f876880851f1cc67fc7eb7589c7f7ccaa7612d827feac75797cf4a6ed729aa",
+    url: `https://codeload.github.com/casey/just/tar.gz/refs/tags/${version}`,
   },
   tools: [rust, gcc, coreutils],
   vendor: "cargo",

@@ -2,13 +2,13 @@ if (thorn.platform !== "linux-amd64") throw new Error(`zoxide builds from source
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "zoxide",
-  version: "0.11.0",
+  version,
   source: {
-    url: "https://codeload.github.com/ajeetdsouza/zoxide/tar.gz/refs/tags/v0.11.0",
-    sha256: "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508",
+    url: `https://codeload.github.com/ajeetdsouza/zoxide/tar.gz/refs/tags/v${version}`,
   },
   tools: [rust, gcc, coreutils],
   vendor: "cargo",
