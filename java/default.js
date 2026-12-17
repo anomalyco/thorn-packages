@@ -30,7 +30,7 @@ export default thorn.build({
     chmod 755 localbin/which
     export PATH="$PWD/localbin:$PATH"
 
-    bash configure --with-boot-jdk="$bootjdk" --with-conf-name=release --with-debug-level=release --with-native-debug-symbols=none --disable-warnings-as-errors --disable-javac-server --enable-headless-only --with-freetype=bundled --with-jobs=8 --with-build-user=thorn --prefix="$out"
+    bash configure --with-boot-jdk="$bootjdk" --with-conf-name=release --with-debug-level=release --with-native-debug-symbols=none --disable-warnings-as-errors --disable-javac-server --enable-headless-only --with-freetype=bundled --with-zlib=bundled --with-jobs=8 --with-build-user=thorn --prefix="$out"
     sed -i 's|BUILD_LOG_PIPE :=.*|BUILD_LOG_PIPE :=|' make/InitSupport.gmk
     sed -i 's|$(RM) $(strip $1).log && $(strip $2) > >($(TEE) -a $(strip $1).log) 2> >($(TEE) -a $(strip $1).log >&2)|$(strip $2)|' make/common/MakeBase.gmk
     sed -i 's|2> >($(GREP) -v .* >&2)|2> $@.err|' make/modules/java.base/gensrc/GensrcMisc.gmk
