@@ -55,6 +55,7 @@ download-rustc = false
 llvm-bitcode-linker = false
 llvm-tools = false
 lto = "off"
+deny-warnings = false
 EOF
     export CARGO_NET_OFFLINE=true
     ./x.py install --skip-stage0-validation
