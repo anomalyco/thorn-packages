@@ -1,12 +1,12 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`kubectx is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "kubectx",
-  version: "0.11.0",
+  version,
   source: {
-    url: "https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubectx_v0.11.0_linux_x86_64.tar.gz",
-    sha256: "08e031c54fbffb3f100e904e4eae94bba2730fedf4869921fda79e4d7a8f5d4c",
+    url: `https://github.com/ahmetb/kubectx/releases/download/v${version}/kubectx_v${version}_linux_x86_64.tar.gz`,
     strip: 0,
   },
   tools: [coreutils],

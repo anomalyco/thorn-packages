@@ -1,12 +1,12 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`opentofu is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "opentofu",
-  version: "1.13.11",
+  version,
   source: {
-    url: "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz",
-    sha256: "a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44",
+    url: `https://github.com/opentofu/opentofu/releases/download/v${version}/tofu_${version}_linux_amd64.tar.gz`,
     strip: 0,
   },
   tools: [coreutils],

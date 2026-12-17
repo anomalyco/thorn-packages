@@ -1,12 +1,12 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`micro is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "micro",
-  version: "2.0.15",
+  version,
   source: {
-    url: "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-linux64-static.tar.gz",
-    sha256: "267d238eac1e26ed053d13d4d48bd421b87f9eb538b604f0b2f74a85598b6cc2",
+    url: `https://github.com/micro-editor/micro/releases/download/v${version}/micro-${version}-linux64-static.tar.gz`,
   },
   tools: [coreutils],
   script: `
