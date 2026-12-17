@@ -19,7 +19,8 @@ const deps = thorn.build({
     (cd server && go mod download)
     (cd etcdutl && go mod download)
     (cd etcdctl && go mod download)
-    find "$out/cache/download" \( -name list -o -name '*.lock' \) -exec rm -f {} +
+    find "$out/cache/download" -name list -exec rm -f {} +
+    find "$out/cache/download" -name '*.lock' -exec rm -f {} +
   `,
 })
 
