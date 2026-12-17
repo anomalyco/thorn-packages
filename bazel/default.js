@@ -23,6 +23,10 @@ export default thorn.build({
     mkdir -p bin
     printf '#!/bin/sh\ncommand -v "$@"\n' > bin/which
     chmod 755 bin/which
+    for tool in unzip zip; do
+      printf '#!/bin/sh\nexec %s "$@"\n' "$(command -v $tool)" > "bin/$tool"
+      chmod 755 "bin/$tool"
+    done
     export PATH="$PWD/bin:$PATH"
     export EXTRA_BAZEL_ARGS="--experimental_collect_system_network_usage=false"
 
