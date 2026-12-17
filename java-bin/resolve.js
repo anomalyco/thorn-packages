@@ -15,7 +15,7 @@ export default async function resolve() {
       const version = `${releaseParts.join(".")}.${match[2]}`
       if (versions.includes(version)) continue
       versions.push(version)
-      if (!(match[1] in aliases)) aliases[match[1]] = version
+      if (match[1].split(".").length >= 3 && !(match[1] in aliases)) aliases[match[1]] = version
     }
   }
   return { versions, aliases }
