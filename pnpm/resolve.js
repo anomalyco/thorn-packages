@@ -4,8 +4,9 @@ export default async function resolve() {
   })
   if (!response.ok) throw new Error(`pnpm releases: HTTP ${response.status}`)
   const metadata = await response.json()
+  // pnpm 12 and newer npm packages only wrap a native binary download.
   const versions = Object.keys(metadata.versions)
-    .filter(version => /^\d+\.\d+\.\d+$/.test(version))
+    .filter(version => /^\d+\.\d+\.\d+$/.test(version) && Number(version.split(".")[0]) < 12)
     .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
   const aliases = {}
   const latest = metadata["dist-tags"]?.latest

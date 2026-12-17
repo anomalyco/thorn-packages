@@ -13,5 +13,7 @@ export default thorn.build({
     cp -R . "$out/lib/prettier/"
     printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' "$node" "$out/lib/prettier/bin/prettier.cjs" > "$out/bin/prettier"
     chmod 755 "$out/bin/prettier"
+    mkdir -p "$out/share/licenses/prettier"
+    cp LICENSE* "$out/share/licenses/prettier/"
   `,
 })

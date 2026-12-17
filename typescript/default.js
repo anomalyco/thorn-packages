@@ -15,5 +15,7 @@ export default thorn.build({
     chmod 755 "$out/bin/tsc"
     printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' "$node" "$out/lib/typescript/bin/tsserver" > "$out/bin/tsserver"
     chmod 755 "$out/bin/tsserver"
+    mkdir -p "$out/share/licenses/typescript"
+    cp LICENSE* "$out/share/licenses/typescript/"
   `,
 })

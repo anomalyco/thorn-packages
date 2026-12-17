@@ -15,5 +15,7 @@ export default thorn.build({
     chmod 755 "$out/bin/yarn"
     printf '#!/bin/sh\nexport PATH="%s/bin:%s:$PATH"\nexec "%s/node" "%s" "$@"\n' "$out" "$node" "$node" "$out/lib/yarn/bin/yarn.js" > "$out/bin/yarnpkg"
     chmod 755 "$out/bin/yarnpkg"
+    mkdir -p "$out/share/licenses/yarn"
+    cp LICENSE* "$out/share/licenses/yarn/"
   `,
 })

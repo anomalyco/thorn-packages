@@ -15,5 +15,7 @@ export default thorn.build({
     chmod 755 "$out/bin/npm"
     printf '#!/bin/sh\nexport PATH="%s/bin:%s:$PATH"\nexec "%s/node" "%s" "$@"\n' "$out" "$node" "$node" "$out/lib/npm/bin/npx-cli.js" > "$out/bin/npx"
     chmod 755 "$out/bin/npx"
+    mkdir -p "$out/share/licenses/npm"
+    cp LICENSE* "$out/share/licenses/npm/"
   `,
 })
