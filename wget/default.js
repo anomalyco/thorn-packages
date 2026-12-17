@@ -3,7 +3,9 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`wget is only avai
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
-const coreutils = mac ? thorn.import("coreutils") : thorn.import("coreutils-bin")
+const coreutilsSource = thorn.import("coreutils")
+const coreutilsBinary = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const coreutils = mac ? coreutilsSource : coreutilsBinary
 const openssl = thorn.import("openssl")
 const zlib = thorn.import("zlib")
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })

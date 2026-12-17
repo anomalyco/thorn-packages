@@ -4,7 +4,9 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`quick-lint-js is 
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
-const coreutils = mac ? thorn.import("coreutils") : thorn.import("coreutils-bin")
+const coreutilsSource = thorn.import("coreutils")
+const coreutilsBinary = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const coreutils = mac ? coreutilsSource : coreutilsBinary
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 const libc = thorn.import("libc", { platform: "linux-amd64" })
 
