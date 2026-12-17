@@ -1,0 +1,20 @@
+export default async function resolve() {
+  const versions = []
+  const headers = { "user-agent": "thorn-registry" }
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  for (let page = 1; ; page++) {
+    const response = await fetch(`https://api.github.com/repos/sharkdp/fd/releases?per_page=100&page=${page}`, { headers })
+    if (!response.ok) throw new Error(`sharkdp/fd releases: HTTP ${response.status}`)
+    const releases = await response.json()
+    for (const release of releases) {
+      if (release.draft || release.prerelease) continue
+      const match = release.tag_name.match(/^v(\d+\.\d+\.\d+)$/)
+      if (!match) continue
+      const version = match[1]
+      if (!versions.includes(version)) versions.push(version)
+    }
+    if (releases.length < 100) break
+  }
+  versions.sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
+  return { versions }
+}

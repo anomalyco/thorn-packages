@@ -1,6 +1,0 @@
-{
-  "description": "Benchmark command-line programs (prebuilt)",
-  "homepage": "https://github.com/sharkdp/hyperfine",
-  "build": "binary",
-  "license": "MIT OR Apache-2.0"
-}

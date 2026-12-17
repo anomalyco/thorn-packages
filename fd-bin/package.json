@@ -1,6 +1,0 @@
-{
-  "description": "Find files and directories by name or pattern (prebuilt)",
-  "homepage": "https://github.com/sharkdp/fd",
-  "build": "binary",
-  "license": "MIT OR Apache-2.0"
-}
