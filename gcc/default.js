@@ -33,6 +33,9 @@ export default thorn.build({
     mkdir build
     cd build
     export CPATH="$deps/include"
+    # gettext's linker probe in libstdc++'s configure misreads collect-ld and
+    # would turn off libstdc++ symbol versioning.
+    export acl_cv_prog_gnu_ld=yes
     export CFLAGS="-O1"
     export CXXFLAGS="-O1"
     export LDFLAGS="-L$deps/lib -Wl,--disable-new-dtags -Wl,-rpath,$deps/lib -Wl,-rpath,$out/lib/runtime"
@@ -40,7 +43,7 @@ export default thorn.build({
       --enable-languages=c,c++ --disable-bootstrap --disable-multilib --disable-nls \
       --disable-libsanitizer --disable-libssp --disable-libquadmath --disable-libvtv \
       --disable-libgomp --disable-libitm --disable-libstdcxx-pch \
-      --disable-werror --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
+      --disable-werror --enable-symvers=gnu --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
     make -j12
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
