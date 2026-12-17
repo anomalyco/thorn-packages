@@ -1,19 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`influxdb-cli is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`influxdb-cli builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "influxdb-cli",
   version,
   source: {
-    url: `https://dl.influxdata.com/influxdb/releases/influxdb2-client-${version}-linux-amd64.tar.gz`,
-    strip: 0,
+    url: `https://codeload.github.com/influxdata/influx-cli/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    install -m755 influx "$out/bin/"
-    mkdir -p "$out/share/licenses/influxdb-cli"
+
+    mkdir -p "$out/bin" "$out/share/licenses/influxdb-cli"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X main.version=${version}" -o "$out/bin/influx" ./cmd/influx
     cp LICENSE "$out/share/licenses/influxdb-cli/"
   `,
 })

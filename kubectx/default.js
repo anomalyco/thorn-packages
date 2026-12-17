@@ -1,18 +1,19 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`kubectx is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`kubectx builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "kubectx",
   version,
   source: {
-    url: `https://github.com/ahmetb/kubectx/releases/download/v${version}/kubectx_v${version}_linux_x86_64.tar.gz`,
-    strip: 0,
+    url: `https://codeload.github.com/ahmetb/kubectx/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 kubectx "$out/bin/kubectx"
-    mkdir -p "$out/share/licenses/kubectx"
+    mkdir -p "$out/bin" "$out/share/licenses/kubectx"
+    go build -mod=mod -trimpath -buildvcs=false -o "$out/bin/kubectx" ./cmd/kubectx
     cp LICENSE "$out/share/licenses/kubectx/"
   `,
 })

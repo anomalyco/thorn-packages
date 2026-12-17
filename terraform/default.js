@@ -1,18 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`terraform is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`terraform builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "terraform",
   version,
   source: {
-    url: `https://releases.hashicorp.com/terraform/${version}/terraform_${version}_linux_amd64.zip`,
-    strip: 0,
+    url: `https://codeload.github.com/hashicorp/terraform/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 terraform "$out/bin/terraform"
-    mkdir -p "$out/share/licenses/terraform"
-    cp LICENSE.txt "$out/share/licenses/terraform/"
+
+    mkdir -p "$out/bin" "$out/share/licenses/terraform"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X github.com/hashicorp/terraform/version.dev=no" -o "$out/bin/terraform" .
+    cp LICENSE "$out/share/licenses/terraform/"
   `,
 })

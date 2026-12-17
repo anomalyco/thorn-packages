@@ -1,16 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`minikube is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`minikube builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "minikube",
   version,
   source: {
-    url: `https://github.com/kubernetes/minikube/releases/download/v${version}/minikube-linux-amd64`,
-    file: "minikube",
+    url: `https://codeload.github.com/kubernetes/minikube/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 minikube "$out/bin/minikube"
+
+    mkdir -p "$out/bin" "$out/share/licenses/minikube"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X k8s.io/minikube/pkg/version.version=v${version} -X k8s.io/minikube/pkg/version.isoVersion=v${version}" -o "$out/bin/minikube" ./cmd/minikube
+    cp LICENSE "$out/share/licenses/minikube/"
   `,
 })

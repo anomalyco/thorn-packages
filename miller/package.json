@@ -1,6 +1,6 @@
 {
   "description": "Query and transform CSV, JSON, and other structured data with mlr",
   "homepage": "https://miller.readthedocs.io",
-  "build": "binary",
+  "build": "source",
   "license": "BSD-2-Clause"
 }

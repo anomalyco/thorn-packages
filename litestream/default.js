@@ -1,19 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`litestream is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`litestream builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "litestream",
   version,
   source: {
-    url: `https://github.com/benbjohnson/litestream/releases/download/v${version}/litestream-${version}-linux-x86_64.tar.gz`,
-    strip: 0,
+    url: `https://codeload.github.com/benbjohnson/litestream/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    install -m755 litestream "$out/bin/"
-    mkdir -p "$out/share/licenses/litestream"
+
+    mkdir -p "$out/bin" "$out/share/licenses/litestream"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X main.Version=${version}" -o "$out/bin/litestream" ./cmd/litestream
     cp LICENSE "$out/share/licenses/litestream/"
   `,
 })

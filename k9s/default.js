@@ -1,18 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`k9s is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`k9s builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "k9s",
   version,
   source: {
-    url: `https://github.com/derailed/k9s/releases/download/v${version}/k9s_Linux_amd64.tar.gz`,
-    strip: 0,
+    url: `https://codeload.github.com/derailed/k9s/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 k9s "$out/bin/k9s"
-    mkdir -p "$out/share/licenses/k9s"
+
+    mkdir -p "$out/bin" "$out/share/licenses/k9s"
+    go build -mod=mod -trimpath -buildvcs=false -tags netgo -ldflags "-X github.com/derailed/k9s/cmd.version=v${version}" -o "$out/bin/k9s" .
     cp LICENSE "$out/share/licenses/k9s/"
   `,
 })

@@ -1,20 +1,20 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`yq builds from source only on linux-amd64; use yq-bin on ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
-const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`yq is not available for ${thorn.platform}`)
 
 export default thorn.build({
   name: "yq",
   version,
-  source: mac ? {
-    url: `https://github.com/mikefarah/yq/releases/download/v${version}/yq_darwin_arm64`,
-    file: "yq",
-  } : {
-    url: `https://github.com/mikefarah/yq/releases/download/v${version}/yq_linux_amd64`,
-    file: "yq",
+  source: {
+    url: `https://codeload.github.com/mikefarah/yq/tar.gz/refs/tags/v${version}`,
   },
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    cp yq "$out/bin/yq"
-    chmod 755 "$out/bin/yq"
+
+    mkdir -p "$out/bin" "$out/share/licenses/yq"
+    go build -mod=mod -trimpath -buildvcs=false -o "$out/bin/yq" .
+    cp LICENSE "$out/share/licenses/yq/"
   `,
 })

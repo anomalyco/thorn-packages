@@ -1,16 +1,19 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`kubectl is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`kubectl builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "kubectl",
   version,
   source: {
-    url: `https://dl.k8s.io/release/v${version}/bin/linux/amd64/kubectl`,
-    file: "kubectl",
+    url: `https://codeload.github.com/kubernetes/kubernetes/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 kubectl "$out/bin/kubectl"
+    mkdir -p "$out/bin" "$out/share/licenses/kubectl"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X k8s.io/component-base/version.gitVersion=v${version} -X k8s.io/client-go/pkg/version.gitVersion=v${version}" -o "$out/bin/kubectl" ./cmd/kubectl
+    cp LICENSE "$out/share/licenses/kubectl/"
   `,
 })

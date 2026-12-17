@@ -1,6 +1,6 @@
 {
   "description": "Manage GitHub repositories, issues and pull requests from the terminal",
   "homepage": "https://github.com/cli/cli",
-  "build": "binary",
+  "build": "source",
   "license": "MIT"
 }

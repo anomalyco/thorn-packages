@@ -1,6 +1,6 @@
 {
   "description": "Open-source infrastructure as code CLI",
   "homepage": "https://opentofu.org/",
-  "build": "binary",
+  "build": "source",
   "license": "MPL-2.0"
 }

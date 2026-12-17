@@ -1,16 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`kind is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+if (thorn.platform !== "linux-amd64") throw new Error(`kind builds from source only on linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
 const version = thorn.version
 
 export default thorn.build({
   name: "kind",
   version,
   source: {
-    url: `https://github.com/kubernetes-sigs/kind/releases/download/v${version}/kind-linux-amd64`,
-    file: "kind",
+    url: `https://codeload.github.com/kubernetes-sigs/kind/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 kind "$out/bin/kind"
+
+    mkdir -p "$out/bin" "$out/share/licenses/kind"
+    go build -mod=mod -trimpath -buildvcs=false -o "$out/bin/kind" ./cmd/kind
+    cp LICENSE "$out/share/licenses/kind/"
   `,
 })
