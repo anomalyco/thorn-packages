@@ -9,6 +9,8 @@ const unzip = thorn.import("unzip")
 const perl = thorn.import("perl")
 const autoconf = thorn.import("autoconf")
 const file = thorn.import("file")
+const gzip = thorn.import("gzip")
+const tar = thorn.import("tar")
 
 const version = thorn.version
 const major = version.split(".")[0]
@@ -19,7 +21,7 @@ export default thorn.build({
   source: {
     url: `https://github.com/openjdk/jdk${major}u/archive/refs/tags/jdk-${version}-ga.tar.gz`,
   },
-  tools: [bootjdk, gxx, make, coreutils, zip, unzip, perl, autoconf, file],
+  tools: [bootjdk, gxx, make, coreutils, zip, unzip, perl, autoconf, file, gzip, tar],
   env: { bootjdk: bootjdk.path() },
   script: `
     mkdir -p localbin
