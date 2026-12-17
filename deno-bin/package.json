@@ -1,0 +1,6 @@
+{
+  "description": "Secure runtime for JavaScript, TypeScript and WebAssembly (prebuilt; source build needs prebuilt rusty_v8)",
+  "homepage": "https://deno.com/",
+  "build": "binary",
+  "license": "MIT"
+}

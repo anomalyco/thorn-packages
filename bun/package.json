@@ -1,6 +1,0 @@
-{
-  "description": "JavaScript and TypeScript runtime, package manager, bundler and test runner",
-  "homepage": "https://bun.com/",
-  "build": "binary",
-  "license": "MIT"
-}
