@@ -1,16 +1,31 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`bazel is only available for linux-amd64, not ${thorn.platform}`)
+const java = thorn.import("java-bin")
+const gxx = thorn.import("gxx-bootstrap")
+const unzip = thorn.import("unzip")
+const zip = thorn.import("zip")
+const coreutils = thorn.import("coreutils-bin")
+const perl = thorn.import("perl")
+
 const version = thorn.version
 
 export default thorn.build({
   name: "bazel",
   version,
   source: {
-    url: `https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-linux-x86_64`,
-    file: "bazel",
+    url: `https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip`,
   },
+  tools: [java, gxx, unzip, zip, coreutils, perl],
+  env: { JAVA_HOME: java.path() },
   script: `
-    mkdir -p "$out/bin"
-    cp bazel "$out/bin/"
-    chmod 755 "$out/bin/"*
+    mkdir -p bin
+    printf '#!/bin/sh\ncommand -v "$@"\n' > bin/which
+    chmod 755 bin/which
+    export PATH="$PWD/bin:$PATH"
+
+    ./compile.sh
+    mkdir -p "$out/bin" "$out/share/licenses/bazel"
+    cp output/bazel "$out/bin/bazel"
+    chmod 755 "$out/bin/bazel"
+    cp LICENSE "$out/share/licenses/bazel/"
   `,
 })
