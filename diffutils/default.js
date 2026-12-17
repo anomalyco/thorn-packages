@@ -1,17 +1,20 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`diffutils is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "diffutils",
-  version: "3.8",
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, coreutils, make],
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/diffutils/diffutils-3.8.tar.xz",
-    sha256: "a6bdd7d1b31266d11c4f4de6c1b748d4607ab0231af5188fc2533d0ae2438fec",
+    url: `https://mirror.csclub.uwaterloo.ca/gnu/diffutils/diffutils-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls

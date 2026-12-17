@@ -2,7 +2,7 @@ if (thorn.platform !== "linux-amd64") throw new Error(`fd builds from source onl
 const make = thorn.import("make")
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 
 export default thorn.build({
   name: "fd",

@@ -1,17 +1,20 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`gawk is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "gawk",
-  version: "5.2.1",
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, coreutils, make],
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/gawk/gawk-5.2.1.tar.xz",
-    sha256: "673553b91f9e18cc5792ed51075df8d510c9040f550a6f74e09c9add243a7e4f",
+    url: `https://mirror.csclub.uwaterloo.ca/gnu/gawk/gawk-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls

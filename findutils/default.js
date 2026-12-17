@@ -1,17 +1,20 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`findutils is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "findutils",
-  version: "4.9.0",
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, coreutils, make],
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/findutils/findutils-4.9.0.tar.xz",
-    sha256: "a2bfb8c09d436770edc59f50fa483e785b161a3b7b9d547573cb08065fd462fe",
+    url: `https://mirror.csclub.uwaterloo.ca/gnu/findutils/findutils-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls

@@ -1,18 +1,21 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`m4 is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "m4",
-  version: "1.4.19",
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, coreutils, make],
+  sysroot: !mac,
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/m4/m4-1.4.19.tar.xz",
-    sha256: "63aede5c6d33b6d9b13511cd0be2cac046f2e70fd0a07aa9573a04a82783af96",
+    url: `https://mirror.csclub.uwaterloo.ca/gnu/m4/m4-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
-  sysroot: true,
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls

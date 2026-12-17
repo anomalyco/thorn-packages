@@ -1,15 +1,18 @@
-const gcc = thorn.import("gcc")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`luajit is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "luajit",
-  version: "2.1.1795877850",
+  version,
   source: {
-    url: "https://codeload.github.com/LuaJIT/LuaJIT/tar.gz/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180",
-    sha256: "f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e",
+    url: `https://codeload.github.com/LuaJIT/LuaJIT/tar.gz/${version}`,
   },
-  tools: [gcc, make, coreutils],
+  tools: mac ? [make] : [gcc, make, coreutils],
   script: `
     make -j8 PREFIX="$out"
     make install PREFIX="$out"

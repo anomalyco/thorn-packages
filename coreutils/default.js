@@ -1,16 +1,19 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`coreutils is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "coreutils",
-  version: "9.1",
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, make],
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/coreutils/coreutils-9.1.tar.xz",
-    sha256: "61a1f410d78ba7e7f37a5a4f50e6d1320aca33375484a3255eddf17a38580423",
+    url: `https://mirror.csclub.uwaterloo.ca/gnu/coreutils/coreutils-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, make],
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls

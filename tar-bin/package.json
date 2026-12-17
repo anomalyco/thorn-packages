@@ -1,6 +1,0 @@
-{
-  "description": "GNU tape archive utility (prebuilt)",
-  "homepage": "https://www.gnu.org/software/tar/",
-  "build": "binary",
-  "license": "GPL-3.0-or-later"
-}

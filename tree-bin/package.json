@@ -1,6 +1,0 @@
-{
-  "description": "Display directory contents as a tree (prebuilt)",
-  "homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
-  "build": "binary",
-  "license": "GPL-2.0-or-later"
-}
