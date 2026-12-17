@@ -1,6 +1,6 @@
 {
   "description": "Cross-platform build system generator",
   "homepage": "https://cmake.org/",
-  "build": "binary",
+  "build": "source",
   "license": "BSD-3-Clause"
 }
