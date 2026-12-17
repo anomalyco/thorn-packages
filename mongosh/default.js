@@ -1,4 +1,10 @@
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`mongosh is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const node = thorn.import("node")
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
+const tools = mac ? [node] : [node, libc, cxxruntime, coreutils]
 const version = thorn.version
 const source = {
   url: `https://github.com/mongodb-js/mongosh/archive/refs/tags/v${version}.tar.gz`,
@@ -9,7 +15,7 @@ const deps = thorn.build({
   name: "mongosh-deps",
   version,
   source,
-  tools: [node],
+  tools,
   network: true,
   script: `
     npm ci --ignore-scripts --no-audit --no-fund
@@ -30,7 +36,7 @@ export default thorn.build({
   name: "mongosh",
   version,
   source,
-  tools: [node],
+  tools,
   env: { NODE: node.path("bin/node"), DEPS: deps.path(), VERSION: version },
   script: `
     cp -a "$DEPS/node_modules" .
