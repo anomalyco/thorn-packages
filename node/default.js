@@ -1,14 +1,13 @@
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`node is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const clang = thorn.import("clang-bootstrap", { platform: "linux-amd64" })
+const clang = thorn.import("clang-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const python = thorn.import("python", { platform: "linux-amd64" })
 const perl = thorn.import("perl", { platform: "linux-amd64" })
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
-const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
 
 const version = thorn.version
 
@@ -19,7 +18,7 @@ export default thorn.build({
     url: `https://nodejs.org/dist/v${version}/node-v${version}.tar.xz`,
     checksums: `https://nodejs.org/dist/v${version}/SHASUMS256.txt`,
   },
-  tools: mac ? [] : [clang, gcc, make, coreutils, python, perl, patchelf, cxxruntime],
+  tools: mac ? [] : [clang, gcc, make, coreutils, python, perl, patchelf],
   script: mac ? `
     export PYTHON="$(command -v python3)"
     export CC=clang

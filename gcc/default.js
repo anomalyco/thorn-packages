@@ -39,7 +39,7 @@ export default thorn.build({
     ../configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --libexecdir=/usr/lib \
       --enable-languages=c,c++ --disable-bootstrap --disable-multilib --disable-nls \
       --disable-libsanitizer --disable-libssp --disable-libquadmath --disable-libvtv \
-      --disable-libgomp --disable-libatomic --disable-libitm --disable-libstdcxx-pch \
+      --disable-libgomp --disable-libitm --disable-libstdcxx-pch \
       --disable-werror --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
     make -j12
     make DESTDIR="$out" install
