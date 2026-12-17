@@ -22,7 +22,7 @@ export default thorn.build({
     cp -L /usr/lib/x86_64-linux-gnu/lib{atomic.so.1,gcc_s.so.1,stdc++.so.6} "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
     export PYTHON="$(command -v python3)"
-    ./configure --prefix="$out"
+    ./configure --prefix="$out" --experimental-enable-pointer-compression --without-lief
     make -j4
     make install
     patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/node"
