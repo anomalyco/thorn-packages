@@ -34,11 +34,13 @@ export default thorn.build({
   env: { NODE: node.path("bin/node"), DEPS: deps.path(), VERSION: version },
   script: `
     cp -a "$DEPS/node_modules" .
+    chmod -R u+w node_modules
     for dir in "$DEPS"/packages/*/node_modules; do
       [ -d "$dir" ] || continue
       rel="\${dir#$DEPS/}"
       mkdir -p "$(dirname "$rel")"
       cp -a "$dir" "$rel"
+      chmod -R u+w "$rel"
     done
     export npm_config_offline=true npm_config_update_notifier=false
     npm run compile-cli
