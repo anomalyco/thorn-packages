@@ -1,6 +1,0 @@
-{
-  "description": "Search and sync shell history across machines",
-  "homepage": "https://github.com/atuinsh/atuin",
-  "build": "source",
-  "license": "MIT"
-}
