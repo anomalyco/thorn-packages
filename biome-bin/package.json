@@ -1,0 +1,6 @@
+{
+  "description": "Formatter and linter for web projects (prebuilt)",
+  "homepage": "https://biomejs.dev/",
+  "build": "binary",
+  "license": "MIT OR Apache-2.0"
+}
