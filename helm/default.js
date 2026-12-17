@@ -1,17 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`helm is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`helm is not available for ${thorn.platform}`)
+const go = thorn.import("go")
+const version = thorn.version
 
 export default thorn.build({
   name: "helm",
-  version: "4.3.3",
+  version,
   source: {
-    url: "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz",
-    sha256: "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656",
+    url: `https://codeload.github.com/helm/helm/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 helm "$out/bin/helm"
-    mkdir -p "$out/share/licenses/helm"
+
+    mkdir -p "$out/bin" "$out/share/licenses/helm"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X helm.sh/helm/v4/internal/version.version=v${version}" -o "$out/bin/helm" ./cmd/helm
     cp LICENSE "$out/share/licenses/helm/"
   `,
 })

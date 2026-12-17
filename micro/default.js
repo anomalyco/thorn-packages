@@ -1,18 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`micro is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`micro is not available for ${thorn.platform}`)
+const go = thorn.import("go")
+const version = thorn.version
 
 export default thorn.build({
   name: "micro",
-  version: "2.0.15",
+  version,
   source: {
-    url: "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-linux64-static.tar.gz",
-    sha256: "267d238eac1e26ed053d13d4d48bd421b87f9eb538b604f0b2f74a85598b6cc2",
+    url: `https://codeload.github.com/micro-editor/micro/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 micro "$out/bin/micro"
-    install -Dm644 micro.1 "$out/share/man/man1/micro.1"
-    mkdir -p "$out/share/licenses/micro"
+
+    mkdir -p "$out/bin" "$out/share/licenses/micro"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X github.com/zyedidia/micro/v2/internal/util.Version=${version}" -o "$out/bin/micro" ./cmd/micro
     cp LICENSE LICENSE-THIRD-PARTY "$out/share/licenses/micro/"
   `,
 })

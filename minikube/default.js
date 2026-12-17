@@ -1,16 +1,25 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`minikube is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`minikube is not available for ${thorn.platform}`)
+const go = thorn.import("go")
+const gcc = thorn.import("gcc")
+const libc = thorn.import("libc")
+const version = thorn.version
+const tags = mac ? "" : "-tags libvirt_dlopen "
+const cgo = mac ? "0" : "1"
 
 export default thorn.build({
   name: "minikube",
-  version: "1.39.0",
+  version,
   source: {
-    url: "https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-linux-amd64",
-    sha256: "b738496da01be06bbaf80c688f57ce25acd3849fbb518155f3a88e03ef555aa4",
-    file: "minikube",
+    url: `https://codeload.github.com/kubernetes/minikube/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: mac ? [go] : [go, gcc],
+  requires: mac ? [] : [libc],
+  vendor: "go",
+  env: { CGO_ENABLED: cgo, GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 minikube "$out/bin/minikube"
+    mkdir -p "$out/bin" "$out/share/licenses/minikube"
+    go build -mod=mod -trimpath -buildvcs=false ${tags}-ldflags "-X k8s.io/minikube/pkg/version.version=v${version} -X k8s.io/minikube/pkg/version.isoVersion=v${version}" -o "$out/bin/minikube" ./cmd/minikube
+    cp LICENSE "$out/share/licenses/minikube/"
   `,
 })

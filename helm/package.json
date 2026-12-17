@@ -1,6 +1,6 @@
 {
   "description": "Package manager for Kubernetes",
   "homepage": "https://helm.sh/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }

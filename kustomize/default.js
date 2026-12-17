@@ -1,12 +1,16 @@
+// Blocker: upstream's Go module lives in the kustomize/ subdirectory of the
+// kubernetes-sigs/kustomize mono-repo, while Thorn's Go vendoring expects
+// go.mod and go.sum at the archive root. Keep the versioned prebuilt download
+// until the engine can select a nested module.
 if (thorn.platform !== "linux-amd64") throw new Error(`kustomize is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "kustomize",
-  version: "5.8.3",
+  version,
   source: {
-    url: "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.8.3/kustomize_v5.8.3_linux_amd64.tar.gz",
-    sha256: "cb9e31198d3f63b44848bd0afc4c8efc56e6cfef9c93a4a39a211940e6decd61",
+    url: `https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv${version}/kustomize_v${version}_linux_amd64.tar.gz`,
     strip: 0,
   },
   tools: [coreutils],

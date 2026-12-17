@@ -1,6 +1,6 @@
 {
   "description": "Format shell scripts",
   "homepage": "https://github.com/mvdan/sh",
-  "build": "binary",
+  "build": "source",
   "license": "BSD-3-Clause"
 }

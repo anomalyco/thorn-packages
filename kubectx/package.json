@@ -1,6 +1,6 @@
 {
   "description": "Switch between Kubernetes contexts",
   "homepage": "https://github.com/ahmetb/kubectx",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }

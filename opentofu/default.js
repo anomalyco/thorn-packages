@@ -1,18 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`opentofu is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`opentofu is not available for ${thorn.platform}`)
+const go = thorn.import("go")
+const version = thorn.version
 
 export default thorn.build({
   name: "opentofu",
-  version: "1.13.11",
+  version,
   source: {
-    url: "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz",
-    sha256: "a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44",
-    strip: 0,
+    url: `https://codeload.github.com/opentofu/opentofu/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 tofu "$out/bin/tofu"
-    mkdir -p "$out/share/licenses/opentofu"
+
+    mkdir -p "$out/bin" "$out/share/licenses/opentofu"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X github.com/opentofu/opentofu/version.dev=no" -o "$out/bin/tofu" ./cmd/tofu
     cp LICENSE "$out/share/licenses/opentofu/"
   `,
 })

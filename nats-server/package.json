@@ -1,6 +1,6 @@
 {
   "description": "NATS messaging server with JetStream support",
   "homepage": "https://nats.io",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }

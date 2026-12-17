@@ -1,6 +1,6 @@
 {
   "description": "Kubernetes command-line client",
   "homepage": "https://kubernetes.io/docs/reference/kubectl/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }

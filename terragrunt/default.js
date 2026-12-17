@@ -1,16 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`terragrunt is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`terragrunt is not available for ${thorn.platform}`)
+const go = thorn.import("go")
+const version = thorn.version
 
 export default thorn.build({
   name: "terragrunt",
-  version: "1.2.4",
+  version,
   source: {
-    url: "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_linux_amd64",
-    sha256: "333353b0cf5de257062f8794028f6dafe3c321782776b3ae8462954afa740bf7",
-    file: "terragrunt",
+    url: `https://codeload.github.com/gruntwork-io/terragrunt/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 terragrunt "$out/bin/terragrunt"
+
+    mkdir -p "$out/bin" "$out/share/licenses/terragrunt"
+    go build -mod=mod -trimpath -buildvcs=false -ldflags "-X github.com/gruntwork-io/terragrunt/internal/version.Version=v${version}" -o "$out/bin/terragrunt" .
+    cp LICENSE.txt "$out/share/licenses/terragrunt/"
   `,
 })

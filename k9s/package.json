@@ -1,6 +1,6 @@
 {
   "description": "Terminal UI for managing Kubernetes clusters",
   "homepage": "https://k9scli.io/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }
