@@ -4,9 +4,9 @@
 const version = thorn.version
 const cxxruntime = thorn.import("cxxruntime")
 const libc = thorn.import("libc")
-if (thorn.platform !== "linux-amd64") throw new Error(`gxx-bin: these Linux x86-64 archives don't run on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`gxx-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
-  name: "gxx-bin",
+  name: "gxx-bootstrap",
   version,
   sysroot: true,
   links: {"bin/cc":"gcc","bin/c++":"g++-12","bin/g++":"g++-12"},

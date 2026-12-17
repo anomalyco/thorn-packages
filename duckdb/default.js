@@ -3,7 +3,7 @@ if (thorn.platform !== "linux-amd64") throw new Error(`duckdb is only available 
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
 const python = thorn.import("python")
-const gxx = thorn.import("gxx-bin@20261215T082954Z")
+const gxx = thorn.import("gxx-bootstrap@20261215T082954Z")
 const coreutils = thorn.import("coreutils-bin")
 const patchelf = thorn.import("patchelf")
 const cxxruntime = thorn.import("cxxruntime")

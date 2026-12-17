@@ -1,8 +1,8 @@
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`node is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const clang = thorn.import("clang-bin", { platform: "linux-amd64" })
-const gxx = thorn.import("gxx-bin@20261215T082954Z", { platform: "linux-amd64" })
+const clang = thorn.import("clang-bootstrap", { platform: "linux-amd64" })
+const gxx = thorn.import("gxx-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
 const make = thorn.import("make", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
 const python = thorn.import("python", { platform: "linux-amd64" })
