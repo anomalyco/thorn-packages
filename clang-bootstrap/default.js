@@ -1,3 +1,4 @@
+// Linux-only seed: Debian x86-64 compiler seed for Linux self-hosting; darwin-arm64 uses Apple's toolchain.
 // Minimal Debian 12 seed for compiling LLVM/Clang-family sources without a
 // source-built GCC: clang, lld, the clang resource headers, and runtime
 // libraries only. Uses the gcc-bootstrap seed for libc, libstdc++ and crt

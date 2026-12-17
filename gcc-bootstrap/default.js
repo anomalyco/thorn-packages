@@ -1,3 +1,4 @@
+// Linux-only seed: Debian x86-64 compiler seed for Linux self-hosting; darwin-arm64 uses Apple's toolchain.
 // Minimal Debian 12 seed that breaks the GCC self-hosting cycle: the C and C++
 // compilers and binutils plus the runtime libraries the seed itself links
 // against. Support libraries (gmp/mpfr/mpc/isl/zlib) are duplicated only as

@@ -1,5 +1,8 @@
-const gcc = thorn.import("gcc-bootstrap@20261215T082954Z")
-const coreutils = thorn.import("coreutils-bin")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`mpc is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const gcc = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
+const coreutils = mac ? thorn.import("coreutils") : thorn.import("coreutils-bin")
 const make = thorn.import("make")
 const gmp = thorn.import("gmp")
 const mpfr = thorn.import("mpfr")
@@ -14,10 +17,18 @@ export default thorn.build({
     url: `https://mirrors.ocf.berkeley.edu/gnu/mpc/mpc-${version}.${extension}`,
   },
   requires: [gmp, mpfr],
-  tools: [gcc, coreutils, make],
-  sysroot: true,
+  tools: mac ? [coreutils, make] : [gcc, coreutils, make],
+  sysroot: !mac,
   env: { gmp: gmp.path(), mpfr: mpfr.path() },
-  script: `
+  script: mac ? `
+    export CPATH="$gmp/include:$mpfr/include"
+    export LDFLAGS="-L$gmp/lib -L$mpfr/lib"
+    ./configure --prefix="$out" --with-gmp="$gmp" --with-mpfr="$mpfr"
+    make -j6
+    make install
+    mkdir -p "$out/share/licenses/mpc"
+    cp COPYING.LESSER "$out/share/licenses/mpc/"
+  ` : `
     deps="$PWD/deps"
     mkdir -p "$deps/include" "$deps/lib"
     for dep in "$gmp" "$mpfr"; do

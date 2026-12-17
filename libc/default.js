@@ -1,3 +1,4 @@
+// Linux-only seed: Debian x86-64 Linux glibc/header bootstrap; darwin-arm64 uses the system SDK.
 // Static system bootstrap: glibc, its headers, Linux UAPI headers and
 // libxcrypt. Pinned to a single Debian 12 snapshot because every source build
 // in the registry links against this libc and there is no earlier seed to

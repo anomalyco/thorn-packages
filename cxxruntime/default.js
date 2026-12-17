@@ -1,3 +1,4 @@
+// Linux-only seed: Debian x86-64 Linux compiler runtime bootstrap; darwin-arm64 uses the system runtime.
 // Static system bootstrap: minimal Debian 12 compiler runtime libraries
 // (libstdc++, libgcc_s and libatomic) needed to run binaries produced by the
 // prebuilt C++ toolchain seeds. Pinned because it is a system seed, not built

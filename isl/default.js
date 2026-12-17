@@ -1,5 +1,8 @@
-const gcc = thorn.import("gcc-bootstrap@20261215T082954Z")
-const coreutils = thorn.import("coreutils-bin")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`isl is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const gcc = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
+const coreutils = mac ? thorn.import("coreutils") : thorn.import("coreutils-bin")
 const make = thorn.import("make")
 const gmp = thorn.import("gmp")
 
@@ -12,10 +15,20 @@ export default thorn.build({
     url: `https://libisl.sourceforge.io/isl-${version}.tar.xz`,
   },
   requires: [gmp],
-  tools: [gcc, coreutils, make],
-  sysroot: true,
+  tools: mac ? [coreutils, make] : [gcc, coreutils, make],
+  sysroot: !mac,
   env: { gmp: gmp.path() },
-  script: `
+  script: mac ? `
+    export CPATH="$gmp/include"
+    export LDFLAGS="-L$gmp/lib"
+    ./configure --prefix="$out" --with-gmp-prefix="$gmp"
+    make -j6
+    make install
+    mkdir -p "$out/share/licenses/isl"
+    for license in COPYING LICENSE; do
+      if [ -f "$license" ]; then cp "$license" "$out/share/licenses/isl/"; fi
+    done
+  ` : `
     deps="$PWD/deps"
     mkdir -p "$deps/include" "$deps/lib"
     cp -a "$gmp/include/." "$deps/include/"
