@@ -8,21 +8,19 @@ export default thorn.build({
   name: "helix",
   version,
   source: {
-    url: `https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz`,
+    url: `https://codeload.github.com/helix-editor/helix/tar.gz/refs/tags/${version}`,
   },
   tools: [rust, gcc, coreutils],
   vendor: "cargo",
   script: `
+    # Helix's tree-sitter grammars include C++ scanners needing libstdc++ headers
+    # that Thorn's toolchain does not provide yet, so only the editor core and
+    # runtime data are built here; use helix-bin for precompiled grammars.
     export HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1
     cargo build --frozen --release -j6 --bin hx
-    mkdir -p "$TMPDIR/gitbin"
-    printf '#!/bin/sh\\nexit 0\\n' > "$TMPDIR/gitbin/git"
-    chmod 755 "$TMPDIR/gitbin/git"
-    PATH="$TMPDIR/gitbin:$PATH" HELIX_RUNTIME="$PWD/runtime" target/release/hx --grammar build
     install -Dm755 target/release/hx "$out/bin/hx"
-    mkdir -p "$out/bin/runtime/grammars"
+    mkdir -p "$out/bin/runtime"
     cp -R runtime/queries runtime/themes runtime/tutor "$out/bin/runtime/"
-    cp runtime/grammars/*.so "$out/bin/runtime/grammars/"
     mkdir -p "$out/share/licenses/helix"
     cp LICENSE "$out/share/licenses/helix/"
   `,

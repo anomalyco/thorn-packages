@@ -8,6 +8,8 @@ export default async function resolve() {
     const releases = await response.json()
     for (const release of releases) {
       if (release.draft || release.prerelease) continue
+      // Newer tokei releases don't publish prebuilt archives; only list releases with the binary.
+      if (!release.assets.some(asset => asset.name === "tokei-x86_64-unknown-linux-musl.tar.gz")) continue
       const match = release.tag_name.match(/^v(\d+\.\d+\.\d+)$/)
       if (match) versions.push(match[1])
     }

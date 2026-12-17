@@ -2,6 +2,7 @@ if (thorn.platform !== "linux-amd64") throw new Error(`ruff builds from source o
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
 const version = thorn.version
 
 export default thorn.build({
@@ -10,7 +11,7 @@ export default thorn.build({
   source: {
     url: `https://codeload.github.com/astral-sh/ruff/tar.gz/refs/tags/${version}`,
   },
-  tools: [rust, gcc, coreutils],
+  tools: [rust, gcc, coreutils, make],
   vendor: "cargo",
   script: `
     cargo build --frozen --release -j6 -p ruff --bin ruff
