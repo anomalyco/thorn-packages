@@ -1,21 +1,19 @@
-const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported fzf platform")
+const go = thorn.import("go")
+const version = thorn.version
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`fzf builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 
 export default thorn.build({
   name: "fzf",
-  version: "0.76.0",
-  source: mac ? {
-    url: "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz",
-    sha256: "f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a",
-    strip: 0,
-  } : {
-    url: "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz",
-    sha256: "7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5",
-    strip: 0,
+  version,
+  source: {
+    url: `https://codeload.github.com/junegunn/fzf/tar.gz/refs/tags/v${version}`,
   },
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    cp fzf "$out/bin/fzf"
-    chmod 755 "$out/bin/fzf"
+    mkdir -p "$out/bin" "$out/share/licenses/fzf"
+    go build -trimpath -buildvcs=false -ldflags="-s -w -X main.version=${version}" -o "$out/bin/fzf" .
+    cp LICENSE "$out/share/licenses/fzf/"
   `,
 })

@@ -1,6 +1,6 @@
 {
   "description": "Define and run multi-container Docker applications",
   "homepage": "https://docs.docker.com/compose/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }

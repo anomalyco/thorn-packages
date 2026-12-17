@@ -1,16 +1,19 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`bazelisk is only available for linux-amd64, not ${thorn.platform}`)
+const go = thorn.import("go")
+const version = thorn.version
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`bazelisk builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 
 export default thorn.build({
   name: "bazelisk",
-  version: "1.31.0",
+  version,
   source: {
-    url: "https://github.com/bazelbuild/bazelisk/releases/download/v1.31.0/bazelisk-linux-amd64",
-    sha256: "37c6c243a5a0d2cb6a16a74012c108c47ae9eb5c0455251881e66e7f393a4ce1",
-    file: "bazelisk",
+    url: `https://codeload.github.com/bazelbuild/bazelisk/tar.gz/refs/tags/v${version}`,
   },
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    cp bazelisk "$out/bin/"
-    chmod 755 "$out/bin/"*
+    mkdir -p "$out/bin" "$out/share/licenses/bazelisk"
+    go build -trimpath -buildvcs=false -ldflags="-X github.com/bazelbuild/bazelisk/core.BazeliskVersion=v${version}" -o "$out/bin/bazelisk" .
+    cp LICENSE "$out/share/licenses/bazelisk/"
   `,
 })

@@ -1,21 +1,19 @@
-const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported direnv platform")
+const go = thorn.import("go")
+const version = thorn.version
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`direnv builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 
 export default thorn.build({
   name: "direnv",
-  version: "2.38.2",
-  source: mac ? {
-    url: "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-arm64",
-    sha256: "30443c413e74614a53deb90234e9c97661b1041a0f4aca601ceb482a578ae8b6",
-    file: "direnv",
-  } : {
-    url: "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64",
-    sha256: "148820a187930d36ca6a204504e5cdb30d8396cd1a97e64c3b3f10d793c11247",
-    file: "direnv",
+  version,
+  source: {
+    url: `https://codeload.github.com/direnv/direnv/tar.gz/refs/tags/v${version}`,
   },
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    cp direnv "$out/bin/direnv"
-    chmod 755 "$out/bin/direnv"
+    mkdir -p "$out/bin" "$out/share/licenses/direnv"
+    go build -trimpath -buildvcs=false -o "$out/bin/direnv" .
+    cp LICENSE "$out/share/licenses/direnv/"
   `,
 })

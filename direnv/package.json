@@ -1,6 +1,6 @@
 {
   "description": "Load and unload environment variables as you change directories",
   "homepage": "https://github.com/direnv/direnv",
-  "build": "binary",
+  "build": "source",
   "license": "MIT"
 }
