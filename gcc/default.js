@@ -31,13 +31,15 @@ export default thorn.build({
     mkdir build
     cd build
     export CPATH="$deps/include"
+    export CFLAGS="-O1"
+    export CXXFLAGS="-O1"
     export LDFLAGS="-L$deps/lib -Wl,--disable-new-dtags -Wl,-rpath,$deps/lib -Wl,-rpath,$out/lib/runtime"
     ../configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --libexecdir=/usr/lib \
       --enable-languages=c,c++ --disable-bootstrap --disable-multilib --disable-nls \
       --disable-libsanitizer --disable-libssp --disable-libquadmath --disable-libvtv \
       --disable-libgomp --disable-libatomic --disable-libitm --disable-libstdcxx-pch \
       --disable-werror --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
-    make -j8
+    make -j12
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
@@ -56,7 +58,7 @@ export default thorn.build({
       case "$dep" in
         gmp) src="$gmp";; mpfr) src="$mpfr";; mpc) src="$mpc";; isl) src="$isl";; binutils) src="$binutils";;
       esac
-      if [ -d "$src/share/licenses/$dep" ]; then cp -R "$src/share/licenses/$dep" "$out/share/licenses/"; fi
+      if [ -d "$src/share/licenses/$dep" ]; then mkdir -p "$out/share/licenses/gcc/deps"; cp -R "$src/share/licenses/$dep" "$out/share/licenses/gcc/deps/"; fi
     done
   `,
 })
