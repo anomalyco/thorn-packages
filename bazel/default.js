@@ -27,8 +27,8 @@ export default thorn.build({
       printf '#!/bin/sh\nexec %s "$@"\n' "$(command -v $tool)" > "bin/$tool"
       chmod 755 "bin/$tool"
     done
-    export PATH="$PWD/bin:$PATH"
-    export EXTRA_BAZEL_ARGS="--experimental_collect_system_network_usage=false"
+    export PATH="/build/bin:$PATH"
+    export EXTRA_BAZEL_ARGS="--experimental_collect_system_network_usage=false --incompatible_strict_action_env=false"
 
     ./compile.sh
     mkdir -p "$out/bin" "$out/share/licenses/bazel"
