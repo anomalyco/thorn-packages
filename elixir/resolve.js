@@ -1,8 +1,10 @@
-export default async function resolve() {
-  const response = await fetch("https://builds.hex.pm/builds/elixir/builds.txt")
-  if (!response.ok) throw new Error(`Elixir releases: HTTP ${response.status}`)
-  const builds = await response.text()
-  const versions = Array.from(builds.matchAll(/^v(\d+\.\d+\.\d+)\s/gm), m => m[1])
+import { execFileSync } from "node:child_process"
+
+export default function resolve() {
+  const refs = execFileSync("git", [
+    "ls-remote", "--tags", "--refs", "https://github.com/elixir-lang/elixir.git",
+  ], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+  const versions = Array.from(refs.matchAll(/refs\/tags\/v(\d+\.\d+\.\d+)$/gm), m => m[1])
     .filter((v, i, all) => all.indexOf(v) === i)
     .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
   return { versions }

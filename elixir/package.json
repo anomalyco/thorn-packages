@@ -1,6 +1,6 @@
 {
-  "description": "Elixir compiler, interactive shell and Mix build tool with Erlang/OTP",
+  "description": "Elixir compiler, interactive shell and Mix build tool",
   "homepage": "https://elixir-lang.org/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }
