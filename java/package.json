@@ -1,0 +1,6 @@
+{
+  "description": "OpenJDK Java development kit and runtime",
+  "homepage": "https://openjdk.org/",
+  "build": "source",
+  "license": "GPL-2.0-only WITH Classpath-exception-2.0"
+}
