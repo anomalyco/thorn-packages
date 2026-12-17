@@ -1,11 +1,11 @@
-const node = thorn.import("node@24.24.0")
+const node = thorn.import("node")
+const version = thorn.version
 
 export default thorn.build({
   name: "npm",
-  version: "12.2.3",
+  version,
   source: {
-    url: "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
-    sha256: "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+    url: `https://registry.npmjs.org/npm/-/npm-${version}.tgz`,
   },
   env: { node: node.path("bin") },
   script: `
