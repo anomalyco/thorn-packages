@@ -3,12 +3,13 @@ const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "tree",
-  version: "2.1.0",
+  version,
   source: {
-    url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/t/tree/tree_2.1.0.orig.tar.gz",
-    sha256: "0160c535bff2b0dc6a830b9944e981e3427380f63e748da96ced7071faebabf6",
+    url: `https://github.com/Old-Man-Programmer/tree/archive/refs/tags/${version}.tar.gz`,
   },
   requires: [libc],
   tools: [gcc, coreutils, make],
