@@ -30,12 +30,12 @@ export default thorn.build({
   version,
   source,
   tools: mac ? [rust, cmake, ninja] : [rust, gcc, coreutils, cmake, ninja],
-  env: { DEPS: deps.path() },
+  env: { DEPS: deps.path(), FISH_BUILD_VERSION: version },
   script: `
     mkdir -p .cargo
     sed "s|@VENDOR@|$DEPS/vendor|" "$DEPS/config.toml" >> .cargo/config.toml
-    mkdir -p build/cargo/fish-docs/man/man1
-    CC=${mac ? "cc" : "gcc"} cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_DOCS=OFF -DWITH_MESSAGE_LOCALIZATION=OFF -DFISH_USE_SYSTEM_PCRE2=OFF -DCARGO_FLAGS='--locked;--offline' -DCMAKE_INSTALL_PREFIX="$out"
+    mkdir -p build/cargo/fish-docs/man/man1 build/user_doc/man/man1
+    CC=${mac ? "cc" : "gcc"} cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_DOCS=OFF -DBUILD_DOCS=OFF -DWITH_MESSAGE_LOCALIZATION=OFF -DWITH_GETTEXT=OFF -DFISH_USE_SYSTEM_PCRE2=OFF -DCARGO_FLAGS='--locked;--offline' -DCMAKE_INSTALL_PREFIX="$out"
     CARGO_BUILD_JOBS=6 cmake --build build -j6
     cmake --install build
     mkdir -p "$out/share/licenses/fish"
