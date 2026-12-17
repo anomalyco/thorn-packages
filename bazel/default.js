@@ -13,6 +13,7 @@ export default thorn.build({
   version,
   source: {
     url: `https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip`,
+    strip: 0,
   },
   tools: [java, gxx, unzip, zip, coreutils, perl],
   env: { JAVA_HOME: java.path() },
