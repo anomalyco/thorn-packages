@@ -27,7 +27,11 @@ export default async function resolve() {
   const aliases = { latest: bookwormVersions[0] }
   for (const v of [...bookwormVersions, ...versions]) {
     const upstream = v.match(/^(\d+(?:\.\d+)+)/)?.[1]
-    if (upstream && !(upstream in aliases)) aliases[upstream] = v
+    if (!upstream) continue
+    const parts = upstream.split(".")
+    for (const key of [upstream, parts.slice(0, 2).join("."), parts[0]]) {
+      if (!(key in aliases)) aliases[key] = v
+    }
   }
   return { versions, aliases }
 }
