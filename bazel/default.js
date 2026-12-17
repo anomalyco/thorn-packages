@@ -1,5 +1,6 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`bazel is only available for linux-amd64, not ${thorn.platform}`)
-const java = thorn.import("java-bin")
+// Bazel's bootstrap scripts pass -Xverify:none, which JDK 27 removed; JDK 21 is supported.
+const java = thorn.import("java-bin@21")
 const gxx = thorn.import("gxx-bootstrap")
 const unzip = thorn.import("unzip")
 const zip = thorn.import("zip")
