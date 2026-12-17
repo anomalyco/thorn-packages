@@ -1,16 +1,25 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`ninja is only available for linux-amd64, not ${thorn.platform}`)
+const libc = thorn.import("libc")
+const gxx = thorn.import("gxx-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const patchelf = thorn.import("patchelf")
+
+const version = thorn.version
 
 export default thorn.build({
   name: "ninja",
-  version: "1.13.2",
+  version,
   source: {
-    url: "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",
-    sha256: "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6",
-    strip: 0,
+    url: `https://github.com/ninja-build/ninja/archive/refs/tags/v${version}.tar.gz`,
   },
+  requires: [libc],
+  tools: [gxx, coreutils, patchelf],
   script: `
-    mkdir -p "$out/bin"
-    cp ninja "$out/bin/"
-    chmod 755 "$out/bin/"*
+    c++ -std=c++17 -O2 -DNDEBUG -DUSE_PPOLL -D__STDC_FORMAT_MACROS -D_LARGE_FILES -pthread -I. -o ninja \
+      src/build.cc src/build_log.cc src/clean.cc src/clparser.cc src/debug_flags.cc src/deps_log.cc src/depfile_parser.cc src/disk_interface.cc src/dyndep.cc src/dyndep_parser.cc src/edit_distance.cc src/elide_middle.cc src/eval_env.cc src/graph.cc src/graphviz.cc src/jobserver.cc src/jobserver-posix.cc src/json.cc src/lexer.cc src/line_printer.cc src/manifest_parser.cc src/metrics.cc src/missing_deps.cc src/ninja.cc src/parser.cc src/real_command_runner.cc src/state.cc src/status_printer.cc src/string_piece_util.cc src/subprocess-posix.cc src/util.cc src/version.cc
+    mkdir -p "$out/bin" "$out/lib" "$out/share/licenses/ninja"
+    install -m755 ninja "$out/bin/ninja"
+    cp -L /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 "$out/lib/"
+    patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/ninja"
+    cp COPYING "$out/share/licenses/ninja/"
   `,
 })
