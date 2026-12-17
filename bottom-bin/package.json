@@ -1,6 +1,0 @@
-{
-  "description": "Monitor CPU, memory, disks and processes in the terminal (prebuilt)",
-  "homepage": "https://github.com/ClementTsang/bottom",
-  "build": "binary",
-  "license": "MIT"
-}
