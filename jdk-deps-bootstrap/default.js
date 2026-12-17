@@ -1,6 +1,6 @@
 // Linux-only seed: Debian x86-64 headers and shared libraries needed to build
-// OpenJDK (alsa, cups, fontconfig, freetype, expat, libpng); darwin-arm64 uses
-// Apple's SDK libraries instead.
+// OpenJDK (alsa, cups, fontconfig, freetype, expat, libpng, and X11/Xext/Xrender/
+// Xrandr/Xtst/Xt/Xi); darwin-arm64 uses Apple's SDK libraries instead.
 const version = thorn.version
 const libc = thorn.import("libc")
 if (thorn.platform !== "linux-amd64") throw new Error(`jdk-deps-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
@@ -23,5 +23,44 @@ export default thorn.unpack({
     { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/f/fontconfig/libfontconfig-dev_2.14.1-4_amd64.deb`, sha256: "74f4bbde5795e4fb4c453308bd0eb8ef45d7ade3cf11b3c18394f9e2c15d28df", prefix: "deb" },
     { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/c/cups/libcupsimage2-dev_2.4.2-3+deb12u9_amd64.deb`, sha256: "26ca3889d85aecd60d9d2a9e356e15bf34eda729259607fd419f947c43cb4cdc", prefix: "deb" },
     { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/c/cups/libcupsimage2_2.4.2-3+deb12u9_amd64.deb`, sha256: "1262239a5f039a2688ee7722d210da99db0fcf707e47f37243a243591510899c", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libi/libice/libice-dev_1.0.10-1_amd64.deb`, sha256: "9d111d7e07104f7b9cc284d32e811ab01f376613f163b0580fbd7b61440ff669", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libi/libice/libice6_1.0.10-1_amd64.deb`, sha256: "452796e565c9d42386bd59990000ae9c37d85e142e00ee2b14df0787e2bbf970", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libp/libpthread-stubs/libpthread-stubs0-dev_0.4-1_amd64.deb`, sha256: "54632f160e1e8a43656a87195a547391038c4ca0f53291b849cd4457ba5dfde9", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libs/libsm/libsm-dev_1.2.3-1_amd64.deb`, sha256: "2ff8641d3217dc1a0f26514f5d8de2009669423a4aa0db46b3df564a8b367026", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libs/libsm/libsm6_1.2.3-1_amd64.deb`, sha256: "22a420890489023346f30fecef14ea900a0788e7bf959ef826aabb83944fccfb", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/u/util-linux/libuuid1_2.38.1-5+deb12u3_amd64.deb`, sha256: "5fff398321da62d28a842bcbabd193d72ae21724962c029dc32b1dc6b2deaeaf", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libx11/libx11-6_1.8.4-2+deb12u2_amd64.deb`, sha256: "d88c973e79fd9b65838d77624142952757e47a6eb1a58602acf0911cf35989f4", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libx11/libx11-data_1.8.4-2+deb12u2_all.deb`, sha256: "987a848aeb1c358e4186368871b0526f10bb14c6b53214ab3bf8b69abb830191", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libx11/libx11-dev_1.8.4-2+deb12u2_amd64.deb`, sha256: "8493220d4309af1907a1f2f6eeb204c8103dafcc368394fbc4a0858c28612ff9", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxau/libxau-dev_1.0.9-1_amd64.deb`, sha256: "d1a7f5d484e0879b3b2e8d512894744505e53d078712ce65903fef2ecfd824bb", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxau/libxau6_1.0.9-1_amd64.deb`, sha256: "679db1c4579ec7c61079adeaae8528adeb2e4bf5465baa6c56233b995d714750", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxcb/libxcb1_1.15-1_amd64.deb`, sha256: "fdc61332a3892168f3cc9cfa1fe9cf11a91dc3e0acacbc47cbc50ebaa234cc71", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxcb/libxcb1-dev_1.15-1_amd64.deb`, sha256: "c078c024114fdada06d3158af1771d7ed8763ab434cfbcbe6a334aa8a9cae358", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxdmcp/libxdmcp-dev_1.1.2-3_amd64.deb`, sha256: "c6733e5f6463afd261998e408be6eb37f24ce0a64b63bed50a87ddb18ebc1699", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxdmcp/libxdmcp6_1.1.2-3_amd64.deb`, sha256: "ecb8536f5fb34543b55bb9dc5f5b14c9dbb4150a7bddb3f2287b7cab6e9d25ef", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxext/libxext-dev_1.3.4-1+b1_amd64.deb`, sha256: "591456aba90eeed7a1c1b044d469fd7704bf7d83af9dc574bbe2efc4a2fd1dba", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxext/libxext6_1.3.4-1+b1_amd64.deb`, sha256: "504b7be9d7df4f6f4519e8dd4d6f9d03a9fb911a78530fa23a692fba3058cba6", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxfixes/libxfixes-dev_6.0.0-2_amd64.deb`, sha256: "75fd16d0f67f5d4eb718d81bfa15d0b2163637293e48f1e24e2c11f9af590dda", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxfixes/libxfixes3_6.0.0-2_amd64.deb`, sha256: "1cd616396ff2ecae77e6e8b5b7695d414f0146de2d147837a2a02165f99e1a2c", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxi/libxi-dev_1.8-1+b1_amd64.deb`, sha256: "80cd30f783e90a46b0190990d6194dc83d9c24d67a81cc2346f69b8e2ddc9590", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxi/libxi6_1.8-1+b1_amd64.deb`, sha256: "6c2fb5f241b311788990122c6e693915867cd8ed9d6da2e3524aec7ed3cdb4c0", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxrandr/libxrandr-dev_1.5.2-2+b1_amd64.deb`, sha256: "a0048d088226403419d9b0856e2d6d29a4facdd1708b6ceda095d7190f819ff3", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxrandr/libxrandr2_1.5.2-2+b1_amd64.deb`, sha256: "e2e10b672085ddf1d294cd689ed21bde5899325fd13626c2614b7d7b2d49a808", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxrender/libxrender-dev_0.9.10-1.1_amd64.deb`, sha256: "51be2e92b7bb9a81f8dbcad7a0086a58c779761c17f8aa13893b843bced0ae9b", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxrender/libxrender1_0.9.10-1.1_amd64.deb`, sha256: "b2a6d160578f359220101947c8d67059b44704a251e688de1d0b744fefedfd1a", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxt/libxt-dev_1.2.1-1.1_amd64.deb`, sha256: "4d1ccc5406d14b47a5bf3a40504d84d731a8efaf7fd971c792283b2279dcbb70", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxt/libxt6_1.2.1-1.1_amd64.deb`, sha256: "f736fe003286af34935460662f52d32267703d6a1931580ca01641aedf00e8dd", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxtst/libxtst-dev_1.2.3-1.1_amd64.deb`, sha256: "e81d9780229d2d5892148f95fa73d7aaa33ad9af0a14623782001a27034d1633", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libx/libxtst/libxtst6_1.2.3-1.1_amd64.deb`, sha256: "be67f1efe7cd3dbe9dc0d717e0a8c0959cc663950aa15a42636ab90b134f9cb5", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/l/lsb/lsb-base_11.6_all.deb`, sha256: "f8bedd167280e76636df3a1bc023cd2906d458916c1af4c1d7912c5b971fc642", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/s/sysvinit/sysvinit-utils_3.06-4_amd64.deb`, sha256: "11790842108768ec52432ea22e7b4f057232813b7c27ef6dfe1aba776a5cb90e", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorg/x11-common_7.7+23_all.deb`, sha256: "fc97c2f4495eb33a77501c7960928c0d2001e5c4b2aa438f1713e2082c23bacd", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorgproto/x11proto-core-dev_2022.1-1_all.deb`, sha256: "5fb73f674e174e766f489039f4e321bd6062986a8306643d71a07e4cc2e4edf7", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorgproto/x11proto-dev_2022.1-1_all.deb`, sha256: "3cab66a6591774188a568f9b54c4e7956f18da76e0e0fc4a779db5f6bcc3f148", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorgproto/x11proto-record-dev_2022.1-1_all.deb`, sha256: "c8342667f3c32a2b2db29d1883001e4b0327cd3516076c9432d255f06389f0e1", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorgproto/x11proto-render-dev_2022.1-1_all.deb`, sha256: "fcc0a30a0546178d9310631edd76fd8559e89147f85fccee9f7b4ade68a2af09", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorgproto/x11proto-xext-dev_2022.1-1_all.deb`, sha256: "0bbcfd1a308e9ac3d0c7dcdc2b08ae260bc28daf0411038b71e609aab4048d2c", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xorg-sgml-doctools/xorg-sgml-doctools_1.11-1.1_all.deb`, sha256: "168345058319094e475a87ace66f5fb6ae802109650ea8434d672117982b5d0a", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/x/xtrans/xtrans-dev_1.4.0-1_all.deb`, sha256: "9ce1af9464faee0c679348dd11cdf63934c12e734a64e0903692b0cb5af38e06", prefix: "deb" },
   ],
 })
