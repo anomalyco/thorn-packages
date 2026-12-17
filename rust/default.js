@@ -62,7 +62,6 @@ lto = "off"
 deny-warnings = false
 EOF
     export CARGO_NET_OFFLINE=true
-    export BOOTSTRAP_SKIP_TARGET_SANITY=1
     ./x.py install --skip-stage0-validation
     mkdir -p "$out/share/licenses/rust"
     cp LICENSE-APACHE LICENSE-MIT COPYRIGHT "$out/share/licenses/rust/"
