@@ -1,6 +1,0 @@
-{
-  "description": "Debian libcurl runtime and development sysroot bundle kept as a bootstrap for recipes that need the full libcurl dependency closure",
-  "homepage": "https://curl.se/",
-  "build": "bootstrap",
-  "license": "curl"
-}
