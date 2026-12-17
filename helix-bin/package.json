@@ -1,6 +1,0 @@
-{
-  "description": "Modal editor with built-in language server support (prebuilt)",
-  "homepage": "https://helix-editor.com/",
-  "build": "binary",
-  "license": "MPL-2.0"
-}
