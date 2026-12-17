@@ -1,0 +1,6 @@
+{
+  "description": "Integer set library for polyhedral compilation",
+  "homepage": "https://libisl.sourceforge.io/",
+  "build": "source",
+  "license": "MIT"
+}

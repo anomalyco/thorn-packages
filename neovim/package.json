@@ -1,6 +1,6 @@
 {
   "description": "Extensible Vim-based text editor",
   "homepage": "https://neovim.io/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0 AND Vim"
 }

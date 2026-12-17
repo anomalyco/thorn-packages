@@ -1,3 +1,10 @@
+// Linux-only seed: Debian x86-64 Linux glibc/header bootstrap; darwin-arm64 uses the system SDK.
+// Static system bootstrap: glibc, its headers, Linux UAPI headers and
+// libxcrypt. Pinned to a single Debian 12 snapshot because every source build
+// in the registry links against this libc and there is no earlier seed to
+// compile glibc from source against. Kept minimal: runtime loader/libc,
+// development headers and crt objects, kernel headers and libcrypt (split out
+// of glibc in Debian 12).
 if (thorn.platform !== "linux-amd64") throw new Error(`libc: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "libc",

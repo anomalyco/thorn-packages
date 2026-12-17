@@ -1,6 +1,6 @@
 {
   "description": "JavaScript linter with editor integration",
   "homepage": "https://quick-lint-js.com/",
-  "build": "binary",
+  "build": "source",
   "license": "GPL-3.0-or-later"
 }

@@ -1,0 +1,6 @@
+{
+  "description": "GNU assembler, linker and binary utilities",
+  "homepage": "https://www.gnu.org/software/binutils/",
+  "build": "source",
+  "license": "GPL-3.0-or-later"
+}

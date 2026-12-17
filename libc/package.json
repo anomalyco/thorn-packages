@@ -1,5 +1,5 @@
 {
-  "description": "GNU C library, loader and Linux headers",
+  "description": "GNU C library, loader and Linux headers (pinned Debian system bootstrap)",
   "homepage": "https://www.gnu.org/software/libc/",
   "build": "bootstrap",
   "license": "LGPL-2.1-or-later"
