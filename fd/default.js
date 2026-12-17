@@ -4,12 +4,13 @@ const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils-bin")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "fd",
-  version: "10.5.2",
+  version,
   source: {
-    url: "https://codeload.github.com/sharkdp/fd/tar.gz/refs/tags/v10.5.2",
-    sha256: "8991b6504cac33c00528050622dfe3f2a0db1be1a6faf99f69b46d1a8f737dc5",
+    url: `https://codeload.github.com/sharkdp/fd/tar.gz/refs/tags/v${version}`,
   },
   tools: [rust, gcc, coreutils, make],
   vendor: "cargo",
