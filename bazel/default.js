@@ -23,6 +23,7 @@ export default thorn.build({
     printf '#!/bin/sh\ncommand -v "$@"\n' > bin/which
     chmod 755 bin/which
     export PATH="$PWD/bin:$PATH"
+    export EXTRA_BAZEL_ARGS="--experimental_collect_system_network_usage=false"
 
     ./compile.sh
     mkdir -p "$out/bin" "$out/share/licenses/bazel"
