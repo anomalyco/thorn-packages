@@ -16,9 +16,15 @@ export default thorn.build({
   script: `
     tmp=$(mktemp -d)
     /bin/busybox dpkg-deb -x pkg.deb "$tmp"
-    mkdir -p "$out/bin" "$out/lib/x86_64-linux-gnu" "$out/share"
+    mkdir -p "$out/bin" "$out/lib/x86_64-linux-gnu"
     for root in "$tmp" "$tmp/usr"; do
-      if [ -d "$root/share" ]; then cp -R "$root/share/." "$out/share/"; fi
+      if [ -d "$root/share" ]; then
+        (cd "$root/share" && find . \\( -path './doc' -o -path './man' -o -path './locale' \\) -prune -o ! -type d -print) | while IFS= read -r rel; do
+          rel=\${rel#./}
+          mkdir -p "$out/share/$(dirname "$rel")"
+          cp -P "$root/share/$rel" "$out/share/$rel"
+        done
+      fi
     done
     cp -L /usr/lib/x86_64-linux-gnu/libtinfo.so.6 "$out/lib/x86_64-linux-gnu/"
     for command in bash clear_console; do

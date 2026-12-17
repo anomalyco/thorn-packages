@@ -21,7 +21,13 @@ export default thorn.build({
     chmod 755 "$out/bin/tar"
     cp -aL /usr/lib/x86_64-linux-gnu/libacl.so* /usr/lib/x86_64-linux-gnu/libselinux.so* /usr/lib/x86_64-linux-gnu/libpcre2-8.so* "$out/lib/x86_64-linux-gnu/"
     for root in "$tmp" "$tmp/usr"; do
-      if [ -d "$root/share" ]; then mkdir -p "$out/share"; cp -R "$root/share/." "$out/share/"; fi
+      if [ -d "$root/share" ]; then
+        (cd "$root/share" && find . \\( -path './doc' -o -path './man' -o -path './locale' \\) -prune -o ! -type d -print) | while IFS= read -r rel; do
+          rel=\${rel#./}
+          mkdir -p "$out/share/$(dirname "$rel")"
+          cp -P "$root/share/$rel" "$out/share/$rel"
+        done
+      fi
     done
     patchelf --force-rpath --set-rpath '$ORIGIN/../lib/x86_64-linux-gnu' "$out/bin/tar"
   `,
