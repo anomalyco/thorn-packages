@@ -1,6 +1,6 @@
 {
   "description": "Interactive line editing library and terminal headers",
   "homepage": "https://tiswww.case.edu/php/chet/readline/rltop.html",
-  "build": "binary",
+  "build": "source",
   "license": "GPL-3.0-or-later"
 }
