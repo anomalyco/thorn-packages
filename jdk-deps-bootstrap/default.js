@@ -20,5 +20,8 @@ export default thorn.unpack({
     { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/f/freetype/libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb`, sha256: "8043e479f73f29992d652e3f9dfe8b17f9780c7ea6330afe379ec5f9f188ac44", prefix: "deb" },
     { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/e/expat/libexpat1_2.5.0-1+deb12u2_amd64.deb`, sha256: "2255e62fc22a86d2c544b8a3f516da9aee19383ad5742722ab4ce7f66a30dbc8", prefix: "deb" },
     { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/libp/libpng1.6/libpng16-16_1.6.39-2+deb12u5_amd64.deb`, sha256: "a56d64bfaa9da12aafb83347909e62e6fd5fd251e6b34c194065911a30359978", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/f/fontconfig/libfontconfig-dev_2.14.1-4_amd64.deb`, sha256: "74f4bbde5795e4fb4c453308bd0eb8ef45d7ade3cf11b3c18394f9e2c15d28df", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/c/cups/libcupsimage2-dev_2.4.2-3+deb12u9_amd64.deb`, sha256: "26ca3889d85aecd60d9d2a9e356e15bf34eda729259607fd419f947c43cb4cdc", prefix: "deb" },
+    { url: `https://snapshot.debian.org/archive/debian/${version}/pool/main/c/cups/libcupsimage2_2.4.2-3+deb12u9_amd64.deb`, sha256: "1262239a5f039a2688ee7722d210da99db0fcf707e47f37243a243591510899c", prefix: "deb" },
   ],
 })
