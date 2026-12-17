@@ -1,17 +1,30 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`atuin is only available for linux-amd64, not ${thorn.platform}`)
+// Blocker: upstream atuin keeps shell integration assets in a top-level vendor/ directory
+// (and path-dependency sources on some refs). Thorn's cargo vendoring currently rejects any
+// existing vendor directory, so this source recipe needs the engine to vendor into a separate
+// directory or merge with an existing upstream vendor/ before it can build.
+// darwin-arm64 is blocked until a darwin-arm64 Rust toolchain is available: the
+// macOS build sandbox has no C compiler or linker, so the source build runs on
+// linux-amd64 only for now.
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`atuin builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "atuin",
-  version: "18.28.0",
+  version,
   source: {
-    url: "https://github.com/atuinsh/atuin/releases/download/v18.28.0/atuin-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "f497f5c9af88c45f2015683330d292939ede572283f86b11bf97102d221e0119",
+    url: `https://codeload.github.com/atuinsh/atuin/tar.gz/refs/tags/v${version}`,
   },
+  tools: mac ? [rust] : [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp atuin "$out/bin/atuin"
+    cargo build --frozen --release -j6 --bin atuin
+    mkdir -p "$out/bin" "$out/share/licenses/atuin"
+    cp target/release/atuin "$out/bin/atuin"
     chmod 755 "$out/bin/atuin"
-    mkdir -p "$out/share/licenses/atuin"
     cp LICENSE "$out/share/licenses/atuin/"
   `,
 })

@@ -1,21 +1,26 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`zoxide builds from source only on linux-amd64; use zoxide-bin on ${thorn.platform}`)
-const gcc = thorn.import("gcc")
+// darwin-arm64 is blocked until a darwin-arm64 Rust toolchain is available: the
+// macOS build sandbox has no C compiler or linker, so the source build runs on
+// linux-amd64 only for now.
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`zoxide builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils")
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "zoxide",
-  version: "0.11.0",
+  version,
   source: {
-    url: "https://codeload.github.com/ajeetdsouza/zoxide/tar.gz/refs/tags/v0.11.0",
-    sha256: "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508",
+    url: `https://codeload.github.com/ajeetdsouza/zoxide/tar.gz/refs/tags/v${version}`,
   },
-  tools: [rust, gcc, coreutils],
+  tools: mac ? [rust] : [rust, gcc, coreutils],
   vendor: "cargo",
   script: `
     cargo build --frozen --release -j6 --bin zoxide
-    install -Dm755 target/release/zoxide "$out/bin/zoxide"
-    mkdir -p "$out/share/licenses/zoxide"
+    mkdir -p "$out/bin" "$out/share/licenses/zoxide"
+    cp target/release/zoxide "$out/bin/zoxide"
+    chmod 755 "$out/bin/zoxide"
     cp LICENSE "$out/share/licenses/zoxide/"
   `,
 })

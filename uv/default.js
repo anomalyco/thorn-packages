@@ -1,19 +1,29 @@
+// darwin-arm64 is blocked until a darwin-arm64 Rust toolchain and make are available:
+// the macOS build sandbox has no C compiler or linker, and jemalloc's build script
+// invokes make, so the source build runs on linux-amd64 only for now.
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported uv platform")
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`uv builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const make = thorn.import("make", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "uv",
-  version: "0.13.16",
-  source: mac ? {
-    url: "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-apple-darwin.tar.gz",
-    sha256: "6705a3fdf9d789910aeb02bcd0b5aa865c62e7a524c5ef997599f263d98ec94c",
-  } : {
-    url: "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121",
+  version,
+  source: {
+    url: `https://codeload.github.com/astral-sh/uv/tar.gz/refs/tags/${version}`,
   },
+  tools: mac ? [rust] : [rust, gcc, coreutils, make],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp uv uvx "$out/bin/"
-    chmod 755 "$out/bin/"*
+    cargo build --frozen --release -j6 -p uv --bin uv --bin uvx
+    mkdir -p "$out/bin" "$out/share/licenses/uv"
+    cp target/release/uv "$out/bin/uv"
+    cp target/release/uvx "$out/bin/uvx"
+    chmod 755 "$out/bin/uv" "$out/bin/uvx"
+    cp LICENSE-APACHE "$out/share/licenses/uv/"
+    cp LICENSE-MIT "$out/share/licenses/uv/"
   `,
 })

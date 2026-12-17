@@ -1,6 +1,0 @@
-{
-  "description": "Look up command examples from the tldr pages (prebuilt)",
-  "homepage": "https://github.com/tealdeer-rs/tealdeer",
-  "build": "binary",
-  "license": "MIT OR Apache-2.0"
-}

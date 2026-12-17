@@ -1,23 +1,33 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`helix is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
-const patchelf = thorn.import("patchelf")
-const cxxruntime = thorn.import("cxxruntime")
+// darwin-arm64 is blocked until a darwin-arm64 Rust toolchain is available: the
+// macOS build sandbox has no C compiler or linker, so the source build runs on
+// linux-amd64 only for now.
+// Helix runtime data is installed beside hx; tree-sitter grammars are omitted on Linux
+// too because several grammar scanners need libstdc++ headers unavailable in Thorn's toolchain.
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`helix builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "helix",
-  version: "25.07.1",
+  version,
   source: {
-    url: "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-linux.tar.xz",
-    sha256: "3f08e63ecd388fff657ad39722f88bb03dcf326f1f2da2700d99e1dc40ab2e8b",
+    url: `https://codeload.github.com/helix-editor/helix/tar.gz/refs/tags/${version}`,
   },
-  tools: [coreutils, patchelf, cxxruntime],
+  tools: mac ? [rust] : [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    install -Dm755 hx "$out/bin/hx"
-    cp -R runtime "$out/bin/"
-    mkdir -p "$out/lib"
-    cp -L /usr/lib/x86_64-linux-gnu/{libgcc_s.so.1,libstdc++.so.6} "$out/lib/"
-    patchelf --force-rpath --set-rpath '$ORIGIN/../lib' "$out/bin/hx"
-    mkdir -p "$out/share/licenses/helix"
+    # Helix's tree-sitter grammars include C++ scanners needing libstdc++ headers
+    # that Thorn's Linux toolchain does not provide, so only the editor core and
+    # runtime data are built here; compiled grammars are omitted.
+    export HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1
+    cargo build --frozen --release -j6 --bin hx
+    mkdir -p "$out/bin/runtime" "$out/share/licenses/helix"
+    cp target/release/hx "$out/bin/hx"
+    cp -R runtime/queries runtime/themes runtime/tutor "$out/bin/runtime/"
+    chmod 755 "$out/bin/hx"
     cp LICENSE "$out/share/licenses/helix/"
   `,
 })
