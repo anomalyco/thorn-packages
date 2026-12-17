@@ -10,7 +10,7 @@ export default thorn.build({
   },
   tools: [go],
   vendor: "go",
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
 
     mkdir -p "$out/bin" "$out/share/licenses/litestream"

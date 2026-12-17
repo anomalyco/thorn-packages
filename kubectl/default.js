@@ -10,7 +10,7 @@ export default thorn.build({
   },
   tools: [go],
   vendor: "go",
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
     mkdir -p "$out/bin" "$out/share/licenses/kubectl"
     go build -mod=mod -trimpath -buildvcs=false -ldflags "-X k8s.io/component-base/version.gitVersion=v${version} -X k8s.io/client-go/pkg/version.gitVersion=v${version}" -o "$out/bin/kubectl" ./cmd/kubectl
