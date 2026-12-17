@@ -1,0 +1,6 @@
+{
+  "description": "Cross-platform home directory path management",
+  "homepage": "https://github.com/ofek/userpath",
+  "build": "source",
+  "license": "MIT"
+}

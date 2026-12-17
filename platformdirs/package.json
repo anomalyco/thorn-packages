@@ -1,0 +1,6 @@
+{
+  "description": "Determine appropriate platform-specific directories",
+  "homepage": "https://github.com/tox-dev/platformdirs",
+  "build": "source",
+  "license": "MIT"
+}

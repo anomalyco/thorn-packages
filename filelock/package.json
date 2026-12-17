@@ -1,0 +1,6 @@
+{
+  "description": "Platform-independent file locking",
+  "homepage": "https://github.com/tox-dev/filelock",
+  "build": "source",
+  "license": "MIT"
+}

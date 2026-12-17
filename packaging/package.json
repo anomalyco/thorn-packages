@@ -1,0 +1,6 @@
+{
+  "description": "Core utilities for Python packages",
+  "homepage": "https://github.com/pypa/packaging",
+  "build": "source",
+  "license": "Apache-2.0 OR BSD-2-Clause"
+}
