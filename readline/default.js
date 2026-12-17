@@ -1,10 +1,12 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`readline is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const ncurses = thorn.import("ncurses")
-
-const version = thorn.version
 
 export default thorn.build({
   name: "readline",
@@ -12,21 +14,24 @@ export default thorn.build({
   source: {
     url: `https://gnu.mirror.constant.com/readline/readline-${version}.tar.gz`,
   },
-  requires: [libc, ncurses],
-  tools: [gcc, coreutils, make, ncurses],
-  sysroot: true,
-  script: `
+  requires: mac ? [ncurses] : [libc, ncurses],
+  tools: mac ? [coreutils, make, ncurses] : [gcc, coreutils, make, ncurses],
+  sysroot: !mac,
+  env: mac ? { ncurses: ncurses.path() } : {},
+  script: mac ? `
+    export FORCE_UNSAFE_CONFIGURE=1
+    CFLAGS="-I$ncurses/include" LDFLAGS="-L$ncurses/lib" ./configure --prefix="$out" --with-curses --enable-shared
+    make -j6 SHLIB_LIBS="-lncursesw"
+    make install
+    mkdir -p "$out/share/licenses/readline"
+    cp COPYING "$out/share/licenses/readline/"
+  ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --with-curses --enable-shared
     make -j6 SHLIB_LIBS="-lncursesw -ltinfo"
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
-    libdir="$out/lib/x86_64-linux-gnu"
-    major=$(ls "$libdir"/libreadline.so.*.* 2>/dev/null | head -1 | xargs basename | awk -F. '{print $3}')
-    rm -f "$libdir"/libreadline.so "$libdir"/libreadline.so.* "$libdir"/libhistory.so "$libdir"/libhistory.so.*
-    ln -s "libreadline.so.$major" "$libdir/libreadline.so"
-    ln -s "libhistory.so.$major" "$libdir/libhistory.so"
     mkdir -p "$out/share/licenses/readline"
     cp COPYING "$out/share/licenses/readline/"
   `,

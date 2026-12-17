@@ -1,8 +1,9 @@
-const gcc = thorn.import("gcc")
-const make = thorn.import("make")
-const coreutils = thorn.import("coreutils-bin")
-
 const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`redis is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const make = thorn.import("make")
+const coreutils = thorn.import("coreutils")
 
 export default thorn.build({
   name: "redis",
@@ -10,7 +11,7 @@ export default thorn.build({
   source: {
     url: `https://download.redis.io/releases/redis-${version}.tar.gz`,
   },
-  tools: [gcc, make, coreutils],
+  tools: mac ? [coreutils, make] : [gcc, make, coreutils],
   script: `
     make -j4 MALLOC=libc BUILD_TLS=no OPTIMIZATION=-O2
     mkdir -p "$out/bin"

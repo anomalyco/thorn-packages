@@ -1,9 +1,11 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
-const make = thorn.import("make")
-
 const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`ncurses is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
+const make = thorn.import("make")
 
 export default thorn.build({
   name: "ncurses",
@@ -11,10 +13,17 @@ export default thorn.build({
   source: {
     url: `https://gnu.mirror.constant.com/ncurses/ncurses-${version}.tar.gz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
-  sysroot: true,
-  script: `
+  requires: mac ? [] : [libc],
+  tools: mac ? [coreutils, make] : [gcc, coreutils, make],
+  sysroot: !mac,
+  script: mac ? `
+    export CFLAGS="-O2 -fPIC"
+    ./configure --prefix="$out" --with-shared --with-normal --without-debug --without-ada --without-cxx --without-cxx-binding --without-manpages --enable-pc-files --enable-overwrite --enable-widec
+    make -j8
+    make install
+    mkdir -p "$out/share/licenses/ncurses"
+    cp COPYING "$out/share/licenses/ncurses/"
+  ` : `
     export CFLAGS="-O2 -fPIC"
     cp -a . "$TMPDIR/nc-normal"
     cp -a . "$TMPDIR/nc-wide"
@@ -22,13 +31,6 @@ export default thorn.build({
     (cd "$TMPDIR/nc-wide" && ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --with-shared --with-normal --without-debug --without-ada --without-cxx --without-cxx-binding --without-manpages --enable-pc-files --with-pkg-config-libdir=/usr/lib/x86_64-linux-gnu/pkgconfig --enable-overwrite --enable-widec && make -j8 && make DESTDIR="$out" install)
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
-    libdir="$out/lib/x86_64-linux-gnu"
-    rm -f "$libdir"/lib*.so "$libdir"/lib*.so.*
-    for a in "$libdir"/*.a; do
-      name=$(basename "$a" .a)
-      ln -s "$name.so.6" "$libdir/$name.so"
-    done
-    ln -sf libncurses.so.6 "$libdir/libcurses.so"
     mkdir -p "$out/share/licenses/ncurses"
     cp COPYING "$out/share/licenses/ncurses/"
   `,

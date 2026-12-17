@@ -1,12 +1,14 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`htop is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const ncurses = thorn.import("ncurses")
 const pkgconf = thorn.import("pkgconf")
-const patchelf = thorn.import("patchelf")
-
-const version = thorn.version
+const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "htop",
@@ -14,9 +16,19 @@ export default thorn.build({
   source: {
     url: `https://github.com/htop-dev/htop/releases/download/${version}/htop-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make, ncurses, pkgconf, patchelf],
-  script: `
+  requires: mac ? [] : [libc],
+  tools: mac ? [coreutils, make, ncurses, pkgconf] : [gcc, coreutils, make, ncurses, pkgconf, patchelf],
+  env: mac ? { ncurses: ncurses.path() } : {},
+  script: mac ? `
+    export PKG_CONFIG_PATH="$ncurses/lib/pkgconfig"
+    export CPPFLAGS="-I$ncurses/include"
+    export LDFLAGS="-L$ncurses/lib -Wl,-rpath,$out/lib"
+    ./configure --prefix="$out"
+    make -j8
+    make install
+    mkdir -p "$out/share/licenses/htop"
+    cp COPYING "$out/share/licenses/htop/"
+  ` : `
     ./configure --prefix=/usr
     make -j8
     make DESTDIR="$out" install
