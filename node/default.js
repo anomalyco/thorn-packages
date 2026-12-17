@@ -3,10 +3,8 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`node is only avai
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const clang = thorn.import("clang-bootstrap", { platform: "linux-amd64" })
 const gxx = thorn.import("gxx-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
-const make = thorn.import("make")
-const coreutilsSource = thorn.import("coreutils")
-const coreutilsBinary = thorn.import("coreutils-bin", { platform: "linux-amd64" })
-const coreutils = mac ? coreutilsSource : coreutilsBinary
+const make = thorn.import("make", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
 const python = thorn.import("python", { platform: "linux-amd64" })
 const perl = thorn.import("perl", { platform: "linux-amd64" })
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
@@ -21,7 +19,7 @@ export default thorn.build({
     url: `https://nodejs.org/dist/v${version}/node-v${version}.tar.xz`,
     checksums: `https://nodejs.org/dist/v${version}/SHASUMS256.txt`,
   },
-  tools: mac ? [make, coreutils] : [clang, gxx, make, coreutils, python, perl, patchelf, cxxruntime],
+  tools: mac ? [] : [clang, gxx, make, coreutils, python, perl, patchelf, cxxruntime],
   script: mac ? `
     export PYTHON="$(command -v python3)"
     export CC=clang
