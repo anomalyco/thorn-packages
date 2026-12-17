@@ -1,13 +1,16 @@
 const version = thorn.version
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`gzip is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "gzip",
-  requires: [libc],
-  tools: [gcc, coreutils, make],
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, coreutils, make],
   version,
   source: {
     url: `https://mirror.csclub.uwaterloo.ca/gnu/gzip/gzip-${version}.tar.gz`,

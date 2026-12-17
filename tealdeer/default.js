@@ -1,7 +1,7 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`tealdeer builds from source only on linux-amd64; use tealdeer-bin on ${thorn.platform}`)
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 
 export default thorn.build({
   name: "tealdeer",

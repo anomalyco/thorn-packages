@@ -1,6 +1,9 @@
 const version = thorn.version
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`ffi is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
 export default thorn.build({
@@ -9,9 +12,15 @@ export default thorn.build({
   source: {
     url: `https://github.com/libffi/libffi/releases/download/v${version}/libffi-${version}.tar.gz`,
   },
-  tools: [gcc, coreutils, make],
-  sysroot: true,
-  script: `
+  tools: mac ? [make] : [gcc, coreutils, make],
+  sysroot: !mac,
+  script: mac ? `
+    ./configure --prefix="$out" --disable-multi-os-directory --disable-docs
+    make -j6
+    make install
+    mkdir -p "$out/share/licenses/ffi"
+    cp LICENSE "$out/share/licenses/ffi/"
+  ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-multi-os-directory --disable-docs
     make -j6
     make DESTDIR="$out" install

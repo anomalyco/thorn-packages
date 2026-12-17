@@ -1,5 +1,5 @@
 const gcc = thorn.import("gcc")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 const ffi = thorn.import("ffi")
 if (thorn.platform !== "linux-amd64") throw new Error(`clang-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 

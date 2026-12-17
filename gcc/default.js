@@ -1,5 +1,5 @@
 const bootstrap = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 const gmp = thorn.import("gmp")
 const zstd = thorn.import("zstd")
 const cxxruntime = thorn.import("cxxruntime")

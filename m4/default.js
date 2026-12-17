@@ -1,14 +1,17 @@
 const version = thorn.version
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`m4 is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({
   name: "m4",
-  requires: [libc],
-  tools: [gcc, coreutils, make],
-  sysroot: true,
+  requires: mac ? [] : [libc],
+  tools: mac ? [make] : [gcc, coreutils, make],
+  sysroot: !mac,
   version,
   source: {
     url: `https://mirror.csclub.uwaterloo.ca/gnu/m4/m4-${version}.tar.xz`,

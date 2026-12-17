@@ -1,5 +1,5 @@
 const gcc = thorn.import("gcc-bootstrap")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
 export default thorn.build({

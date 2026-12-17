@@ -1,5 +1,5 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`terragrunt is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 
 export default thorn.build({
   name: "terragrunt",

@@ -1,6 +1,6 @@
 const gcc = thorn.import("gcc")
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 
 export default thorn.build({
   name: "eza",

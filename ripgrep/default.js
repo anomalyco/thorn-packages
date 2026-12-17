@@ -1,6 +1,6 @@
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust", { platform: "linux-amd64" })
-const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
 const checksums = thorn.import("./checksums.js")
 
 const version = thorn.version
