@@ -1,13 +1,13 @@
+const version = thorn.version
 const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
 
 export default thorn.build({
   name: "expat",
-  version: "2.11.0",
+  version,
   source: {
-    url: "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
-    sha256: "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+    url: `https://github.com/libexpat/libexpat/releases/download/R_${version.split(".").join("_")}/expat-${version}.tar.xz`,
   },
   tools: [gcc, coreutils, make],
   sysroot: true,

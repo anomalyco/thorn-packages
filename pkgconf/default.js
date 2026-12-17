@@ -1,3 +1,4 @@
+const version = thorn.version
 const libc = thorn.import("libc")
 const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
@@ -5,10 +6,9 @@ const make = thorn.import("make")
 
 export default thorn.build({
   name: "pkgconf",
-  version: "1.8.1",
+  version,
   source: {
-    url: "https://distfiles.ariadne.space/pkgconf/pkgconf-1.8.1.tar.xz",
-    sha256: "644361ada2942be05655d4452eb018791647c31bba429b287f1f68deb2dc6840",
+    url: `https://distfiles.ariadne.space/pkgconf/pkgconf-${version}.tar.xz`,
   },
   requires: [libc],
   tools: [gcc, coreutils, make],
