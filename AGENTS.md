@@ -9,23 +9,19 @@ Existing single-version or binary-unpack recipes (including most entries added i
 
 ---
 
-## 1. Build from source (separate bootstraps, no disguised binaries)
+## 1. Build from source
 
-- **Every bare package name (`foo`) compiles from upstream source inside Thorn's sandbox.**
-  - Downloading and copying a prebuilt executable is a binary recipe, even when wrapped in `thorn.build(...)`.
+- **Every package compiles from upstream source inside Thorn's sandbox.**
+  - Downloading and copying a prebuilt executable is a binary, even when wrapped in `thorn.build(...)`.
   - A signed binary cache hit is what makes installs fast; never skip compilation in the recipe to save time.
-- **Keep bootstrap seeds in separate `foo-bootstrap` packages.**
-  - If a toolchain is self-hosting or breaks a dependency cycle (Rust, Go, GCC, Clang, glibc, etc.), put the minimal prebuilt binary in `foo-bootstrap` with `"build": "bootstrap"`.
-  - The bare `foo` package imports `foo-bootstrap` and compiles `foo` from source (see `go/default.js` for the bootstrap-to-source pattern).
-  - Never ship a prebuilt toolchain directly under the bare name (e.g., `rust` must build from source using `rust-bootstrap`, not unpack `static.rust-lang.org` under `rust` labeled `"bootstrap"`).
-  - Keep bootstrap inputs minimal and comment which cycle they break. Verify seed downloads with upstream's checksum file, or let Thorn record the digest in the consumer's `thorn.lock`.
-  - Pin Debian bootstrap archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
-- **No `foo-bin` packages unless building from source is genuinely impossible.**
-  - Don't keep prebuilt alternatives next to a source package. When `foo` builds from source, delete `foo-bin`.
-  - Source recipes build on every supported platform (linux-amd64 and darwin-arm64). A missing Mac build is a recipe to fix, not a reason for `foo-bin`.
-  - Only closed-source software, or a build that's blocked by something concrete (for example a missing offline vendoring layer in Thorn), gets `foo-bin`. Document the blocker in the recipe and in `package.json`, and remove the package once the blocker is gone.
-  - Never hide a binary download behind a bare source-looking name or `"bootstrap"`.
-  - Never silently fall back from a failing source build to a prebuilt binary.
+- **`foo-bin` exists only to bootstrap `foo`.**
+  - A self-hosting toolchain or a dependency cycle (Rust, Go, GCC, Clang, glibc, etc.) gets a `foo-bin` package holding the prebuilt seed, with `"build": "binary"`. The `foo` recipe imports it and compiles `foo` from source (`thorn.import("rust-bin@{major}.{minor-1}")`).
+  - There are no other `-bin` packages: no prebuilt alternatives next to source packages, and no `-bin` for platforms a source recipe doesn't support yet. Fix the recipe instead.
+  - Keep seeds minimal and comment which cycle they break. Seeds are versioned like every other package.
+  - Pin Debian archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
+- **Source recipes build on every supported platform** (linux-amd64 and darwin-arm64). Use `thorn.platform` for per-platform differences, and document any concrete reason a package can only build on one platform.
+- **Software that can't be built from source** (closed source, or blocked by a missing Thorn feature) doesn't belong under a bare name. Leave it out, or build the missing support in Thorn first, and write down the blocker.
+- **Never silently fall back** from a failing source build to a prebuilt binary.
 
 ---
 
@@ -37,7 +33,7 @@ The whole point of `thorn-packages` is that a user can run `thorn install foo@1.
   - Construct the upstream source URL from `thorn.version` (see `node/default.js`, `git/2.js`, `postgres/17.js`).
   - Add a numbered file (e.g., `2.js`, `17.js`, `3.13.js`) **only** when the build instructions actually change for a major/minor line — never to pin a single release.
   - Do **not** hardcode a literal `version: "x.y.z"` and single `sha256` inside `default.js`.
-  - **No exceptions:** `*-bootstrap` seeds are versioned packages too. They download whatever `thorn.version` asks for and list releases in `resolve.js`. The package that needs a seed chooses its version in the import (`thorn.import("rust-bootstrap@1.99")`), so only dependency requirements name versions, never a package's own recipe.
+  - **No exceptions:** `*-bin` seeds are versioned packages too. They download whatever `thorn.version` asks for and list releases in `resolve.js`. The package that needs a seed chooses its version in the import (`thorn.import("rust-bin@1.99")`), so only dependency requirements name versions, never a package's own recipe.
 - **Discover versions in `resolve.js`, not in recipes.**
   - Provide `resolve.js` to return `{ versions, aliases? }` from upstream (e.g., release API, `index.json`, tag list). Keep release discovery strictly in `resolve.js` (run by maintainers via `./registry index`), never inside build scripts or runtime recipes.
   - Generated `.index/<name>.json` snapshots must **not** set `"fixed": true` for versioned packages, so Thorn still allows requesting an exact arbitrary version (`foo@x.y.z`) that isn't in the snapshot.
