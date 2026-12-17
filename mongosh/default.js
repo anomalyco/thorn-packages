@@ -1,12 +1,12 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`mongosh is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "mongosh",
-  version: "2.14.4",
+  version,
   source: {
-    url: "https://downloads.mongodb.com/compass/mongosh-2.14.4-linux-x64.tgz",
-    sha256: "1af802ab2bc0230487001d1920fd7ef36bce7088812958e24e84d2b42e36c81d",
+    url: `https://downloads.mongodb.com/compass/mongosh-${version}-linux-x64.tgz`,
   },
   tools: [coreutils],
   script: `
