@@ -18,12 +18,14 @@ const pkgconf = thorn.import("pkgconf")
 const openssl = thorn.import("openssl")
 const ffi = thorn.import("ffi")
 
+const version = thorn.version
+const series = version.split(".").slice(0, 2).join(".")
+
 export default thorn.build({
   name: "ruby",
-  version: "3.4.13",
+  version,
   source: {
-    url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz",
-    sha256: "6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589",
+    url: `https://cache.ruby-lang.org/pub/ruby/${series}/ruby-${version}.tar.xz`,
   },
   tools: [gcc, zlib, gmp, make, coreutils, pkgconf, openssl, ffi, yaml],
   script: `
