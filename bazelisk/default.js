@@ -1,11 +1,11 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`bazelisk is only available for linux-amd64, not ${thorn.platform}`)
+const version = thorn.version
 
 export default thorn.build({
   name: "bazelisk",
-  version: "1.31.0",
+  version,
   source: {
-    url: "https://github.com/bazelbuild/bazelisk/releases/download/v1.31.0/bazelisk-linux-amd64",
-    sha256: "37c6c243a5a0d2cb6a16a74012c108c47ae9eb5c0455251881e66e7f393a4ce1",
+    url: `https://github.com/bazelbuild/bazelisk/releases/download/v${version}/bazelisk-linux-amd64`,
     file: "bazelisk",
   },
   script: `

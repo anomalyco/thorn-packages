@@ -1,24 +1,14 @@
-const version = "1.27.5"
+const bootstrap = thorn.import("go-bootstrap")
+const version = thorn.version
 if (thorn.platform !== "linux-amd64") throw new Error(`go builds from source only on linux-amd64; use go-bin on ${thorn.platform}`)
-
-// Go is self-hosting. The previous release is used only to build the new one.
-const seed = thorn.unpack({
-  name: "go-seed",
-  version: "1.26.11",
-  archives: [{
-    url: "https://dl.google.com/go/go1.26.11.linux-amd64.tar.gz",
-    sha256: "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
-  }],
-})
 
 export default thorn.build({
   name: "go",
   version,
   source: {
-    url: "https://dl.google.com/go/go1.27.5.src.tar.gz",
-    sha256: "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779",
+    url: `https://dl.google.com/go/go${version}.src.tar.gz`,
   },
-  env: { GOROOT_BOOTSTRAP: seed.path(), GOTOOLCHAIN: "local", GOPROXY: "off", GOMAXPROCS: "8" },
+  env: { GOROOT_BOOTSTRAP: bootstrap.path(), GOTOOLCHAIN: "local", GOPROXY: "off", GOMAXPROCS: "8" },
   script: `
     cd src
     CGO_ENABLED=0 ./make.bash
