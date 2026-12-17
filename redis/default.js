@@ -2,12 +2,13 @@ const gcc = thorn.import("gcc")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "redis",
-  version: "7.2.17",
+  version,
   source: {
-    url: "https://download.redis.io/releases/redis-7.2.17.tar.gz",
-    sha256: "07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76",
+    url: `https://download.redis.io/releases/redis-${version}.tar.gz`,
   },
   tools: [gcc, make, coreutils],
   script: `
