@@ -1,12 +1,12 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`pipx is only available for linux-amd64, not ${thorn.platform}`)
-const python = thorn.import("python@3.13.18")
+const python = thorn.import("python")
+const version = thorn.version
 
 export default thorn.build({
   name: "pipx",
-  version: "1.21.5",
+  version,
   source: {
-    url: "https://github.com/pypa/pipx/releases/download/1.21.5/pipx.pyz",
-    sha256: "e9e7b6e179824caac1cc97210d357f1d65a4bb697d0c1d934bda3d0a418a1655",
+    url: `https://github.com/pypa/pipx/releases/download/${version}/pipx.pyz`,
     file: "pipx.pyz",
   },
   env: { python: python.path("bin/python3") },
