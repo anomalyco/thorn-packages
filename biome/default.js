@@ -21,6 +21,7 @@ export default thorn.build({
     url: `https://codeload.github.com/biomejs/biome/tar.gz/refs/tags/${tag}`,
   },
   tools: [rust, gcc, make, coreutils],
+  env: { BIOME_VERSION: version },
   vendor: "cargo",
   script: `
     cargo build --frozen --release -j4 -p biome_cli --bin biome
