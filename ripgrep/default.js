@@ -4,24 +4,31 @@ const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const version = thorn.version
+const source = { url: `https://github.com/BurntSushi/ripgrep/archive/refs/tags/${version}.tar.gz` }
+
+// Fetch dependencies: the only step with network access.
+const deps = thorn.build({
+  name: "ripgrep-deps",
+  version,
+  source,
+  tools: [rust],
+  network: true,
+  script: `cargo vendor --locked "$out/vendor" > /dev/null`,
+})
 
 export default thorn.build({
   name: "ripgrep",
   version,
-  source: {
-    url: `https://github.com/BurntSushi/ripgrep/archive/refs/tags/${version}.tar.gz`,
-  },
+  source,
   tools: mac ? [rust] : [gcc, rust, coreutils],
-  vendor: "cargo",
-  script: mac ? `
-    cargo build --frozen --release --bin rg
+  env: { DEPS: deps.path() },
+  script: `
+    mkdir -p .cargo
+    printf '[source.crates-io]\\nreplace-with = "vendored"\\n[source.vendored]\\ndirectory = "%s"\\n' "$DEPS/vendor" > .cargo/config.toml
+    cargo build --release --locked --offline --bin rg
     mkdir -p "$out/bin" "$out/share/licenses/ripgrep"
     cp target/release/rg "$out/bin/rg"
     chmod 755 "$out/bin/rg"
     cp COPYING LICENSE-MIT UNLICENSE "$out/share/licenses/ripgrep/"
-  ` : `
-    cargo build --frozen --release --bin rg
-    install -Dm755 target/release/rg "$out/bin/rg"
-    install -Dm644 -t "$out/share/licenses/ripgrep" COPYING LICENSE-MIT UNLICENSE
   `,
 })
