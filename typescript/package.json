@@ -1,6 +1,6 @@
 {
   "description": "TypeScript compiler and language service",
   "homepage": "https://www.typescriptlang.org/",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }

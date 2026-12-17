@@ -1,11 +1,11 @@
-const node = thorn.import("node@24.24.0")
+const node = thorn.import("node")
+const version = thorn.version
 
 export default thorn.build({
   name: "typescript",
-  version: "5.9.3",
+  version,
   source: {
-    url: "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
-    sha256: "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+    url: `https://registry.npmjs.org/typescript/-/typescript-${version}.tgz`,
   },
   env: { node: node.path("bin/node") },
   script: `
