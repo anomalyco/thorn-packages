@@ -1,0 +1,6 @@
+{
+  "description": "Pinned prebuilt shell utilities and libraries needed to bootstrap coreutils-bin",
+  "homepage": "https://www.gnu.org/software/coreutils/",
+  "build": "bootstrap",
+  "license": "GPL-3.0-or-later"
+}

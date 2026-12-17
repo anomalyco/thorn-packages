@@ -1,26 +1,28 @@
+const version = thorn.version
 if (thorn.platform !== "linux-amd64") throw new Error(`tar-bin is only available for linux-amd64, not ${thorn.platform}`)
+const libc = thorn.import("libc")
+const coreutils = thorn.import("coreutils-bin")
 const patchelf = thorn.import("patchelf")
-const pkg = thorn.unpack({
-  name: "tar-debian",
-  version: "1.34",
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/t/tar/tar_1.34+dfsg-1.2+deb12u1_amd64.deb", sha256: "24fb92e98c2969171f81a8b589263d705f6b1670f95d121cd74c810d4605acc3", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/a/acl/libacl1_2.3.1-3_amd64.deb", sha256: "8be9df5795114bfe90e2be3d208ef47a5edd3fc7b3e20d387a597486d444e5e2", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/libs/libselinux/libselinux1_3.4-1+b6_amd64.deb", sha256: "2b07f5287b9105f40158b56e4d70cc1652dac56a408f3507b4ab3d061eed425f", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/p/pcre2/libpcre2-8-0_10.42-1_amd64.deb", sha256: "030db54f4d76cdfe2bf0e8eb5f9efea0233ab3c7aa942d672c7b63b52dbaf935", prefix: "deb" },
-  ],
-})
 
 export default thorn.build({
   name: "tar-bin",
-  version: "1.34",
-  tools: [patchelf],
-  env: { pkg: pkg.path() },
+  version,
+  source: {
+    file: "pkg.deb",
+    url: `https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/t/tar/tar_${version}_amd64.deb`,
+  },
+  requires: [libc],
+  tools: [coreutils, patchelf],
   script: `
-    mkdir -p "$out/bin"
-    cp -R "$pkg/lib" "$pkg/share" "$out/"
-    cp "$pkg/bin/tar" "$out/bin/"
+    tmp=$(mktemp -d)
+    /bin/busybox dpkg-deb -x pkg.deb "$tmp"
+    mkdir -p "$out/bin" "$out/lib/x86_64-linux-gnu"
+    if [ -f "$tmp/bin/tar" ]; then cp "$tmp/bin/tar" "$out/bin/"; else cp "$tmp/usr/bin/tar" "$out/bin/"; fi
     chmod 755 "$out/bin/tar"
+    cp -aL /usr/lib/x86_64-linux-gnu/libacl.so* /usr/lib/x86_64-linux-gnu/libselinux.so* /usr/lib/x86_64-linux-gnu/libpcre2-8.so* "$out/lib/x86_64-linux-gnu/"
+    for root in "$tmp" "$tmp/usr"; do
+      if [ -d "$root/share" ]; then mkdir -p "$out/share"; cp -R "$root/share/." "$out/share/"; fi
+    done
     patchelf --force-rpath --set-rpath '$ORIGIN/../lib/x86_64-linux-gnu' "$out/bin/tar"
   `,
 })
