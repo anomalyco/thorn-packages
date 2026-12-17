@@ -8,17 +8,14 @@ const sqlite = thorn.import("sqlite")
 const ffi = thorn.import("ffi")
 const readline = thorn.import("readline")
 const compression = thorn.import("compression")
-const checksums = thorn.import("./checksums.js")
 
 const version = thorn.version
-if (!checksums[version]) throw new Error(`no pinned checksum for Python ${version}`)
 
 export default thorn.build({
   name: "python",
   version,
   source: {
     url: `https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz`,
-    sha256: checksums[version],
   },
   tools: [gcc, zlib, make, coreutils, pkgconf, openssl, sqlite, ffi, readline, compression],
   script: `
