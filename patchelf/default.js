@@ -14,7 +14,7 @@ export default thorn.build({
   requires: [libc],
   tools: [gcc, make, coreutils],
   script: `
-    export LDFLAGS='-Wl,--disable-new-dtags,-rpath,$ORIGIN/../lib'
+    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib"
     ./configure --prefix="$out"
     make -j6
     make install

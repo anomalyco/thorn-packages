@@ -43,6 +43,11 @@ export default thorn.build({
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
+    ln -sf gcc "$out/bin/cc"
+    if [ -d "$out/lib/lib64" ]; then
+      mkdir -p "$out/lib/x86_64-linux-gnu"
+      cp -a "$out/lib/lib64/"*.so* "$out/lib/x86_64-linux-gnu/"
+    fi
     mkdir -p "$out/lib/runtime"
     for lib in 'libstdc++.so.6*' 'libgcc_s.so.1'; do
       file="$(find "$out" -name "$lib" -type f | head -1)"
