@@ -3,7 +3,7 @@ const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`ninja is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gxx = thorn.import("gxx-bootstrap@12.2.0-14+deb12u1", { platform: "linux-amd64" })
+const gxx = thorn.import("gxx-bin@12.2.0-14+deb12u1", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 

@@ -1,6 +1,6 @@
 export default async function resolve() {
   const response = await fetch("https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-12/")
-  if (!response.ok) throw new Error(`gxx-bootstrap releases: HTTP ${response.status}`)
+  if (!response.ok) throw new Error(`gxx-bin releases: HTTP ${response.status}`)
   const html = await response.text()
   const found = Array.from(html.matchAll(/g\+\+-12_([^"_]+)_amd64\.deb/g), m => m[1])
     .filter(v => /^[A-Za-z0-9][A-Za-z0-9._+-]*$/.test(v))
