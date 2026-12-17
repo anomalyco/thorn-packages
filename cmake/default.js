@@ -1,6 +1,6 @@
 const libc = thorn.import("libc")
 const gcc = thorn.import("gcc-bootstrap")
-const gxx = thorn.import("gxx-bootstrap")
+const gxx = thorn.import("gxx-bootstrap@12.2.0-14+deb12u1")
 const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
 const patchelf = thorn.import("patchelf")
