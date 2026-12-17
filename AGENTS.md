@@ -18,7 +18,7 @@ Existing single-version or binary-unpack recipes (including most entries added i
   - If a toolchain is self-hosting or breaks a dependency cycle (Rust, Go, GCC, Clang, glibc, etc.), put the minimal prebuilt binary in `foo-bootstrap` with `"build": "bootstrap"`.
   - The bare `foo` package imports `foo-bootstrap` and compiles `foo` from source (see `go/default.js` for the bootstrap-to-source pattern).
   - Never ship a prebuilt toolchain directly under the bare name (e.g., `rust` must build from source using `rust-bootstrap`, not unpack `static.rust-lang.org` under `rust` labeled `"bootstrap"`).
-  - Keep bootstrap inputs minimal, comment which cycle they break, and pin every archive's exact SHA-256.
+  - Keep bootstrap inputs minimal and comment which cycle they break. Verify seed downloads with upstream's checksum file, or let Thorn record the digest in the consumer's `thorn.lock`.
   - Pin Debian bootstrap archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
 - **Prebuilt binaries are only for explicit `foo-bin` packages or software that genuinely cannot be built from source.**
   - Use `foo-bin` (`"build": "binary"`) for optional prebuilt variants alongside a source package.
@@ -35,14 +35,14 @@ The whole point of `thorn-packages` is that a user can run `thorn install foo@1.
   - Construct the upstream source URL from `thorn.version` (see `node/default.js`, `git/2.js`, `postgres/17.js`).
   - Add a numbered file (e.g., `2.js`, `17.js`, `3.13.js`) **only** when the build instructions actually change for a major/minor line — never to pin a single release.
   - Do **not** hardcode a literal `version: "x.y.z"` and single `sha256` inside `default.js`.
-  - **Only exception:** minimal `*-bootstrap` seeds (and unavoidable static system bootstraps like `libc`/`cxxruntime`) may pin a single known-good version and exact SHA-256.
+  - **No exceptions:** `*-bootstrap` seeds are versioned packages too. They download whatever `thorn.version` asks for and list releases in `resolve.js`. The package that needs a seed chooses its version in the import (`thorn.import("rust-bootstrap@1.99")`), so only dependency requirements name versions, never a package's own recipe.
 - **Discover versions in `resolve.js`, not in recipes.**
   - Provide `resolve.js` to return `{ versions, aliases? }` from upstream (e.g., release API, `index.json`, tag list). Keep release discovery strictly in `resolve.js` (run by maintainers via `./registry index`), never inside build scripts or runtime recipes.
   - Generated `.index/<name>.json` snapshots must **not** set `"fixed": true` for versioned packages, so Thorn still allows requesting an exact arbitrary version (`foo@x.y.z`) that isn't in the snapshot.
 - **Don't block arbitrary versions with manual per-release SHA-256 tables.**
   - Prefer `source.checksums` pointing at upstream's published checksum file (like `node`, `git`, `postgres`) when upstream publishes one.
   - Otherwise, use `source: { url }` parameterized by `thorn.version` and let Thorn record the verified digest in the consumer's `thorn.lock` on first fetch (`source_pin`).
-  - Do not hardcode a single `sha256` in `default.js` or maintain a hand-edited `checksums.js` just to satisfy a linter — keep per-URL `sha256` pinning required only for fixed/bootstrap/Debian-snapshot archives.
+  - Do not hardcode a single `sha256` in `default.js` or maintain a hand-edited `checksums.js` just to satisfy a linter. A literal URL that can never change (such as a Debian snapshot archive) still pins its `sha256`.
   - Note on `delegate.json`: prefer version-pattern rules (e.g., `"*": "github.com/owner/repo@tag:v{version}"`) when upstream publishes matching tags; avoid locking `delegate.json` to a single stale commit unless necessary.
 
 ---
