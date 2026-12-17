@@ -1,0 +1,6 @@
+{
+  "description": "Previous Go release used as a bootstrap seed to build Go from source",
+  "homepage": "https://go.dev/",
+  "build": "binary",
+  "license": "BSD-3-Clause"
+}
