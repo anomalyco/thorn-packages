@@ -1,12 +1,12 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`clickhouse is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "clickhouse",
-  version: "26.9.57.25",
+  version,
   source: {
-    url: "https://github.com/ClickHouse/ClickHouse/releases/download/v26.9.57.25-stable/clickhouse-common-static-26.9.57.25-amd64.tgz",
-    sha256: "cb949cddeb2cc6809b426871587f01d178286cdcaf06cb99412ada7062d2c9cd",
+    url: `https://github.com/ClickHouse/ClickHouse/releases/download/v${version}-stable/clickhouse-common-static-${version}-amd64.tgz`,
   },
   tools: [coreutils],
   script: `
