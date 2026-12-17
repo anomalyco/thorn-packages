@@ -1,19 +1,19 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`caddy is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+const go = thorn.import("go")
 const version = thorn.version
+if (thorn.platform !== "linux-amd64") throw new Error(`caddy builds from source only on linux-amd64; use caddy-bin on ${thorn.platform}`)
 
 export default thorn.build({
   name: "caddy",
   version,
   source: {
-    url: `https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_linux_amd64.tar.gz`,
-    strip: 0,
+    url: `https://codeload.github.com/caddyserver/caddy/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    install -m755 caddy "$out/bin/"
-    mkdir -p "$out/share/licenses/caddy"
+    mkdir -p "$out/bin" "$out/share/licenses/caddy"
+    go build -trimpath -buildvcs=false -ldflags="-X github.com/caddyserver/caddy/v2.CustomVersion=v${version}" -o "$out/bin/caddy" ./cmd/caddy
     cp LICENSE "$out/share/licenses/caddy/"
   `,
 })

@@ -1,6 +1,6 @@
 {
   "description": "Interactively filter files, command history and other lists",
   "homepage": "https://github.com/junegunn/fzf",
-  "build": "binary",
+  "build": "source",
   "license": "MIT"
 }

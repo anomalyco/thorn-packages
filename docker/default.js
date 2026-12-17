@@ -1,15 +1,19 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`docker is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+const go = thorn.import("go")
 const version = thorn.version
+if (thorn.platform !== "linux-amd64") throw new Error(`docker builds from source only on linux-amd64; use docker-bin on ${thorn.platform}`)
 
 export default thorn.build({
   name: "docker",
   version,
   source: {
-    url: `https://download.docker.com/linux/static/stable/x86_64/docker-${version}.tgz`,
+    url: `https://codeload.github.com/docker/cli/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
   script: `
-    install -Dm755 docker "$out/bin/docker"
+    mkdir -p "$out/bin" "$out/share/licenses/docker"
+    go build -trimpath -buildvcs=false -tags "osusergo netgo" -ldflags="-X github.com/docker/cli/cli/version.Version=${version}" -o "$out/bin/docker" ./cmd/docker
+    cp LICENSE NOTICE "$out/share/licenses/docker/"
   `,
 })
