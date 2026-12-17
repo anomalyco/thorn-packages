@@ -1,0 +1,6 @@
+{
+  "description": "GNU Autoconf configure script generator",
+  "homepage": "https://www.gnu.org/software/autoconf/",
+  "build": "source",
+  "license": "GPL-3.0-or-later"
+}
