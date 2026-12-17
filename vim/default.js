@@ -4,12 +4,13 @@ const coreutils = thorn.import("coreutils-bin")
 const readline = thorn.import("readline")
 const patchelf = thorn.import("patchelf")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "vim",
-  version: "9.1.1000",
+  version,
   source: {
-    url: "https://codeload.github.com/vim/vim/tar.gz/refs/tags/v9.1.1000",
-    sha256: "c8ccd457bba5563513ab3e2088ad10d62b982682af9a9278686b48202b8c7697",
+    url: `https://codeload.github.com/vim/vim/tar.gz/refs/tags/v${version}`,
   },
   tools: [gcc, make, coreutils, readline, patchelf],
   script: `
