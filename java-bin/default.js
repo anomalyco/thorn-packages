@@ -7,7 +7,7 @@ const build = parts.pop()
 while (parts.length > 1 && parts[parts.length - 1] === "0") parts.pop()
 const release = parts.join(".")
 const major = parts[0]
-const dotted = release.split(".").join("_")
+const dotted = release
 
 export default thorn.build({
   name: "java-bin",
