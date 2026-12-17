@@ -1,5 +1,5 @@
-const bootstrap = thorn.import("rust-bootstrap", { platform: "linux-amd64" })
-const gxx = thorn.import("gxx-bootstrap", { platform: "linux-amd64" })
+const bootstrap = thorn.import("rust-bootstrap@1.99", { platform: "linux-amd64" })
+const gxx = thorn.import("gxx-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
 const make = thorn.import("make", { platform: "linux-amd64" })
 const python = thorn.import("python", { platform: "linux-amd64" })
