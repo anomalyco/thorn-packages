@@ -6,6 +6,9 @@ const patchelf = thorn.import("patchelf")
 const libc = thorn.import("libc")
 
 const version = thorn.version
+if (version.localeCompare("1.4.5", "en", { numeric: true }) > 0) {
+  throw new Error(`btop ${version} requires C++23 libstdc++ from GCC 14+; this recipe builds with the registry gcc 12 line`)
+}
 
 export default thorn.build({
   name: "btop",

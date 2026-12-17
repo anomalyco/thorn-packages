@@ -1,4 +1,4 @@
-const gcc = thorn.import("gcc")
+const gcc = thorn.import("gcc-bootstrap")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const libc = thorn.import("libc")

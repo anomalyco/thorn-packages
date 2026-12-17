@@ -2,7 +2,6 @@ const gcc = thorn.import("gcc")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const readline = thorn.import("readline")
-const patchelf = thorn.import("patchelf")
 const libc = thorn.import("libc")
 
 const version = thorn.version
@@ -14,17 +13,16 @@ export default thorn.build({
   name: "zsh",
   version,
   source: { url: `${folder}/zsh-${version}.tar.xz` },
-  requires: [libc, readline],
-  tools: [gcc, make, coreutils, readline, patchelf],
+  requires: [libc],
+  tools: [gcc, make, coreutils, readline],
   script: `
+    export LIBS=/usr/lib/x86_64-linux-gnu/libtinfo.a
+    export ac_cv_search_tigetstr="none required"
+    export ac_cv_search_tigetflag="none required"
+    export ac_cv_search_tgetent="none required"
     ./configure --prefix="$out" --sysconfdir=/etc --disable-gdbm --disable-nls --without-tcsetpgrp --with-term-lib="tinfo"
     make -j6
     make install
-    mkdir -p "$out/lib"
-    cp -L /usr/lib/x86_64-linux-gnu/libtinfo.so.6 "$out/lib/"
-    for binary in zsh zsh-5.*; do
-      [ -f "$out/bin/$binary" ] && patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/$binary"
-    done
     mkdir -p "$out/share/licenses/zsh"
     cp LICENCE "$out/share/licenses/zsh/"
   `,

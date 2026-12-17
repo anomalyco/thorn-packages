@@ -29,6 +29,8 @@ export default thorn.build({
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
     mkdir -p "$out/share/licenses/isl"
-    cp COPYING "$out/share/licenses/isl/"
+    for license in COPYING LICENSE; do
+      if [ -f "$license" ]; then cp "$license" "$out/share/licenses/isl/"; fi
+    done
   `,
 })
