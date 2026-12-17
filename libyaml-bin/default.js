@@ -1,4 +1,4 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`libyaml-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`libyaml-bin: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 // libyaml headers and shared library seed used to build ruby. The version is
 // the Debian snapshot timestamp; the package filenames are fixed bookworm
@@ -6,7 +6,7 @@ if (thorn.platform !== "linux-amd64") throw new Error(`libyaml-bootstrap: these 
 const version = thorn.version
 
 export default thorn.unpack({
-  name: "libyaml-bootstrap",
+  name: "libyaml-bin",
   version,
   sysroot: true,
   archives: [

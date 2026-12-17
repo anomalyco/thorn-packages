@@ -1,6 +1,6 @@
 {
   "description": "libyaml headers and shared library seed",
   "homepage": "https://pyyaml.org/wiki/LibYAML",
-  "build": "bootstrap",
+  "build": "binary",
   "license": "MIT"
 }

@@ -1,6 +1,0 @@
-{
-  "description": "Run Python applications in isolated virtual environments (prebuilt zipapp; source build needs offline PyPI dependency vendoring)",
-  "homepage": "https://pipx.pypa.io/",
-  "build": "binary",
-  "license": "MIT"
-}
