@@ -1,6 +1,6 @@
 {
-  "description": "PHP command-line interpreter with bundled extensions",
+  "description": "PHP command-line interpreter",
   "homepage": "https://www.php.net/",
-  "build": "binary",
+  "build": "source",
   "license": "PHP-3.01"
 }

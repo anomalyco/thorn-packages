@@ -1,0 +1,6 @@
+{
+  "description": "Bash tab completion for Python argparse",
+  "homepage": "https://github.com/kislyuk/argcomplete",
+  "build": "source",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Eclipse Temurin OpenJDK development kit and Java runtime seed for building OpenJDK from source",
+  "homepage": "https://adoptium.net/",
+  "build": "binary",
+  "license": "GPL-2.0-only WITH Classpath-exception-2.0"
+}

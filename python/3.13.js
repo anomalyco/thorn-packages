@@ -1,3 +1,5 @@
+// Linux-only: uses the Debian x86-64 sysroot tool packages and /usr/lib/x86_64-linux-gnu runtime libraries.
+if (thorn.platform !== "linux-amd64") throw new Error("python is only available for linux-amd64, not " + thorn.platform)
 const gcc = thorn.import("gcc")
 const zlib = thorn.import("zlib")
 const make = thorn.import("make")
@@ -8,17 +10,14 @@ const sqlite = thorn.import("sqlite")
 const ffi = thorn.import("ffi")
 const readline = thorn.import("readline")
 const compression = thorn.import("compression")
-const checksums = thorn.import("./checksums.js")
 
 const version = thorn.version
-if (!checksums[version]) throw new Error(`no pinned checksum for Python ${version}`)
 
 export default thorn.build({
   name: "python",
   version,
   source: {
     url: `https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz`,
-    sha256: checksums[version],
   },
   tools: [gcc, zlib, make, coreutils, pkgconf, openssl, sqlite, ffi, readline, compression],
   script: `

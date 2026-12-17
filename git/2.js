@@ -1,3 +1,5 @@
+// Linux-only: uses the Debian x86-64 sysroot tool packages and /usr/lib/x86_64-linux-gnu runtime libraries.
+if (thorn.platform !== "linux-amd64") throw new Error("git is only available for linux-amd64, not " + thorn.platform)
 const gcc = thorn.import("gcc")
 const zlib = thorn.import("zlib")
 const zstd = thorn.import("zstd")

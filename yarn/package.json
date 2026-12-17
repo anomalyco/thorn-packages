@@ -1,6 +1,6 @@
 {
   "description": "Yarn Classic JavaScript package manager",
   "homepage": "https://classic.yarnpkg.com/",
-  "build": "binary",
+  "build": "source",
   "license": "BSD-2-Clause"
 }

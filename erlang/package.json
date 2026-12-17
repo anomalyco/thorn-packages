@@ -1,0 +1,6 @@
+{
+  "description": "Erlang/OTP runtime and compiler",
+  "homepage": "https://www.erlang.org/",
+  "build": "source",
+  "license": "Apache-2.0"
+}

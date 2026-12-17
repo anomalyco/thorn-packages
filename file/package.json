@@ -1,0 +1,6 @@
+{
+  "description": "Classify files and determine file types",
+  "homepage": "https://www.darwinsys.com/file/",
+  "build": "source",
+  "license": "BSD-2-Clause"
+}

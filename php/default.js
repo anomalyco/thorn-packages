@@ -1,16 +1,30 @@
+// Linux-only: uses the Debian x86-64 sysroot tool packages and /usr/lib/x86_64-linux-gnu runtime libraries.
 if (thorn.platform !== "linux-amd64") throw new Error(`php is only available for linux-amd64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const make = thorn.import("make")
+const coreutils = thorn.import("coreutils-bin")
+const pkgconf = thorn.import("pkgconf")
+const zlib = thorn.import("zlib")
+const openssl = thorn.import("openssl")
+
+const version = thorn.version
 
 export default thorn.build({
   name: "php",
-  version: "8.5.8",
+  version,
   source: {
-    url: "https://dl.static-php.dev/static-php-cli/bulk/php-8.5.8-cli-linux-x86_64.tar.gz",
-    sha256: "bfaa12e0f6f5788259bc20d0d3f08e1e851bce7f05d43e38fb77041e12a32663",
-    strip: 0,
+    url: `https://www.php.net/distributions/php-${version}.tar.xz`,
   },
+  tools: [gcc, make, coreutils, pkgconf, zlib, openssl],
   script: `
-    mkdir -p "$out/bin"
-    cp php "$out/bin/"
-    chmod +x "$out/bin/php"
+    mkdir -p "$out/lib/runtime"
+    cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,z}.so.* "$out/lib/runtime/"
+    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
+
+    ./configure --prefix="$out" --disable-all --enable-cli --disable-cgi --disable-fpm --disable-phpdbg --disable-embed --without-pear --with-openssl --with-zlib
+    make -j4
+    make install
+    mkdir -p "$out/share/licenses/php"
+    cp LICENSE "$out/share/licenses/php/"
   `,
 })

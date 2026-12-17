@@ -1,6 +1,6 @@
 {
   "description": "Space-efficient JavaScript package manager",
   "homepage": "https://pnpm.io/",
-  "build": "binary",
+  "build": "source",
   "license": "MIT"
 }

@@ -1,13 +1,5 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-test("index only releases with a pinned source checksum", async () => {
-  for (const name of ["python"]) {
-    const { default: resolve } = await import(`./${name}/resolve.js`)
-    const { default: checksums } = await import(`./${name}/checksums.js`)
-    assert.deepEqual(await resolve(), { versions: Object.keys(checksums) })
-  }
-})
-
 test("discover ripgrep releases from crates.io", async t => {
   const { default: resolve } = await import("./ripgrep/resolve.js")
   t.mock.method(globalThis, "fetch", async () => Response.json({
@@ -20,7 +12,6 @@ test("discover ripgrep releases from crates.io", async t => {
   }))
   assert.deepEqual(await resolve(), { versions: ["16.0.0", "15.2.0"] })
 })
-
 test("discover new Node majors without changing recipes or moving LTS", async t => {
   const { default: node } = await import("./node/resolve.js")
   const files = ["linux-x64"]

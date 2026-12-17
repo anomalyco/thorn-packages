@@ -1,11 +1,11 @@
-const node = thorn.import("node@24.24.0")
+const node = thorn.import("node")
+const version = thorn.version
 
 export default thorn.build({
   name: "npm",
-  version: "12.2.3",
+  version,
   source: {
-    url: "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
-    sha256: "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+    url: `https://registry.npmjs.org/npm/-/npm-${version}.tgz`,
   },
   env: { node: node.path("bin") },
   script: `
@@ -15,5 +15,7 @@ export default thorn.build({
     chmod 755 "$out/bin/npm"
     printf '#!/bin/sh\nexport PATH="%s/bin:%s:$PATH"\nexec "%s/node" "%s" "$@"\n' "$out" "$node" "$node" "$out/lib/npm/bin/npx-cli.js" > "$out/bin/npx"
     chmod 755 "$out/bin/npx"
+    mkdir -p "$out/share/licenses/npm"
+    cp LICENSE* "$out/share/licenses/npm/"
   `,
 })

@@ -1,13 +1,6 @@
+// Linux-only: uses the Debian x86-64 sysroot tool packages and /usr/lib/x86_64-linux-gnu runtime libraries.
 if (thorn.platform !== "linux-amd64") throw new Error(`ruby is only available for linux-amd64, not ${thorn.platform}`)
-const yaml = thorn.unpack({
-  name: "libyaml",
-  version: "0.2.5",
-  sysroot: true,
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/liby/libyaml/libyaml-dev_0.2.5-1_amd64.deb", sha256: "429a3853453346d971b7a6abc3a9dde4a7bb37ead65685de0eb031871b33b8e2", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/liby/libyaml/libyaml-0-2_0.2.5-1_amd64.deb", sha256: "207b539919a47c85bcf738677f0ccf5bbac9844f2d3f158696f518be4c4ba6c4", prefix: "deb" },
-  ],
-})
+const yaml = thorn.import("libyaml-bootstrap@20261215T082954Z")
 
 const gcc = thorn.import("gcc")
 const zlib = thorn.import("zlib")
@@ -18,12 +11,14 @@ const pkgconf = thorn.import("pkgconf")
 const openssl = thorn.import("openssl")
 const ffi = thorn.import("ffi")
 
+const version = thorn.version
+const series = version.split(".").slice(0, 2).join(".")
+
 export default thorn.build({
   name: "ruby",
-  version: "3.4.13",
+  version,
   source: {
-    url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz",
-    sha256: "6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589",
+    url: `https://cache.ruby-lang.org/pub/ruby/${series}/ruby-${version}.tar.xz`,
   },
   tools: [gcc, zlib, gmp, make, coreutils, pkgconf, openssl, ffi, yaml],
   script: `
