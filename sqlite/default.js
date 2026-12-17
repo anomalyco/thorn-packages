@@ -20,5 +20,7 @@ export default thorn.build({
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
+    mkdir -p "$out/share/licenses/sqlite"
+    cp LICENSE.md "$out/share/licenses/sqlite/" 2>/dev/null || true
   `,
 })
