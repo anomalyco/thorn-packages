@@ -8,7 +8,6 @@ export default thorn.build({
   version,
   source: {
     url: `https://github.com/sharkdp/bat/releases/download/v${version}/${file}`,
-    strip: 0,
   },
   script: `
     mkdir -p "$out/bin"
