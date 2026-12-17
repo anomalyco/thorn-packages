@@ -1,17 +1,23 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`watchexec is only available for linux-amd64, not ${thorn.platform}`)
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`watchexec builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "watchexec",
-  version: "2.9.1",
+  version,
   source: {
-    url: "https://github.com/watchexec/watchexec/releases/download/v2.9.1/watchexec-2.9.1-x86_64-unknown-linux-musl.tar.xz",
-    sha256: "6f453d071770f175eae3114a43003b7d339831a72c14cfc35c05a149f07655c3",
+    url: `https://codeload.github.com/watchexec/watchexec/tar.gz/refs/tags/v${version}`,
   },
+  tools: mac ? [rust] : [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp watchexec "$out/bin/watchexec"
+    cargo build --frozen --release -j4 --bin watchexec
+    mkdir -p "$out/bin" "$out/share/licenses/watchexec"
+    cp target/release/watchexec "$out/bin/watchexec"
     chmod 755 "$out/bin/watchexec"
-    mkdir -p "$out/share/licenses/watchexec"
     cp LICENSE "$out/share/licenses/watchexec/"
   `,
 })

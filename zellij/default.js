@@ -1,16 +1,25 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`zellij is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`zellij builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust")
+const make = thorn.import("make")
+const perl = thorn.import("perl", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "zellij",
-  version: "0.46.1",
+  version,
   source: {
-    url: "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4",
-    strip: 0,
+    url: `https://codeload.github.com/zellij-org/zellij/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: mac ? [rust, make] : [rust, gcc, make, perl, coreutils],
+  vendor: "cargo",
   script: `
-    install -Dm755 zellij "$out/bin/zellij"
+    cargo build --frozen --release -j4 --bin zellij
+    mkdir -p "$out/bin" "$out/share/licenses/zellij"
+    cp target/release/zellij "$out/bin/zellij"
+    chmod 755 "$out/bin/zellij"
+    cp LICENSE.md "$out/share/licenses/zellij/"
   `,
 })

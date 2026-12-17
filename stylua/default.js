@@ -1,16 +1,23 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`stylua is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`stylua builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
+const version = thorn.version
 
 export default thorn.build({
   name: "stylua",
-  version: "2.7.0",
+  version,
   source: {
-    url: "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64-musl.zip",
-    sha256: "aabe53d02e8f13a8a105a4d440f0352cb6eb4f22989f337c79bc5ef659277856",
-    strip: 0,
+    url: `https://codeload.github.com/JohnnyMorganz/StyLua/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: mac ? [rust] : [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    install -Dm755 stylua "$out/bin/stylua"
+    cargo build --frozen --release -j4 --bin stylua
+    mkdir -p "$out/bin" "$out/share/licenses/stylua"
+    cp target/release/stylua "$out/bin/stylua"
+    chmod 755 "$out/bin/stylua"
+    cp LICENSE.md "$out/share/licenses/stylua/"
   `,
 })

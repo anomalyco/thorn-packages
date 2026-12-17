@@ -1,6 +1,6 @@
 {
   "description": "Run commands when files change",
   "homepage": "https://github.com/watchexec/watchexec",
-  "build": "binary",
+  "build": "source",
   "license": "Apache-2.0"
 }
