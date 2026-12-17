@@ -22,13 +22,13 @@ const otp = thorn.build({
   `,
 })
 
+const version = thorn.version
+
 export default thorn.build({
   name: "elixir",
-  version: "1.20.5",
+  version,
   source: {
-    url: "https://builds.hex.pm/builds/elixir/v1.20.5-otp-28.zip",
-    sha256: "47720f3b11a66bbebeeabb4af045c35084b3f9544bb82d9e67d78d3f77e45c09",
-    strip: 0,
+    url: `https://builds.hex.pm/builds/elixir/v${version}-otp-28.zip`,
   },
   env: { erlbin: otp.path("bin") },
   script: `
