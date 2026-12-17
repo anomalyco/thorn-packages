@@ -3,6 +3,7 @@ if (thorn.platform !== "linux-amd64") throw new Error(`bazel is only available f
 const java = thorn.import("java-bin@21")
 const gxx = thorn.import("gxx-bootstrap")
 const unzip = thorn.import("unzip")
+const python = thorn.import("python")
 const zip = thorn.import("zip")
 const coreutils = thorn.import("coreutils-bin")
 const perl = thorn.import("perl")
@@ -16,7 +17,7 @@ export default thorn.build({
     url: `https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip`,
     strip: 0,
   },
-  tools: [java, gxx, unzip, zip, coreutils, perl],
+  tools: [java, gxx, unzip, zip, coreutils, perl, python],
   env: { JAVA_HOME: java.path() },
   script: `
     mkdir -p bin
