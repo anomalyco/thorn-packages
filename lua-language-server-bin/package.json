@@ -1,6 +1,0 @@
-{
-  "description": "Language server for Lua (prebuilt: source build downloads platform tools and dependencies at build time)",
-  "homepage": "https://luals.github.io/",
-  "build": "binary",
-  "license": "MIT"
-}

@@ -1,6 +1,0 @@
-{
-  "description": "Extensible Vim-based text editor (prebuilt: source build downloads dependencies at configure time)",
-  "homepage": "https://neovim.io/",
-  "build": "binary",
-  "license": "Apache-2.0 AND Vim"
-}

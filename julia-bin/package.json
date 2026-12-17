@@ -1,6 +1,0 @@
-{
-  "description": "Julia language runtime for technical and scientific computing (prebuilt: needs prebuilt LLVM and binary dependencies)",
-  "homepage": "https://julialang.org/",
-  "build": "binary",
-  "license": "MIT"
-}
