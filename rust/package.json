@@ -1,6 +1,6 @@
 {
   "description": "Rust compiler, standard library and Cargo",
   "homepage": "https://www.rust-lang.org/",
-  "build": "bootstrap",
+  "build": "source",
   "license": "MIT OR Apache-2.0"
 }

@@ -1,15 +1,61 @@
-const libc = thorn.import("libc")
-const cxxruntime = thorn.import("cxxruntime")
-const zlib = thorn.import("zlib")
-if (thorn.platform !== "linux-amd64") throw new Error(`rust: these Linux x86-64 archives don't run on ${thorn.platform}`)
+const bootstrap = thorn.import("rust-bootstrap", { platform: "linux-amd64" })
+const gxx = thorn.import("gxx-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const make = thorn.import("make", { platform: "linux-amd64" })
+const python = thorn.import("python", { platform: "linux-amd64" })
+const cmake = thorn.import("cmake", { platform: "linux-amd64" })
+const ninja = thorn.import("ninja", { platform: "linux-amd64" })
+const zlib = thorn.import("zlib", { platform: "linux-amd64" })
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
+const version = thorn.version
 
-export default thorn.unpack({
+if (thorn.platform !== "linux-amd64") throw new Error(`rust builds from source on linux-amd64 only, not ${thorn.platform}`)
+
+// The rustc-*-src tarball vendors all crates, so x.py install runs offline with
+// rust-bootstrap as stage0. Old source versions still work with the stage0
+// version check skipped.
+export default thorn.build({
   name: "rust",
-  version: "1.100.1",
+  version,
+  source: {
+    url: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz`,
+    checksums: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz.sha256`,
+  },
   requires: [libc, cxxruntime, zlib],
-  archives: [
-    { url: "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz", sha256: "f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638", prefix: "cargo-1.100.1-x86_64-unknown-linux-gnu/cargo" },
-    { url: "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz", sha256: "e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e", prefix: "rustc-1.100.1-x86_64-unknown-linux-gnu/rustc" },
-    { url: "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz", sha256: "27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1", prefix: "rust-std-1.100.1-x86_64-unknown-linux-gnu/rust-std-x86_64-unknown-linux-gnu" },
-  ],
+  tools: [gxx, coreutils, make, python, cmake, ninja],
+  env: { bootstrap: bootstrap.path() },
+  script: `
+    cat > bootstrap.toml <<EOF
+[build]
+build = "x86_64-unknown-linux-gnu"
+host = ["x86_64-unknown-linux-gnu"]
+target = ["x86_64-unknown-linux-gnu"]
+rustc = "$bootstrap/bin/rustc"
+cargo = "$bootstrap/bin/cargo"
+rustdoc = "$bootstrap/bin/rustdoc"
+docs = false
+extended = true
+tools = ["cargo", "rustdoc"]
+vendor = true
+locked-deps = true
+jobs = 4
+[install]
+prefix = "$out"
+[llvm]
+download-ci-llvm = false
+ninja = true
+targets = "X86"
+[gcc]
+download-ci-gcc = false
+[rust]
+channel = "stable"
+download-rustc = false
+llvm-bitcode-linker = false
+llvm-tools = false
+lto = "off"
+EOF
+    export CARGO_NET_OFFLINE=true
+    ./x.py install --skip-stage0-validation
+  `,
 })

@@ -1,0 +1,6 @@
+{
+  "description": "Minimal prebuilt Rust compiler, standard library and Cargo seed for building rust from source",
+  "homepage": "https://www.rust-lang.org/",
+  "build": "bootstrap",
+  "license": "MIT OR Apache-2.0"
+}
