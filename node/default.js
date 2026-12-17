@@ -1,4 +1,5 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`node builds from source only on linux-amd64; use node-bin on ${thorn.platform}`)
+const clang = thorn.import("clang-bootstrap")
 const gxx = thorn.import("gxx-bootstrap")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
@@ -16,13 +17,15 @@ export default thorn.build({
     url: `https://nodejs.org/dist/v${version}/node-v${version}.tar.xz`,
     checksums: `https://nodejs.org/dist/v${version}/SHASUMS256.txt`,
   },
-  tools: [gxx, make, coreutils, python, perl, patchelf, cxxruntime],
+  tools: [clang, gxx, make, coreutils, python, perl, patchelf, cxxruntime],
   script: `
     mkdir -p "$out/lib/runtime"
     cp -L /usr/lib/x86_64-linux-gnu/lib{atomic.so.1,gcc_s.so.1,stdc++.so.6} "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
     export PYTHON="$(command -v python3)"
-    ./configure --prefix="$out" --experimental-enable-pointer-compression --without-lief
+    export CC=clang
+    export CXX=clang++-19
+    ./configure --prefix="$out" --without-lief
     make -j4
     make install
     patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/node"
