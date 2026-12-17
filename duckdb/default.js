@@ -1,3 +1,4 @@
+// Linux-only: uses the Linux C++ bootstrap compiler and Linux runtime libraries.
 if (thorn.platform !== "linux-amd64") throw new Error(`duckdb is only available for linux-amd64, not ${thorn.platform}`)
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")

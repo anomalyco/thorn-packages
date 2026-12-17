@@ -1,3 +1,4 @@
+// Linux-only: bootstraps with the Linux JDK seed and Linux C++ bootstrap tools.
 if (thorn.platform !== "linux-amd64") throw new Error(`bazel is only available for linux-amd64, not ${thorn.platform}`)
 // Bazel's bootstrap scripts pass -Xverify:none, which JDK 27 removed; JDK 21 is supported.
 const java = thorn.import("java-bin@21")

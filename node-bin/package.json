@@ -1,6 +1,0 @@
-{
-  "description": "Node.js JavaScript runtime and npm (prebuilt)",
-  "homepage": "https://nodejs.org/",
-  "build": "binary",
-  "license": "MIT"
-}
