@@ -10,6 +10,9 @@ const perl = thorn.import("perl", { platform: "linux-amd64" })
 const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 const version = thorn.version
+const [major, minor] = version.split(".").map(Number)
+// Node 25.5 added LIEF and its --without-lief switch; older configure scripts reject it.
+const lief = major > 25 || (major === 25 && minor >= 5) ? " --without-lief" : ""
 
 export default thorn.build({
   name: "node",
@@ -23,7 +26,7 @@ export default thorn.build({
     export PYTHON="$(command -v python3)"
     export CC=clang
     export CXX=clang++
-    ./configure --prefix="$out" --without-lief
+    ./configure --prefix="$out"${lief}
     make -j8
     make install
     mkdir -p "$out/share/licenses/node"
@@ -35,7 +38,7 @@ export default thorn.build({
     export PYTHON="$(command -v python3)"
     export CC=clang
     export CXX=clang++-19
-    ./configure --prefix="$out" --without-lief
+    ./configure --prefix="$out"${lief}
     make -j4
     make install
     patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/node"
