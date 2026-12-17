@@ -1,4 +1,4 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`terraform builds from source only on linux-amd64, not ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`terraform is not available for ${thorn.platform}`)
 const go = thorn.import("go")
 const version = thorn.version
 

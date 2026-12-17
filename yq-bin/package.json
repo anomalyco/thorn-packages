@@ -1,6 +1,0 @@
-{
-  "description": "Query and edit YAML, JSON, XML and other data formats (prebuilt)",
-  "homepage": "https://github.com/mikefarah/yq",
-  "build": "binary",
-  "license": "MIT"
-}

@@ -1,4 +1,4 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`prometheus builds from source only on linux-amd64, not ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`prometheus is not available for ${thorn.platform}`)
 // Upstream's repository omits its generated web UI assets; the default build serves
 // them from ./web/ui when present rather than embedding them with builtinassets.
 const go = thorn.import("go")

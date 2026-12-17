@@ -1,4 +1,4 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`gh builds from source only on linux-amd64; use gh-bin on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`gh is not available for ${thorn.platform}`)
 const go = thorn.import("go")
 const version = thorn.version
 
