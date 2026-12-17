@@ -1,0 +1,6 @@
+{
+  "description": "Friendly interactive shell with autosuggestions",
+  "homepage": "https://fishshell.com/",
+  "build": "source",
+  "license": "GPL-2.0-only AND LGPL-2.0-or-later AND MIT AND PSF-2.0"
+}
