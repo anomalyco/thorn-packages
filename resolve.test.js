@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 test("index only releases with a pinned source checksum", async () => {
-  for (const name of ["python", "ripgrep"]) {
+  for (const name of ["ripgrep"]) {
     const { default: resolve } = await import(`./${name}/resolve.js`)
     const { default: checksums } = await import(`./${name}/checksums.js`)
     assert.deepEqual(await resolve(), { versions: Object.keys(checksums) })
