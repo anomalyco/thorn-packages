@@ -6,18 +6,33 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`bat builds from s
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
-
 const version = thorn.version
+const source = { url: `https://codeload.github.com/sharkdp/bat/tar.gz/refs/tags/v${version}` }
 
+// Fetch dependencies: the only step with network access.
+const deps = thorn.build({
+  name: "bat-deps",
+  version,
+  source,
+  tools: [rust],
+  network: true,
+  script: `
+    cargo vendor --locked "$out/vendor" > "$out/config.raw"
+    sed "s|$out/vendor|@VENDOR@|g" "$out/config.raw" > "$out/config.toml"
+    rm "$out/config.raw"
+  `,
+})
+
+// Compile offline from the fetched dependencies.
 export default thorn.build({
   name: "bat",
   version,
-  source: {
-    url: `https://codeload.github.com/sharkdp/bat/tar.gz/refs/tags/v${version}`,
-  },
+  source,
   tools: mac ? [rust] : [rust, gcc, coreutils],
-  vendor: "cargo",
+  env: { DEPS: deps.path() },
   script: `
+    mkdir -p .cargo
+    sed "s|@VENDOR@|$DEPS/vendor|g" "$DEPS/config.toml" > .cargo/config.toml
     cargo build --frozen --release -j6 --bin bat
     mkdir -p "$out/bin" "$out/share/licenses/bat"
     cp target/release/bat "$out/bin/bat"
