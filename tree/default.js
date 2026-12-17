@@ -1,17 +1,20 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`tree is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
 export default thorn.build({
   name: "tree",
-  version: "2.1.0",
+  version,
   source: {
-    url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/t/tree/tree_2.1.0.orig.tar.gz",
-    sha256: "0160c535bff2b0dc6a830b9944e981e3427380f63e748da96ced7071faebabf6",
+    url: `https://github.com/Old-Man-Programmer/tree/archive/refs/tags/${version}.tar.gz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
+  requires: mac ? [] : [libc],
+  tools: mac ? [coreutils, make] : [gcc, coreutils, make],
   script: `
     make -j4
     mkdir -p "$out/bin"

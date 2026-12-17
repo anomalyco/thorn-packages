@@ -1,17 +1,25 @@
-const gcc = thorn.import("gcc-bootstrap")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`zstd is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
 export default thorn.build({
   name: "zstd",
-  version: "1.5.4",
+  version,
   source: {
-    url: "https://github.com/facebook/zstd/releases/download/v1.5.4/zstd-1.5.4.tar.gz",
-    sha256: "0f470992aedad543126d06efab344dc5f3e171893810455787d38347343a4424",
+    url: `https://github.com/facebook/zstd/releases/download/v${version}/zstd-${version}.tar.gz`,
   },
-  tools: [gcc, coreutils, make],
-  sysroot: true,
-  script: `
+  tools: mac ? [make] : [gcc, coreutils, make],
+  sysroot: !mac,
+  script: mac ? `
+    make -C lib -j6
+    make -C lib install PREFIX="$out"
+    mkdir -p "$out/share/licenses/zstd"
+    cp LICENSE COPYING "$out/share/licenses/zstd/"
+  ` : `
     make -C lib -j6
     make -C lib install PREFIX=/usr LIBDIR=/usr/lib/x86_64-linux-gnu DESTDIR="$out"
     mv "$out/usr"/* "$out/"

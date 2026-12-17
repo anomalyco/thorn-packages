@@ -1,16 +1,38 @@
-const libc = thorn.import("libc")
-const zlib = thorn.import("zlib")
-if (thorn.platform !== "linux-amd64") throw new Error(`perl: these Linux x86-64 archives don't run on ${thorn.platform}`)
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`perl is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const zlib = thorn.import("zlib", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
+const make = thorn.import("make")
+const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
-export default thorn.unpack({
+export default thorn.build({
   name: "perl",
-  version: "5.36.0",
-  sysroot: true,
-  requires: [libc, zlib],
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/p/perl/perl_5.36.0-7+deb12u3_amd64.deb", sha256: "afa50ec7d9b1a407cd0187dae033644ef13578d4f3792435e0c41b962ffec0c4", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/p/perl/perl-base_5.36.0-7+deb12u3_amd64.deb", sha256: "8ec874926e211807cde71e1b0a2311d2534ab3539dffcb2c8553633f542efc1a", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/p/perl/perl-modules-5.36_5.36.0-7+deb12u3_all.deb", sha256: "3d237ccb1ea32727b6573d43c67d78337aa928a81148d36cef54b369a07c240a", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/p/perl/libperl5.36_5.36.0-7+deb12u3_amd64.deb", sha256: "591903643119c7e1735011369287976eccab1d79b1d2f210760e2138d0a3aa46", prefix: "deb" },
-  ],
+  version,
+  source: {
+    url: `https://www.cpan.org/src/5.0/perl-${version}.tar.xz`,
+  },
+  requires: mac ? [] : [libc, zlib],
+  tools: mac ? [make] : [gcc, coreutils, make, zlib, patchelf],
+  sysroot: !mac,
+  script: mac ? `
+    sh Configure -des -Dprefix="$out" -Dcc=cc -Uuseshrplib -Dpager=/bin/cat -Dman1dir="$out/share/man/man1" -Dman3dir="$out/share/man/man3" -Dman1ext=1 -Dman3ext=3pm
+    make -j8
+    make install
+    mkdir -p "$out/share/licenses/perl"
+    cp Artistic Copying "$out/share/licenses/perl/" 2>/dev/null || true
+  ` : `
+    sh Configure -des -Dprefix="$out" -Dcc=gcc -Uuseshrplib -Dpager=/bin/cat -Dman1dir="$out/share/man/man1" -Dman3dir="$out/share/man/man3" -Dman1ext=1 -Dman3ext=3pm
+    make -j8
+    make install
+    mkdir -p "$out/lib" "$out/share/licenses/perl"
+    cp -L /usr/lib/x86_64-linux-gnu/libcrypt.so.1 "$out/lib/"
+    for f in "$out/bin/perl" "$out/bin/perl5."*; do
+      if [ -f "$f" ]; then patchelf --set-rpath '$ORIGIN/../lib' "$f"; fi
+    done
+    cp Artistic Copying "$out/share/licenses/perl/" 2>/dev/null || true
+  `,
 })

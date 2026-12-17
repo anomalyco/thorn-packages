@@ -1,10 +1,37 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`openssl: these Linux x86-64 archives don't run on ${thorn.platform}`)
-export default thorn.unpack({
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`openssl is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
+const make = thorn.import("make")
+const perl = thorn.import("perl")
+const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
+
+export default thorn.build({
   name: "openssl",
-  version: "3.0.20",
-  sysroot: true,
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_amd64.deb", sha256: "89be24b41bff568ee6e7caf5680a3d808e80315ed92e407056ce0fa7a5bda025", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_amd64.deb", sha256: "43ef5c109056b1507a0972631ee8292e727029aeda1516b4672cb041730ae3af", prefix: "deb" },
-  ],
+  version,
+  source: {
+    url: `https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz`,
+  },
+  requires: mac ? [] : [libc],
+  tools: mac ? [coreutils, make, perl] : [gcc, coreutils, make, perl, patchelf],
+  sysroot: !mac,
+  script: mac ? `
+    ./Configure darwin64-arm64-cc --prefix="$out" --openssldir="$out/etc/ssl" shared no-tests
+    make -j8
+    make install_sw
+    mkdir -p "$out/share/licenses/openssl"
+    cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
+  ` : `
+    ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/usr/etc/ssl shared no-tests
+    make -j8
+    make DESTDIR="$out" install_sw
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+    patchelf --set-rpath '$ORIGIN/../lib/x86_64-linux-gnu' "$out/bin/openssl"
+    mkdir -p "$out/share/licenses/openssl"
+    cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
+  `,
 })

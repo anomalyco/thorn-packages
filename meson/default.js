@@ -1,12 +1,14 @@
+// Meson runs on Thorn's source-built python package, which is currently Linux-only.
 if (thorn.platform !== "linux-amd64") throw new Error(`meson is only available for linux-amd64, not ${thorn.platform}`)
 const python = thorn.import("python@3.13.18")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "meson",
-  version: "1.12.1",
+  version,
   source: {
-    url: "https://files.pythonhosted.org/packages/f9/c9/8c9983f4f3d9c4e22fd76bcf8cd053e4472aefae45fd044669b6daa34b53/meson-1.12.1.tar.gz",
-    sha256: "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743",
+    url: `https://github.com/mesonbuild/meson/releases/download/${version}/meson-${version}.tar.gz`,
   },
   env: { python: python.path("bin/python3") },
   script: `

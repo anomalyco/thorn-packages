@@ -1,12 +1,35 @@
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`flex is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils")
+const make = thorn.import("make")
 const m4 = thorn.import("m4")
-if (thorn.platform !== "linux-amd64") throw new Error(`flex: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
-export default thorn.unpack({
+export default thorn.build({
   name: "flex",
-  version: "2.6.4",
-  sysroot: true,
-  requires: [m4],
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/f/flex/flex_2.6.4-8.2_amd64.deb", sha256: "da3fd55dbb6aff4f7b3187580813e0ef707d0c596402e37c8fd144df60003636", prefix: "deb" },
-  ],
+  version,
+  source: {
+    url: `https://github.com/westes/flex/releases/download/v${version}/flex-${version}.tar.gz`,
+  },
+  requires: mac ? [m4] : [libc, m4],
+  tools: mac ? [coreutils, make, m4] : [gcc, coreutils, make, m4],
+  sysroot: !mac,
+  script: mac ? `
+    ./configure --prefix="$out" --disable-nls
+    make -j6
+    make install
+    mkdir -p "$out/share/licenses/flex"
+    cp COPYING "$out/share/licenses/flex/"
+  ` : `
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+    mkdir -p "$out/share/licenses/flex"
+    cp COPYING "$out/share/licenses/flex/"
+  `,
 })

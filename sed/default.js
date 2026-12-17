@@ -1,17 +1,20 @@
-const libc = thorn.import("libc")
-const gcc = thorn.import("gcc-bootstrap")
+const version = thorn.version
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`sed is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+// On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
+const libc = thorn.import("libc", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
 export default thorn.build({
   name: "sed",
-  version: "4.9",
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/sed/sed-4.9.tar.xz",
-    sha256: "6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181",
+    url: `https://gnu.mirror.constant.com/sed/sed-${version}.tar.xz`,
   },
-  requires: [libc],
-  tools: [gcc, coreutils, make],
+  requires: mac ? [] : [libc],
+  tools: mac ? [coreutils, make] : [gcc, coreutils, make],
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls
