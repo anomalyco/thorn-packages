@@ -1,12 +1,27 @@
+const libc = thorn.import("libc")
+const gcc = thorn.import("gcc-bootstrap")
+const coreutils = thorn.import("coreutils-bin")
+const make = thorn.import("make")
 const m4 = thorn.import("m4")
-if (thorn.platform !== "linux-amd64") throw new Error(`flex: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
-export default thorn.unpack({
+const version = thorn.version
+
+export default thorn.build({
   name: "flex",
-  version: "2.6.4",
+  version,
+  source: {
+    url: `https://github.com/westes/flex/releases/download/v${version}/flex-${version}.tar.gz`,
+  },
+  requires: [libc, m4],
+  tools: [gcc, coreutils, make, m4],
   sysroot: true,
-  requires: [m4],
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/f/flex/flex_2.6.4-8.2_amd64.deb", sha256: "da3fd55dbb6aff4f7b3187580813e0ef707d0c596402e37c8fd144df60003636", prefix: "deb" },
-  ],
+  script: `
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+    mkdir -p "$out/share/licenses/flex"
+    cp COPYING "$out/share/licenses/flex/"
+  `,
 })
