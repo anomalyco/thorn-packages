@@ -1,6 +1,0 @@
-{
-  "description": "Package manager for Kubernetes manifests (prebuilt; upstream Go module is nested in a mono-repo, which Thorn's Go vendoring cannot yet select)",
-  "homepage": "https://kustomize.io/",
-  "build": "binary",
-  "license": "Apache-2.0"
-}

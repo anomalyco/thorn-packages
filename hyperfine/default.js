@@ -5,7 +5,7 @@ const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`hyperfine builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 
 const version = thorn.version
 

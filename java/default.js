@@ -1,9 +1,9 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`java builds from source only on linux-amd64 because the java-bin boot JDK seed is linux-amd64, not ${thorn.platform}`)
 // OpenJDK N bootstraps with JDK N-1; the seed version is derived from this package version.
 const bootjdk = thorn.import("java-bin@{major-1}")
-const gxx = thorn.import("gxx-bootstrap@20261215T082954Z")
+const gcc = thorn.import("gcc")
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 const zip = thorn.import("zip")
 const unzip = thorn.import("unzip")
 const perl = thorn.import("perl")
@@ -22,7 +22,7 @@ export default thorn.build({
   source: {
     url: `https://github.com/openjdk/jdk${major}u/archive/refs/tags/jdk-${version}-ga.tar.gz`,
   },
-  tools: [bootjdk, gxx, make, coreutils, zip, unzip, perl, autoconf, file, gzip, tar, jdkDeps],
+  tools: [bootjdk, gcc, make, coreutils, zip, unzip, perl, autoconf, file, gzip, tar, jdkDeps],
   env: { bootjdk: bootjdk.path() },
   script: `
     mkdir -p localbin

@@ -3,8 +3,8 @@ if (thorn.platform !== "linux-amd64") throw new Error(`duckdb is only available 
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
 const python = thorn.import("python")
-const gxx = thorn.import("gxx-bootstrap@20261215T082954Z")
-const coreutils = thorn.import("coreutils-bin")
+const gcc = thorn.import("gcc")
+const coreutils = thorn.import("coreutils")
 const patchelf = thorn.import("patchelf")
 const cxxruntime = thorn.import("cxxruntime")
 
@@ -16,7 +16,7 @@ export default thorn.build({
   source: {
     url: `https://github.com/duckdb/duckdb/archive/refs/tags/v${version}.tar.gz`,
   },
-  tools: [cmake, ninja, python, gxx, coreutils, patchelf, cxxruntime],
+  tools: [cmake, ninja, python, gcc, coreutils, patchelf, cxxruntime],
   script: `
     mkdir -p "$out/lib/runtime" "$out/bin"
     cp -L /usr/lib/x86_64-linux-gnu/lib{atomic.so.1,gcc_s.so.1,stdc++.so.6} "$out/lib/runtime/"

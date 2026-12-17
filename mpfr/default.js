@@ -2,9 +2,7 @@ const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`mpfr is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const gcc = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
-const coreutilsSource = thorn.import("coreutils")
-const coreutilsBinary = thorn.import("coreutils-bin", { platform: "linux-amd64" })
-const coreutils = mac ? coreutilsSource : coreutilsBinary
+const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const gmp = thorn.import("gmp")
 

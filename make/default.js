@@ -2,7 +2,7 @@ const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`make is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
 
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 export default thorn.build({

@@ -1,6 +1,6 @@
 const gcc = thorn.import("gcc")
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 const perl = thorn.import("perl")
 const m4 = thorn.import("m4")
 

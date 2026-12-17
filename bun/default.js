@@ -1,6 +1,6 @@
-// Compatibility import path for recipes that still import "bun".
-// Bun is supplied by the versioned bun-bin prebuilt seed until an offline
-// source build exists (it needs Zig plus a custom WebKit/JSC build).
+// Temporary alias: recipes that still import "bun" (the delegated opencode
+// recipe imports bun@1.4.4) get the versioned bun-bin seed. Remove once Bun
+// builds from source (it needs Zig plus a custom WebKit/JSC build).
 const bin = thorn.import("bun-bin@{version}")
 
 export default thorn.compose({

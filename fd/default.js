@@ -6,7 +6,7 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`fd builds from so
 const make = thorn.import("make", { platform: "linux-amd64" })
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 
 const version = thorn.version
 

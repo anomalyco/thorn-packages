@@ -1,5 +1,5 @@
 {
-  "description": "Compatibility import path for the bun-bin prebuilt seed (Bun cannot be built from source offline yet without Zig and a custom WebKit/JSC build)",
+  "description": "Temporary alias for the bun-bin seed so recipes that import bun (such as the delegated opencode recipe) keep working; removed once Bun builds from source",
   "homepage": "https://bun.com/",
   "build": "binary",
   "license": "MIT"

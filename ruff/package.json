@@ -1,6 +1,6 @@
 {
   "description": "Python linter and formatter",
   "homepage": "https://docs.astral.sh/ruff/",
-  "build": "binary",
+  "build": "source",
   "license": "MIT"
 }

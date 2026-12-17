@@ -2,7 +2,7 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`php is only available for linux-amd64, not ${thorn.platform}`)
 const gcc = thorn.import("gcc")
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils")
 const pkgconf = thorn.import("pkgconf")
 const zlib = thorn.import("zlib")
 const openssl = thorn.import("openssl")

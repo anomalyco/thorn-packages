@@ -3,7 +3,7 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`rust-bin: these a
 const libc = thorn.import("libc", { platform: "linux-amd64" })
 const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
 const zlib = thorn.import("zlib", { platform: "linux-amd64" })
-const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const version = thorn.version
 const triple = mac ? "aarch64-apple-darwin" : "x86_64-unknown-linux-gnu"
 const std = `rust-std-${triple}`

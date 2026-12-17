@@ -3,9 +3,7 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`patchelf is only 
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const gcc = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
 const make = thorn.import("make")
-const coreutilsSource = thorn.import("coreutils")
-const coreutilsBinary = thorn.import("coreutils-bin", { platform: "linux-amd64" })
-const coreutils = mac ? coreutilsSource : coreutilsBinary
+const coreutils = thorn.import("coreutils")
 const libc = thorn.import("libc", { platform: "linux-amd64" })
 
 const version = thorn.version

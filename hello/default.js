@@ -2,7 +2,7 @@ const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`hello is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc-bootstrap", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 

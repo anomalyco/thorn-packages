@@ -1,8 +1,8 @@
 const mac = thorn.platform === "darwin-arm64"
 if (!mac && thorn.platform !== "linux-amd64") throw new Error(`rust builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const bootstrap = thorn.import("rust-bin@{major}.{minor-1}")
-const gxx = thorn.import("gxx-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
-const coreutils = thorn.import("coreutils-bin", { platform: "linux-amd64" })
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 const python = thorn.import("python")
 const cmake = thorn.import("cmake")
@@ -28,7 +28,7 @@ export default thorn.build({
     checksums: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz.sha256`,
   },
   requires: mac ? [] : [libc, cxxruntime, zlib],
-  tools: mac ? [make, python, cmake, ninja, zlib, perl] : [gxx, coreutils, make, python, cmake, ninja, zlib, perl],
+  tools: mac ? [make, python, cmake, ninja, zlib, perl] : [gcc, coreutils, make, python, cmake, ninja, zlib, perl],
   env: { bootstrap: bootstrap.path() },
   script: `
     cat > bootstrap.toml <<EOF
