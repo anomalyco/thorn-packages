@@ -16,7 +16,8 @@ const deps = thorn.build({
   script: `
     mkdir -p "$out"
     GOMODCACHE="$out" GOSUMDB=off GOTOOLCHAIN=local GOFLAGS=-modcacherw go mod download
-    find "$out/cache/download" \( -name list -o -name '*.lock' \) -exec rm -f {} +
+    find "$out/cache/download" -name list -exec rm -f {} +
+    find "$out/cache/download" -name '*.lock' -exec rm -f {} +
   `,
 })
 

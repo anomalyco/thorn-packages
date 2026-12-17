@@ -18,7 +18,8 @@ const deps = thorn.build({
     cp vendor.sum go.sum
     mkdir -p "$out"
     GOMODCACHE="$out" GOSUMDB=off GOTOOLCHAIN=local GOFLAGS="-mod=mod -modcacherw" go mod download
-    find "$out/cache/download" \( -name list -o -name '*.lock' \) -exec rm -f {} +
+    find "$out/cache/download" -name list -exec rm -f {} +
+    find "$out/cache/download" -name '*.lock' -exec rm -f {} +
   `,
 })
 
