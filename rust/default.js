@@ -6,6 +6,7 @@ const python = thorn.import("python", { platform: "linux-amd64" })
 const cmake = thorn.import("cmake", { platform: "linux-amd64" })
 const ninja = thorn.import("ninja", { platform: "linux-amd64" })
 const zlib = thorn.import("zlib", { platform: "linux-amd64" })
+const perl = thorn.import("perl", { platform: "linux-amd64" })
 const libc = thorn.import("libc", { platform: "linux-amd64" })
 const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
 const version = thorn.version
@@ -14,7 +15,9 @@ if (thorn.platform !== "linux-amd64") throw new Error(`rust builds from source o
 
 // The rustc-*-src tarball vendors all crates, so x.py install runs offline with
 // rust-bootstrap as stage0. Old source versions still work with the stage0
-// version check skipped.
+// version check skipped. Cargo statically links its native deps from the
+// vendored sources (openssl, curl, libgit2) so the toolchain needs no system
+// openssl or libgit2.
 export default thorn.build({
   name: "rust",
   version,
@@ -23,7 +26,7 @@ export default thorn.build({
     checksums: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz.sha256`,
   },
   requires: [libc, cxxruntime, zlib],
-  tools: [gxx, coreutils, make, python, cmake, ninja],
+  tools: [gxx, coreutils, make, python, cmake, ninja, zlib, perl],
   env: { bootstrap: bootstrap.path() },
   script: `
     cat > bootstrap.toml <<EOF
@@ -39,6 +42,7 @@ extended = true
 tools = ["cargo", "rustdoc"]
 vendor = true
 locked-deps = true
+cargo-native-static = true
 jobs = 4
 [install]
 prefix = "$out"
