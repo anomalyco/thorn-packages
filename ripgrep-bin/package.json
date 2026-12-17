@@ -1,0 +1,6 @@
+{
+  "description": "Prebuilt ripgrep binary (rg)",
+  "homepage": "https://github.com/BurntSushi/ripgrep",
+  "build": "binary",
+  "license": "Unlicense OR MIT"
+}
