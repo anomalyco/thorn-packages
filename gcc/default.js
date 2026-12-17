@@ -9,6 +9,9 @@ const mpc = thorn.import("mpc")
 const isl = thorn.import("isl")
 const binutils = thorn.import("binutils")
 const libc = thorn.import("libc")
+// The shared C++ runtime (libstdc++, libgcc_s, libatomic) at run time is still
+// the cxxruntime platform base; the driver links against its own copies in lib/lib64.
+const cxxruntime = thorn.import("cxxruntime")
 
 const version = thorn.version
 
@@ -19,7 +22,7 @@ export default thorn.build({
   source: {
     url: `https://mirrors.ocf.berkeley.edu/gnu/gcc/gcc-${version}/gcc-${version}.tar.xz`,
   },
-  requires: [libc, gmp, mpfr, mpc, isl, binutils],
+  requires: [libc, cxxruntime, gmp, mpfr, mpc, isl, binutils],
   tools: [bootstrap, make, coreutils],
   env: { gmp: gmp.path(), mpfr: mpfr.path(), mpc: mpc.path(), isl: isl.path(), binutils: binutils.path() },
   script: `
@@ -56,10 +59,10 @@ export default thorn.build({
       name="$(basename "$f")"
       [ -e "$gccdir/$name" ] || ln -s "../../../x86_64-linux-gnu/gcc/x86_64-pc-linux-gnu/${version}/$name" "$gccdir/$name"
     done
-    if [ -d "$out/lib/lib64" ]; then
-      mkdir -p "$out/lib/x86_64-linux-gnu"
-      cp -a "$out/lib/lib64/"*.so* "$out/lib/x86_64-linux-gnu/"
-    fi
+    for f in "$out/lib/lib64/"*; do
+      name="$(basename "$f")"
+      [ -e "$gccdir/$name" ] || ln -s "../../../lib64/$name" "$gccdir/$name"
+    done
     mkdir -p "$out/lib/runtime"
     for lib in 'libstdc++.so.6*' 'libgcc_s.so.1'; do
       file="$(find "$out" -name "$lib" -type f | head -1)"
