@@ -2,11 +2,11 @@ const gcc = thorn.import("gcc")
 const libc = thorn.import("libc")
 const cxxruntime = thorn.import("cxxruntime")
 const version = thorn.version
-if (thorn.platform !== "linux-amd64") throw new Error(`gxx-bin: these Linux x86-64 archives don't run on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`gxx-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
-// Debian g++ and libstdc++ headers seed for C++ source builds (gcc-bin is C only).
+// Debian g++ and libstdc++ headers seed for C++ source builds (gcc-bootstrap is C only).
 export default thorn.unpack({
-  name: "gxx-bin",
+  name: "gxx-bootstrap",
   version,
   sysroot: true,
   requires: [gcc, libc, cxxruntime],
