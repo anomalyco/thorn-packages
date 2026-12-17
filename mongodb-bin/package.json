@@ -1,0 +1,6 @@
+{
+  "description": "MongoDB document database server and sharding router (prebuilt; source build needs SCons, C++20 and network-fetched third-party libraries)",
+  "homepage": "https://www.mongodb.com",
+  "build": "binary",
+  "license": "SSPL-1.0"
+}

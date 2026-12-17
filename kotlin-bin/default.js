@@ -1,8 +1,9 @@
-const java = thorn.import("java")
+// Prebuilt Kotlin compiler distribution. Compiling the Kotlin compiler from source needs Gradle and the Maven Central dependency graph, which Thorn cannot vendor offline yet, plus a bootstrap Kotlin compiler.
+const java = thorn.import("java-bin")
 const version = thorn.version
 
 export default thorn.build({
-  name: "kotlin",
+  name: "kotlin-bin",
   version,
   source: {
     url: `https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip`,

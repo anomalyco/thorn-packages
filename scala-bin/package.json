@@ -1,0 +1,6 @@
+{
+  "description": "Scala compiler, runner and interactive shell for the JVM (prebuilt; source build needs sbt, Maven Central vendoring and a bootstrap Scala compiler)",
+  "homepage": "https://www.scala-lang.org/",
+  "build": "binary",
+  "license": "Apache-2.0"
+}

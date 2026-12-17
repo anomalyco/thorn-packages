@@ -1,0 +1,6 @@
+{
+  "description": "C++ compiler and standard library headers seed for building C++ sources",
+  "homepage": "https://gcc.gnu.org/",
+  "build": "bootstrap",
+  "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
+}

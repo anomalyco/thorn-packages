@@ -1,6 +1,0 @@
-{
-  "description": "Column-oriented database with local SQL engine and client",
-  "homepage": "https://clickhouse.com",
-  "build": "binary",
-  "license": "Apache-2.0"
-}

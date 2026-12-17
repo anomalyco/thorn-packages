@@ -1,0 +1,6 @@
+{
+  "description": "Column-oriented database with local SQL engine and client (prebuilt; ClickHouse source builds need a large CMake/C++ toolchain and network-fetched third-party dependencies)",
+  "homepage": "https://clickhouse.com",
+  "build": "binary",
+  "license": "Apache-2.0"
+}

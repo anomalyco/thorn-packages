@@ -1,6 +1,0 @@
-{
-  "description": "Eclipse Temurin OpenJDK 21 development kit and Java runtime",
-  "homepage": "https://adoptium.net/",
-  "build": "binary",
-  "license": "GPL-2.0-only WITH Classpath-exception-2.0"
-}

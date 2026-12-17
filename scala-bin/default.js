@@ -1,8 +1,9 @@
-const java = thorn.import("java")
+// Prebuilt Scala distribution. Compiling the Scala compiler from source needs sbt, the Maven Central dependency graph and a bootstrap Scala compiler, none of which Thorn can provide offline yet.
+const java = thorn.import("java-bin")
 const version = thorn.version
 
 export default thorn.build({
-  name: "scala",
+  name: "scala-bin",
   version,
   source: {
     url: `https://github.com/scala/scala/releases/download/v${version}/scala-${version}.tgz`,

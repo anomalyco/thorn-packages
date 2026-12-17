@@ -1,9 +1,10 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`mongosh is only available for linux-amd64, not ${thorn.platform}`)
+// Prebuilt MongoDB shell release. Building mongosh from source needs the npm package-lock dependency tree (no offline npm vendor in Thorn yet) and the compiled mongosh_crypt shared library.
+if (thorn.platform !== "linux-amd64") throw new Error(`mongosh-bin is only available for linux-amd64, not ${thorn.platform}`)
 const coreutils = thorn.import("coreutils-bin")
 const version = thorn.version
 
 export default thorn.build({
-  name: "mongosh",
+  name: "mongosh-bin",
   version,
   source: {
     url: `https://downloads.mongodb.com/compass/mongosh-${version}-linux-x64.tgz`,

@@ -1,0 +1,6 @@
+{
+  "description": "Kotlin command-line compiler and runner for the JVM (prebuilt; source build needs Gradle/Maven Central vendoring and a bootstrap Kotlin compiler)",
+  "homepage": "https://kotlinlang.org/",
+  "build": "binary",
+  "license": "Apache-2.0"
+}
