@@ -1,0 +1,6 @@
+{
+  "description": "Compatibility import path for the bun-bin prebuilt seed (Bun cannot be built from source offline yet without Zig and a custom WebKit/JSC build)",
+  "homepage": "https://bun.com/",
+  "build": "binary",
+  "license": "MIT"
+}
