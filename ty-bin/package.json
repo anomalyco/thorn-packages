@@ -1,0 +1,6 @@
+{
+  "description": "Python type checker and language server (prebuilt)",
+  "homepage": "https://docs.astral.sh/ty/",
+  "build": "binary",
+  "license": "MIT"
+}

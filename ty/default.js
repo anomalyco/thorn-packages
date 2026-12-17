@@ -1,15 +1,23 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`ty is only available for linux-amd64, not ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`ty builds from source only on linux-amd64; use ty-bin on ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "ty",
-  version: "1.4.0",
+  version,
   source: {
-    url: "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "80ec879076c2c97f33c19f22600ea3a60bc9bf631703beb4d17bfbb8fea7cb01",
+    url: `https://github.com/astral-sh/ty/releases/download/${version}/source.tar.gz`,
+    checksums: `https://github.com/astral-sh/ty/releases/download/${version}/sha256.sum`,
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp ty "$out/bin/"
-    chmod 755 "$out/bin/"*
+    sed -i 's/fn main() {/fn main() { println!("cargo::rustc-env=TY_VERSION=${version}");/' crates/ty/build.rs
+    cargo build --frozen --release -j6 -p ty --bin ty
+    install -Dm755 target/release/ty "$out/bin/ty"
+    mkdir -p "$out/share/licenses/ty"
+    cp LICENSE "$out/share/licenses/ty/"
   `,
 })

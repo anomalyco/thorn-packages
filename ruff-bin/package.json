@@ -1,0 +1,6 @@
+{
+  "description": "Python linter and formatter (prebuilt)",
+  "homepage": "https://docs.astral.sh/ruff/",
+  "build": "binary",
+  "license": "MIT"
+}

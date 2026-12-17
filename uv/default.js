@@ -1,19 +1,21 @@
-const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error("unsupported uv platform")
+if (thorn.platform !== "linux-amd64") throw new Error(`uv builds from source only on linux-amd64; use uv-bin on ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "uv",
-  version: "0.13.16",
-  source: mac ? {
-    url: "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-apple-darwin.tar.gz",
-    sha256: "6705a3fdf9d789910aeb02bcd0b5aa865c62e7a524c5ef997599f263d98ec94c",
-  } : {
-    url: "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121",
+  version,
+  source: {
+    url: `https://codeload.github.com/astral-sh/uv/tar.gz/refs/tags/${version}`,
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp uv uvx "$out/bin/"
-    chmod 755 "$out/bin/"*
+    cargo build --frozen --release -j6 -p uv --bin uv --bin uvx
+    install -Dm755 target/release/uv target/release/uvx "$out/bin/"
+    mkdir -p "$out/share/licenses/uv"
+    cp LICENSE-APACHE LICENSE-MIT "$out/share/licenses/uv/"
   `,
 })

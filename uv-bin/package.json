@@ -1,0 +1,6 @@
+{
+  "description": "Python package and project manager (prebuilt)",
+  "homepage": "https://docs.astral.sh/uv/",
+  "build": "binary",
+  "license": "MIT OR Apache-2.0"
+}

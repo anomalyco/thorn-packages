@@ -2,7 +2,7 @@ export default async function resolve() {
   const versions = []
   for (let page = 1; page <= 5; page++) {
     const response = await fetch("https://api.github.com/repos/ajeetdsouza/zoxide/releases?per_page=100&page=" + page, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "thorn-packages" },
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "thorn-packages", ...(process.env.GITHUB_TOKEN ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN } : {}) },
     })
     if (!response.ok) throw new Error("ajeetdsouza/zoxide releases: HTTP " + response.status)
     const releases = await response.json()

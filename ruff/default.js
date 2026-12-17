@@ -1,15 +1,21 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`ruff is only available for linux-amd64, not ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`ruff builds from source only on linux-amd64; use ruff-bin on ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "ruff",
-  version: "0.17.7",
+  version,
   source: {
-    url: "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "f1be1196d663ca7cb4809fdb9fa1739987e6b4bde5a34b3b699d489199cdc212",
+    url: `https://codeload.github.com/astral-sh/ruff/tar.gz/refs/tags/${version}`,
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp ruff "$out/bin/"
-    chmod 755 "$out/bin/"*
+    cargo build --frozen --release -j6 -p ruff --bin ruff
+    install -Dm755 target/release/ruff "$out/bin/ruff"
+    mkdir -p "$out/share/licenses/ruff"
+    cp LICENSE "$out/share/licenses/ruff/"
   `,
 })

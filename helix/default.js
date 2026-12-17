@@ -1,22 +1,28 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`helix is only available for linux-amd64, not ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`helix builds from source only on linux-amd64; use helix-bin on ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
 const coreutils = thorn.import("coreutils-bin")
-const patchelf = thorn.import("patchelf")
-const cxxruntime = thorn.import("cxxruntime")
+const version = thorn.version
 
 export default thorn.build({
   name: "helix",
-  version: "25.07.1",
+  version,
   source: {
-    url: "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-linux.tar.xz",
-    sha256: "3f08e63ecd388fff657ad39722f88bb03dcf326f1f2da2700d99e1dc40ab2e8b",
+    url: `https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz`,
   },
-  tools: [coreutils, patchelf, cxxruntime],
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    install -Dm755 hx "$out/bin/hx"
-    cp -R runtime "$out/bin/"
-    mkdir -p "$out/lib"
-    cp -L /usr/lib/x86_64-linux-gnu/{libgcc_s.so.1,libstdc++.so.6} "$out/lib/"
-    patchelf --force-rpath --set-rpath '$ORIGIN/../lib' "$out/bin/hx"
+    export HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1
+    cargo build --frozen --release -j6 --bin hx
+    mkdir -p "$TMPDIR/gitbin"
+    printf '#!/bin/sh\\nexit 0\\n' > "$TMPDIR/gitbin/git"
+    chmod 755 "$TMPDIR/gitbin/git"
+    PATH="$TMPDIR/gitbin:$PATH" HELIX_RUNTIME="$PWD/runtime" target/release/hx --grammar build
+    install -Dm755 target/release/hx "$out/bin/hx"
+    mkdir -p "$out/bin/runtime/grammars"
+    cp -R runtime/queries runtime/themes runtime/tutor "$out/bin/runtime/"
+    cp runtime/grammars/*.so "$out/bin/runtime/grammars/"
     mkdir -p "$out/share/licenses/helix"
     cp LICENSE "$out/share/licenses/helix/"
   `,

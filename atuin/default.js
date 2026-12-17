@@ -1,16 +1,20 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`atuin is only available for linux-amd64, not ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`atuin builds from source only on linux-amd64; use atuin-bin on ${thorn.platform}`)
+const gcc = thorn.import("gcc")
+const rust = thorn.import("rust")
+const coreutils = thorn.import("coreutils-bin")
+const version = thorn.version
 
 export default thorn.build({
   name: "atuin",
-  version: "18.28.0",
+  version,
   source: {
-    url: "https://github.com/atuinsh/atuin/releases/download/v18.28.0/atuin-x86_64-unknown-linux-musl.tar.gz",
-    sha256: "f497f5c9af88c45f2015683330d292939ede572283f86b11bf97102d221e0119",
+    url: `https://codeload.github.com/atuinsh/atuin/tar.gz/refs/tags/v${version}`,
   },
+  tools: [rust, gcc, coreutils],
+  vendor: "cargo",
   script: `
-    mkdir -p "$out/bin"
-    cp atuin "$out/bin/atuin"
-    chmod 755 "$out/bin/atuin"
+    cargo build --frozen --release -j6 --bin atuin
+    install -Dm755 target/release/atuin "$out/bin/atuin"
     mkdir -p "$out/share/licenses/atuin"
     cp LICENSE "$out/share/licenses/atuin/"
   `,
