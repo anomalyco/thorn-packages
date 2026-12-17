@@ -1,3 +1,4 @@
+const version = thorn.version
 const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
@@ -5,13 +6,12 @@ const m4 = thorn.import("m4")
 
 export default thorn.build({
   name: "gmp",
-  version: "6.2.1",
-  source: {
-    url: "https://ftp.gnu.org/gnu/gmp/gmp-6.2.1.tar.xz",
-    sha256: "fd4829912cddd12f84181c3451cc752be224643e87fac497b69edddadc49b4f2",
-  },
   tools: [gcc, coreutils, make, m4],
   sysroot: true,
+  version,
+  source: {
+    url: `https://mirror.csclub.uwaterloo.ca/gnu/gmp/gmp-${version}.tar.xz`,
+  },
   script: `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --build=x86_64-linux-gnu --disable-assembly
     make -j6

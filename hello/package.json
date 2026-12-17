@@ -1,6 +1,6 @@
 {
-  "description": "Minimal example package",
-  "homepage": "https://github.com/anomalyco/thorn",
+  "description": "GNU Hello example program",
+  "homepage": "https://www.gnu.org/software/hello/",
   "build": "source",
-  "license": "MIT"
+  "license": "GPL-3.0-or-later"
 }
