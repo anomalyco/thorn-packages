@@ -20,9 +20,11 @@ Existing single-version or binary-unpack recipes (including most entries added i
   - Never ship a prebuilt toolchain directly under the bare name (e.g., `rust` must build from source using `rust-bootstrap`, not unpack `static.rust-lang.org` under `rust` labeled `"bootstrap"`).
   - Keep bootstrap inputs minimal and comment which cycle they break. Verify seed downloads with upstream's checksum file, or let Thorn record the digest in the consumer's `thorn.lock`.
   - Pin Debian bootstrap archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
-- **Prebuilt binaries are only for explicit `foo-bin` packages or software that genuinely cannot be built from source.**
-  - Use `foo-bin` (`"build": "binary"`) for optional prebuilt variants alongside a source package.
-  - If something is closed-source or truly unbuildable from source right now (e.g., a missing offline vendoring layer in Thorn), do not hide a binary download behind a bare source-looking name or `"bootstrap"` — put it under `foo-bin` (or build the missing vendoring/toolchain support in Thorn first) and document the concrete blocker.
+- **No `foo-bin` packages unless building from source is genuinely impossible.**
+  - Don't keep prebuilt alternatives next to a source package. When `foo` builds from source, delete `foo-bin`.
+  - Source recipes build on every supported platform (linux-amd64 and darwin-arm64). A missing Mac build is a recipe to fix, not a reason for `foo-bin`.
+  - Only closed-source software, or a build that's blocked by something concrete (for example a missing offline vendoring layer in Thorn), gets `foo-bin`. Document the blocker in the recipe and in `package.json`, and remove the package once the blocker is gone.
+  - Never hide a binary download behind a bare source-looking name or `"bootstrap"`.
   - Never silently fall back from a failing source build to a prebuilt binary.
 
 ---
