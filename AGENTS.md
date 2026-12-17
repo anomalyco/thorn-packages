@@ -14,8 +14,9 @@ Existing single-version or binary-unpack recipes (including most entries added i
 - **Every package compiles from upstream source inside Thorn's sandbox.**
   - Downloading and copying a prebuilt executable is a binary, even when wrapped in `thorn.build(...)`.
   - A signed binary cache hit is what makes installs fast; never skip compilation in the recipe to save time.
-- **`foo-bin` exists only to bootstrap `foo`.**
-  - A self-hosting toolchain or a dependency cycle (Rust, Go, GCC, Clang, glibc, etc.) gets a `foo-bin` package holding the prebuilt seed, with `"build": "binary"`. The `foo` recipe imports it and compiles `foo` from source (`thorn.import("rust-bin@{major}.{minor-1}")`).
+- **Prebuilt packages exist only to bootstrap something.**
+  - `foo-bin` is upstream's own prebuilt release of `foo`, used as a seed: `go-bin` is the official Go release that `go` compiles itself with, `rust-bin` the official Rust release for `rust`. `"build": "binary"`, imported by `foo` (`thorn.import("rust-bin@{major}.{minor-1}")`).
+  - `foo-bootstrap` is a special-purpose seed that isn't simply upstream's release of `foo`, such as a Debian-assembled compiler with support libraries or a minimal tool set that breaks a cycle. `"build": "bootstrap"`.
   - There are no other `-bin` packages: no prebuilt alternatives next to source packages, and no `-bin` for platforms a source recipe doesn't support yet. Fix the recipe instead.
   - Keep seeds minimal and comment which cycle they break. Seeds are versioned like every other package.
   - Pin Debian archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
