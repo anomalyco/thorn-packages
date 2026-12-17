@@ -2,12 +2,13 @@ const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "zstd",
-  version: "1.5.4",
+  version,
   source: {
-    url: "https://github.com/facebook/zstd/releases/download/v1.5.4/zstd-1.5.4.tar.gz",
-    sha256: "0f470992aedad543126d06efab344dc5f3e171893810455787d38347343a4424",
+    url: `https://github.com/facebook/zstd/releases/download/v${version}/zstd-${version}.tar.gz`,
   },
   tools: [gcc, coreutils, make],
   sysroot: true,
