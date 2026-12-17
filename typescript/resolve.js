@@ -4,8 +4,9 @@ export default async function resolve() {
   })
   if (!response.ok) throw new Error(`typescript releases: HTTP ${response.status}`)
   const metadata = await response.json()
+  // TypeScript 7 packages a native platform binary in an optional dependency.
   const versions = Object.keys(metadata.versions)
-    .filter(version => /^\d+\.\d+\.\d+$/.test(version))
+    .filter(version => /^\d+\.\d+\.\d+$/.test(version) && Number(version.split(".")[0]) < 7)
     .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))
   const aliases = {}
   const latest = metadata["dist-tags"]?.latest

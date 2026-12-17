@@ -1,5 +1,6 @@
 const node = thorn.import("node")
 const version = thorn.version
+if (Number(version.split(".")[0]) >= 7) throw new Error(`typescript ${version} needs the native platform package @typescript/typescript-linux-x64; no offline source build is available`)
 
 export default thorn.build({
   name: "typescript",
