@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error("git is only available for linux-amd64, not " + thorn.platform)
 const gcc = thorn.import("gcc")
 const zlib = thorn.import("zlib")
 const zstd = thorn.import("zstd")
