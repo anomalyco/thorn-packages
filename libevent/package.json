@@ -1,0 +1,6 @@
+{
+  "description": "Asynchronous event notification library",
+  "homepage": "https://libevent.org/",
+  "build": "source",
+  "license": "BSD-3-Clause"
+}
