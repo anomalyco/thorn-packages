@@ -49,6 +49,13 @@ export default thorn.build({
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
     ln -sf gcc "$out/bin/cc"
+    # Clang picks the GCC installation that holds cc1 only if crtbegin.o sits
+    # beside it, so link the target runtime files into that directory too.
+    gccdir="$out/lib/gcc/x86_64-pc-linux-gnu/${version}"
+    for f in "$out/lib/x86_64-linux-gnu/gcc/x86_64-pc-linux-gnu/${version}/"*; do
+      name="$(basename "$f")"
+      [ -e "$gccdir/$name" ] || ln -s "../../../x86_64-linux-gnu/gcc/x86_64-pc-linux-gnu/${version}/$name" "$gccdir/$name"
+    done
     if [ -d "$out/lib/lib64" ]; then
       mkdir -p "$out/lib/x86_64-linux-gnu"
       cp -a "$out/lib/lib64/"*.so* "$out/lib/x86_64-linux-gnu/"
