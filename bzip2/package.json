@@ -1,0 +1,6 @@
+{
+  "description": "Block-sorting compression library and utilities",
+  "homepage": "https://sourceware.org/bzip2/",
+  "build": "source",
+  "license": "bzip2-1.0.6"
+}
