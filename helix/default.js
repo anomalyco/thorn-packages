@@ -29,7 +29,7 @@ export default thorn.build({
   env: { DEPS: deps.path() },
   script: `
     mkdir -p .cargo
-    printf '[source.crates-io]\\nreplace-with = "vendored"\\n[source.vendored]\\ndirectory = "%s"\\n' "$DEPS/vendor" > .cargo/config.toml
+    printf '\\n[source.crates-io]\\nreplace-with = "vendored"\\n[source.vendored]\\ndirectory = "%s"\\n' "$DEPS/vendor" >> .cargo/config.toml
     # Helix's tree-sitter grammars include C++ scanners needing libstdc++ headers
     # that Thorn's Linux toolchain does not provide, so only the editor core and
     # runtime data are built here; compiled grammars are omitted.

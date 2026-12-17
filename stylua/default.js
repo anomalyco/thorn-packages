@@ -24,7 +24,7 @@ export default thorn.build({
   env: { DEPS: deps.path() },
   script: `
     mkdir -p .cargo
-    printf '[source.crates-io]\\nreplace-with = "vendored"\\n[source.vendored]\\ndirectory = "%s"\\n' "$DEPS/vendor" > .cargo/config.toml
+    printf '\\n[source.crates-io]\\nreplace-with = "vendored"\\n[source.vendored]\\ndirectory = "%s"\\n' "$DEPS/vendor" >> .cargo/config.toml
     cargo build --release --locked --offline -j4 --bin stylua
     mkdir -p "$out/bin" "$out/share/licenses/stylua"
     cp target/release/stylua "$out/bin/stylua"
