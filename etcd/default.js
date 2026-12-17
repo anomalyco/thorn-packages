@@ -1,17 +1,22 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`etcd is only available for linux-amd64, not ${thorn.platform}`)
-const coreutils = thorn.import("coreutils-bin")
+const go = thorn.import("go")
 const version = thorn.version
+if (thorn.platform !== "linux-amd64") throw new Error(`etcd builds from source only on linux-amd64; use etcd-bin on ${thorn.platform}`)
 
 export default thorn.build({
   name: "etcd",
   version,
   source: {
-    url: `https://github.com/etcd-io/etcd/releases/download/v${version}/etcd-v${version}-linux-amd64.tar.gz`,
-    checksums: `https://github.com/etcd-io/etcd/releases/download/v${version}/SHA256SUMS`,
+    url: `https://codeload.github.com/etcd-io/etcd/tar.gz/refs/tags/v${version}`,
   },
-  tools: [coreutils],
+  tools: [go],
+  vendor: "go",
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
-    install -m755 etcd etcdctl etcdutl "$out/bin/"
+    mkdir -p "$out/bin" "$out/share/licenses/etcd"
+    ldflags="-X go.etcd.io/etcd/api/v3/version.GitSHA=v${version}"
+    (cd server && go build -trimpath -buildvcs=false -ldflags="$ldflags" -o "$out/bin/etcd" .)
+    (cd etcdutl && go build -trimpath -buildvcs=false -ldflags="$ldflags" -o "$out/bin/etcdutl" .)
+    (cd etcdctl && go build -trimpath -buildvcs=false -ldflags="$ldflags" -o "$out/bin/etcdctl" .)
+    cp LICENSE "$out/share/licenses/etcd/"
   `,
 })
