@@ -1,12 +1,12 @@
 const libc = thorn.import("libc")
 const cxxruntime = thorn.import("cxxruntime")
-if (thorn.platform !== "linux-amd64") throw new Error(`libstdcxx-bin: these Linux x86-64 archives don't run on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64") throw new Error(`libstdcxx-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 // Debian libstdc++ headers and link-time library for the C++ compiler seed.
 const version = thorn.version
 
 export default thorn.build({
-  name: "libstdcxx-bin",
+  name: "libstdcxx-bootstrap",
   version,
   sysroot: true,
   requires: [libc, cxxruntime],

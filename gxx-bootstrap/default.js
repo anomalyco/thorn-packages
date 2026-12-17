@@ -1,14 +1,14 @@
 const gcc = thorn.import("gcc-bootstrap")
 const cxxruntime = thorn.import("cxxruntime")
-const stdlib = thorn.import("libstdcxx-bin@12.2.0-14+deb12u1")
-if (thorn.platform !== "linux-amd64") throw new Error(`gxx-bin: these Linux x86-64 archives don't run on ${thorn.platform}`)
+const stdlib = thorn.import("libstdcxx-bootstrap@12.2.0-14+deb12u1")
+if (thorn.platform !== "linux-amd64") throw new Error(`gxx-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 // C++ frontend seed. The C++ counterpart of gcc-bootstrap: lets C++
 // programs build from source until a C++ toolchain package can compile itself.
 const version = thorn.version
 
 export default thorn.build({
-  name: "gxx-bin",
+  name: "gxx-bootstrap",
   version,
   sysroot: true,
   requires: [gcc, cxxruntime, stdlib],
