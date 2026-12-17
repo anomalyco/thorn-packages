@@ -2,12 +2,13 @@ const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "zlib",
-  version: "1.4",
+  version,
   source: {
-    url: "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
-    sha256: "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    url: `https://github.com/madler/zlib/releases/download/v${version}/zlib-${version}.tar.gz`,
   },
   tools: [gcc, coreutils, make],
   sysroot: true,
