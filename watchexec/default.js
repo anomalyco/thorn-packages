@@ -1,7 +1,8 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`watchexec builds from source only on linux-amd64; use watchexec-bin on ${thorn.platform}`)
-const gcc = thorn.import("gcc")
+const mac = thorn.platform === "darwin-arm64"
+if (!mac && thorn.platform !== "linux-amd64") throw new Error(`watchexec builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
-const coreutils = thorn.import("coreutils-bin")
+const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const version = thorn.version
 
 export default thorn.build({
@@ -10,11 +11,13 @@ export default thorn.build({
   source: {
     url: `https://codeload.github.com/watchexec/watchexec/tar.gz/refs/tags/v${version}`,
   },
-  tools: [rust, gcc, coreutils],
+  tools: mac ? [rust] : [rust, gcc, coreutils],
   vendor: "cargo",
   script: `
     cargo build --frozen --release -j4 --bin watchexec
-    install -Dm755 target/release/watchexec "$out/bin/watchexec"
-    install -Dm644 LICENSE "$out/share/licenses/watchexec/LICENSE"
+    mkdir -p "$out/bin" "$out/share/licenses/watchexec"
+    cp target/release/watchexec "$out/bin/watchexec"
+    chmod 755 "$out/bin/watchexec"
+    cp LICENSE "$out/share/licenses/watchexec/"
   `,
 })

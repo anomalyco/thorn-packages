@@ -1,6 +1,6 @@
 {
   "description": "Customize your shell prompt across shells",
   "homepage": "https://github.com/starship/starship",
-  "build": "source on Linux, binary on Apple Silicon",
+  "build": "source",
   "license": "ISC"
 }
