@@ -1,20 +1,34 @@
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`scc is not available for ${thorn.platform}`)
 const go = thorn.import("go")
 const version = thorn.version
-if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`scc builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
+const source = {
+  url: `https://codeload.github.com/boyter/scc/tar.gz/refs/tags/v${version}`,
+}
 
+// Fetch dependencies: the only step with network access.
+const deps = thorn.build({
+  name: "scc-deps",
+  version,
+  source,
+  tools: [go],
+  network: true,
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6", GOTOOLCHAIN: "local" },
+  script: `
+    GOMODCACHE="$out" GOFLAGS=-modcacherw go mod download
+  `,
+})
+
+// Compile offline from the fetched dependencies.
 export default thorn.build({
   name: "scc",
   version,
-  source: {
-    url: `https://codeload.github.com/boyter/scc/tar.gz/refs/tags/v${version}`,
-  },
+  source,
   tools: [go],
-  vendor: "go",
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
+  env: { DEPS: deps.path(), CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
   script: `
-    mkdir -p "$out/bin"
+    export GOMODCACHE="$DEPS" GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=mod
+    mkdir -p "$out/bin" "$out/share/licenses/scc"
     go build -trimpath -buildvcs=false -o "$out/bin/scc" .
-    mkdir -p "$out/share/licenses/scc"
     cp LICENSE "$out/share/licenses/scc/"
   `,
 })
