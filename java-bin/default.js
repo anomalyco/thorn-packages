@@ -1,4 +1,4 @@
-// Prebuilt Temurin OpenJDK. OpenJDK source build needs a boot JDK seed and additional autoconf, X11, freetype/fontconfig and cups build sysroots that Thorn does not provide yet.
+// Prebuilt Temurin OpenJDK seed used to bootstrap the source-built java package.
 if (thorn.platform !== "linux-amd64") throw new Error(`java-bin is only available for linux-amd64, not ${thorn.platform}`)
 
 const version = thorn.version

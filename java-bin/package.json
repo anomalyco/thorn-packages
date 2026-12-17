@@ -1,5 +1,5 @@
 {
-  "description": "Eclipse Temurin OpenJDK development kit and Java runtime (prebuilt; OpenJDK source build needs a boot JDK seed and autoconf, X11, freetype/fontconfig and cups sysroots not yet provided)",
+  "description": "Eclipse Temurin OpenJDK development kit and Java runtime seed for building OpenJDK from source",
   "homepage": "https://adoptium.net/",
   "build": "binary",
   "license": "GPL-2.0-only WITH Classpath-exception-2.0"
