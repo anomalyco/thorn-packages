@@ -1,0 +1,6 @@
+{
+  "description": "Complex floating-point arithmetic library",
+  "homepage": "https://www.multiprecision.org/mpc/",
+  "build": "source",
+  "license": "LGPL-3.0-or-later"
+}

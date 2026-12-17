@@ -1,4 +1,8 @@
-const gcc = thorn.import("gcc")
+// Minimal Debian 12 seed for compiling LLVM/Clang-family sources without a
+// source-built GCC: clang, lld, the clang resource headers, and runtime
+// libraries only. Uses the gcc-bootstrap seed for libc, libstdc++ and crt
+// objects instead of depending on the source-built gcc package.
+const gcc = thorn.import("gcc-bootstrap")
 const coreutils = thorn.import("coreutils-bin")
 const ffi = thorn.import("ffi")
 if (thorn.platform !== "linux-amd64") throw new Error(`clang-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)

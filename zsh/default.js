@@ -1,9 +1,31 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`zsh: these Linux x86-64 archives don't run on ${thorn.platform}`)
-export default thorn.unpack({
+const gcc = thorn.import("gcc")
+const make = thorn.import("make")
+const coreutils = thorn.import("coreutils-bin")
+const readline = thorn.import("readline")
+const patchelf = thorn.import("patchelf")
+const libc = thorn.import("libc")
+
+const version = thorn.version
+const parts = version.split(".").map(Number)
+const current = parts[0] > 5 || (parts[0] === 5 && (parts[1] > 9 || (parts[1] === 9 && (parts[2] ?? 0) >= 2)))
+const folder = current ? "https://www.zsh.org/pub" : "https://www.zsh.org/pub/old"
+
+export default thorn.build({
   name: "zsh",
-  version: "5.9",
-  links: { "bin/zsh": "zsh-static" },
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/z/zsh/zsh-static_5.9-4+b15_amd64.deb", sha256: "d5cb242b3a4d7a536540c30b4ea003d2e7f3d18a30fc2721f6ba11fbac99bfa8", prefix: "deb" },
-  ],
+  version,
+  source: { url: `${folder}/zsh-${version}.tar.xz` },
+  requires: [libc, readline],
+  tools: [gcc, make, coreutils, readline, patchelf],
+  script: `
+    ./configure --prefix="$out" --sysconfdir=/etc --disable-gdbm --disable-nls --without-tcsetpgrp --with-term-lib="tinfo"
+    make -j6
+    make install
+    mkdir -p "$out/lib"
+    cp -L /usr/lib/x86_64-linux-gnu/libtinfo.so.6 "$out/lib/"
+    for binary in zsh zsh-5.*; do
+      [ -f "$out/bin/$binary" ] && patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/$binary"
+    done
+    mkdir -p "$out/share/licenses/zsh"
+    cp LICENCE "$out/share/licenses/zsh/"
+  `,
 })

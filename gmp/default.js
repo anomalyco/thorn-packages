@@ -3,12 +3,13 @@ const coreutils = thorn.import("coreutils-bin")
 const make = thorn.import("make")
 const m4 = thorn.import("m4")
 
+const version = thorn.version
+
 export default thorn.build({
   name: "gmp",
-  version: "6.2.1",
+  version,
   source: {
-    url: "https://ftp.gnu.org/gnu/gmp/gmp-6.2.1.tar.xz",
-    sha256: "fd4829912cddd12f84181c3451cc752be224643e87fac497b69edddadc49b4f2",
+    url: `https://mirrors.ocf.berkeley.edu/gnu/gmp/gmp-${version}.tar.xz`,
   },
   tools: [gcc, coreutils, make, m4],
   sysroot: true,

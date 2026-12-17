@@ -1,0 +1,6 @@
+{
+  "description": "Find bugs in shell scripts with static analysis (prebuilt: Haskell/GHC needs a bootstrap and Hackage vendoring)",
+  "homepage": "https://github.com/koalaman/shellcheck",
+  "build": "binary",
+  "license": "GPL-3.0-only"
+}

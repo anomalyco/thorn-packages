@@ -1,3 +1,8 @@
+// Minimal Debian 12 seed that breaks the GCC self-hosting cycle: the C and C++
+// compilers and binutils plus the runtime libraries the seed itself links
+// against. Support libraries (gmp/mpfr/mpc/isl/zlib) are duplicated only as
+// runtime sonames here so the seed runs; source builds get headers and link
+// libraries from the source-built packages.
 const cxxruntime = thorn.import("cxxruntime")
 const libc = thorn.import("libc")
 if (thorn.platform !== "linux-amd64") throw new Error(`gcc-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
@@ -5,7 +10,7 @@ export default thorn.unpack({
   name: "gcc-bootstrap",
   version: "12.2.0",
   sysroot: true,
-  links: {"bin/cc":"gcc"},
+  links: {"bin/cc":"gcc","bin/c++":"g++-12","bin/g++":"g++-12"},
   requires: [libc, cxxruntime],
   archives: [
     { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gmp/libgmp10_6.2.1+dfsg1-1.1_amd64.deb", sha256: "187aedef2ed763f425c1e523753b9719677633c7eede660401739e9c893482bd", prefix: "deb" },
@@ -33,5 +38,7 @@ export default thorn.unpack({
     { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-12/libubsan1_12.2.0-14+deb12u1_amd64.deb", sha256: "744f52adf00ffd45d44806b1c7e802a36bd27e479c9bc8457128fde357faa530", prefix: "deb" },
     { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-12/liblsan0_12.2.0-14+deb12u1_amd64.deb", sha256: "d234ab339c0ba31a4fb44e2334cf5a8d15b87f2c2f9e74fadfaa877f92dcf22a", prefix: "deb" },
     { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-12/libquadmath0_12.2.0-14+deb12u1_amd64.deb", sha256: "3f0c9a4c730da2fdab001cae596625438598fd2996d29d888feeb4c1cdc9011f", prefix: "deb" },
+    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-12/g++-12_12.2.0-14+deb12u1_amd64.deb", sha256: "68b182badae4ace7d472f1393c559d3532a95a2d70817498b10bb481d2627251", prefix: "deb" },
+    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-12/libstdc++-12-dev_12.2.0-14+deb12u1_amd64.deb", sha256: "d28def6c23630432b57cb38a4c2fd67a79d4e0484027386ca6e8d6005c3d7a73", prefix: "deb" },
   ],
 })

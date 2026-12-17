@@ -1,22 +1,55 @@
 const bootstrap = thorn.import("gcc-bootstrap")
+const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const gmp = thorn.import("gmp")
-const zstd = thorn.import("zstd")
-const cxxruntime = thorn.import("cxxruntime")
+const mpfr = thorn.import("mpfr")
+const mpc = thorn.import("mpc")
+const isl = thorn.import("isl")
 const libc = thorn.import("libc")
-const zlib = thorn.import("zlib")
 
-// The bootstrap compiler minus its prebuilt support libraries, which come from source instead.
+const version = thorn.version
+
 export default thorn.build({
   name: "gcc",
-  version: "12.2.0",
+  version,
   sysroot: true,
-  requires: [gmp, zstd, libc, zlib, cxxruntime],
-  tools: [coreutils],
-  env: { bootstrap: bootstrap.path() },
+  source: {
+    url: `https://mirrors.ocf.berkeley.edu/gnu/gcc/gcc-${version}/gcc-${version}.tar.xz`,
+  },
+  requires: [libc, gmp, mpfr, mpc, isl],
+  tools: [bootstrap, make, coreutils],
+  env: { gmp: gmp.path(), mpfr: mpfr.path(), mpc: mpc.path(), isl: isl.path() },
   script: `
-    cp -a "$bootstrap/." "$out/"
-    chmod -R u+w "$out"
-    rm "$out/lib/x86_64-linux-gnu/"lib{gmp.so.10,z.so.1,zstd.so.1}*
+    deps="$PWD/deps"
+    mkdir -p "$deps/include" "$deps/lib"
+    for dep in "$gmp" "$mpfr" "$mpc" "$isl"; do
+      cp -a "$dep/include/." "$deps/include/"
+      cp -a "$dep/lib/x86_64-linux-gnu/"*.so* "$deps/lib/"
+      chmod -R u+w "$deps"
+    done
+    mkdir build
+    cd build
+    export CPATH="$deps/include"
+    export LDFLAGS="-L$deps/lib -Wl,--disable-new-dtags,-rpath,$deps/lib,-rpath,\$ORIGIN/../lib/x86_64-linux-gnu,-rpath,\$ORIGIN/../../../lib/x86_64-linux-gnu,-rpath,\$ORIGIN/../lib/runtime,-rpath,\$ORIGIN/../../../lib/runtime"
+    ../configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --libexecdir=/usr/lib \
+      --enable-languages=c,c++ --disable-bootstrap --disable-multilib --disable-nls \
+      --disable-libsanitizer --disable-libssp --disable-libquadmath --disable-libvtv \
+      --disable-libgomp --disable-libatomic --disable-libitm --disable-libstdcxx-pch \
+      --disable-werror --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr"/* "$out/"
+    rmdir "$out/usr"
+    mkdir -p "$out/lib/runtime"
+    cp -L "$out/lib/x86_64-linux-gnu/libstdc++.so.6" "$out/lib/x86_64-linux-gnu/libgcc_s.so.1" "$out/lib/runtime/"
+    cp -L "$deps/lib/"*.so* "$out/lib/runtime/"
+    mkdir -p "$out/share/licenses/gcc"
+    cp COPYING3 COPYING3.LIB COPYING.RUNTIME COPYING "$out/share/licenses/gcc/"
+    for dep in gmp mpfr mpc isl; do
+      case "$dep" in
+        gmp) src="$gmp";; mpfr) src="$mpfr";; mpc) src="$mpc";; isl) src="$isl";;
+      esac
+      if [ -d "$src/share/licenses/$dep" ]; then cp -R "$src/share/licenses/$dep" "$out/share/licenses/"; fi
+    done
   `,
 })

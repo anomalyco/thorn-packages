@@ -1,0 +1,6 @@
+{
+  "description": "Multiple-precision floating-point arithmetic library",
+  "homepage": "https://www.mpfr.org/",
+  "build": "source",
+  "license": "LGPL-3.0-or-later"
+}
