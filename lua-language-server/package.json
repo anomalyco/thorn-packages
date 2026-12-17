@@ -1,0 +1,6 @@
+{
+  "description": "Language server for Lua",
+  "homepage": "https://luals.github.io/",
+  "build": "source",
+  "license": "MIT"
+}
