@@ -63,7 +63,7 @@ The command only edits the checkout. It doesn't grant repository access, run ups
 
 ## Bootstraps and binaries
 
-A self-hosting toolchain imports a separate `NAME-bootstrap` package with a minimal prebuilt seed and compiles itself from source. Prebuilt programs live under `NAME-bin`. Every archive in a bootstrap pins its SHA-256, and Debian archives come from `snapshot.debian.org`, which never deletes superseded builds. `thorn.unpack()` installs archives without running their scripts. With `sysroot: true`, an unpacked or source-built library is merged under the sandbox's `/usr` when used as a build tool.
+Every package builds from source. Prebuilt packages exist only as seeds: `NAME-bin` is upstream's own release of `NAME` that the source recipe compiles itself with (`go-bin`, `rust-bin`, `java-bin`), and `NAME-bootstrap` is a special-purpose seed such as a Debian-assembled compiler. The consumer picks the seed version in its import, for example `thorn.import("rust-bin@{major}.{minor-1}")`. Every archive in a bootstrap pins its SHA-256, and Debian archives come from `snapshot.debian.org`, which never deletes superseded builds. `thorn.unpack()` installs archives without running their scripts. With `sysroot: true`, an unpacked or source-built library is merged under the sandbox's `/usr` when used as a build tool.
 
 ## Cache hints
 
