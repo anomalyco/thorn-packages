@@ -1,6 +1,6 @@
 if (thorn.platform !== "linux-amd64") throw new Error(`node builds from source only on linux-amd64; use node-bin on ${thorn.platform}`)
 const clang = thorn.import("clang-bootstrap")
-const gxx = thorn.import("gxx-bootstrap")
+const gxx = thorn.import("gxx-bootstrap@20261215T082954Z")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils-bin")
 const python = thorn.import("python")
