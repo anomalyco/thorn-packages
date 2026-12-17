@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`readline: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "readline",
   version: "8.2",

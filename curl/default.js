@@ -4,6 +4,7 @@ const libc = thorn.import("libc")
 const zlib = thorn.import("zlib")
 const ffi = thorn.import("ffi")
 const openssl = thorn.import("openssl")
+if (thorn.platform !== "linux-amd64") throw new Error(`curl: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 export default thorn.unpack({
   name: "curl",

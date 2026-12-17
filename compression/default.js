@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`compression: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "compression",
   version: "1.0.8",

@@ -1,5 +1,6 @@
 const libc = thorn.import("libc")
 const zlib = thorn.import("zlib")
+if (thorn.platform !== "linux-amd64") throw new Error(`perl: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 export default thorn.unpack({
   name: "perl",

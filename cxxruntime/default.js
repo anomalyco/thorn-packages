@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`cxxruntime: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "cxxruntime",
   version: "12.2.0",

@@ -1,3 +1,4 @@
+if (thorn.platform !== "linux-amd64") throw new Error(`tree-bin: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "tree-bin",
   version: "2.1.0",

@@ -1,4 +1,5 @@
 const m4 = thorn.import("m4")
+if (thorn.platform !== "linux-amd64") throw new Error(`bison: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 export default thorn.unpack({
   name: "bison",

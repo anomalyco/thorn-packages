@@ -1,5 +1,6 @@
 const libc = thorn.import("libc")
 const cxxruntime = thorn.import("cxxruntime")
+if (thorn.platform !== "linux-amd64") throw new Error(`patchelf: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "patchelf",
   version: "0.14.3",
