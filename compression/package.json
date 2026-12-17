@@ -1,6 +1,6 @@
 {
-  "description": "Development libraries for bzip2 and XZ",
+  "description": "Development libraries for bzip2 and XZ (compatibility bundle over bzip2 and liblzma)",
   "homepage": "https://tukaani.org/xz/",
-  "build": "binary",
+  "build": "source",
   "license": "bzip2-1.0.6 AND LicenseRef-public-domain"
 }

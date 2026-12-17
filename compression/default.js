@@ -1,10 +1,22 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`compression: these Linux x86-64 archives don't run on ${thorn.platform}`)
-export default thorn.unpack({
+const bzip2 = thorn.import("bzip2")
+const liblzma = thorn.import("liblzma")
+
+// Compatibility package for consumers that import the old combined development
+// library bundle. The actual libraries are built from source in bzip2 and liblzma.
+export default thorn.build({
   name: "compression",
-  version: "1.0.8",
+  tools: [bzip2, liblzma],
+  script: `
+    mkdir -p "$out/include" "$out/lib/x86_64-linux-gnu/pkgconfig"
+    cp /usr/include/bzlib.h "$out/include/"
+    cp -a /usr/include/lzma.h /usr/include/lzma "$out/include/"
+    cp -a /usr/lib/x86_64-linux-gnu/libbz2.a "$out/lib/x86_64-linux-gnu/"
+    cp -a /usr/lib/x86_64-linux-gnu/libbz2.so* "$out/lib/x86_64-linux-gnu/"
+    cp -a /usr/lib/x86_64-linux-gnu/liblzma.a "$out/lib/x86_64-linux-gnu/"
+    cp -a /usr/lib/x86_64-linux-gnu/liblzma.so* "$out/lib/x86_64-linux-gnu/"
+    if [ -f /usr/lib/x86_64-linux-gnu/pkgconfig/liblzma.pc ]; then
+      cp /usr/lib/x86_64-linux-gnu/pkgconfig/liblzma.pc "$out/lib/x86_64-linux-gnu/pkgconfig/"
+    fi
+  `,
   sysroot: true,
-  archives: [
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/b/bzip2/libbz2-dev_1.0.8-5+b1_amd64.deb", sha256: "df7204e188f7514ceae9c6f57c6c8b25ce8a642746fe284c6e89122ef26b7e57", prefix: "deb" },
-    { url: "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/x/xz-utils/liblzma-dev_5.4.1-1+deb12u1_amd64.deb", sha256: "0f30921b4b7ce6baa8565f2b83145158267fb77c654aa431a6fea1e239019e1f", prefix: "deb" },
-  ],
 })
