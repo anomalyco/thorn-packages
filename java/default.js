@@ -29,7 +29,7 @@ export default thorn.build({
     chmod 755 localbin/which
     export PATH="$PWD/localbin:$PATH"
 
-    bash configure --with-boot-jdk="$bootjdk" --with-conf-name=release --with-debug-level=release --with-native-debug-symbols=none --disable-warnings-as-errors --enable-headless-only --with-freetype=bundled --with-jobs=8 --prefix="$out"
+    bash configure --with-boot-jdk="$bootjdk" --with-conf-name=release --with-debug-level=release --with-native-debug-symbols=none --disable-warnings-as-errors --enable-headless-only --with-freetype=bundled --with-jobs=8 --with-build-user=thorn --prefix="$out"
     make images CONF=release
     image="$(find build -type d -path '*/images/jdk' | head -1)"
     mkdir -p "$out"
