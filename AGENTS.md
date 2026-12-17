@@ -22,6 +22,7 @@ Existing single-version or binary-unpack recipes (including most entries added i
   - Pin Debian archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
 - **Source recipes build on every supported platform** (linux-amd64 and darwin-arm64). Use `thorn.platform` for per-platform differences, and document any concrete reason a package can only build on one platform.
 - **Software that can't be built from source** (closed source, or blocked by a missing Thorn feature) doesn't belong under a bare name. Leave it out, or build the missing support in Thorn first, and write down the blocker.
+- **Temporary exception: `libc` and `cxxruntime`** are the Debian-built platform base every Linux build links against (glibc, loader, Linux headers, libstdc++, libgcc). They stay as they are until `gcc` builds from source; then they come from source too, with the Debian copies as `-bootstrap` seeds.
 - **Never silently fall back** from a failing source build to a prebuilt binary.
 
 ---
