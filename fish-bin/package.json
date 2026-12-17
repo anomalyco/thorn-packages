@@ -1,0 +1,6 @@
+{
+  "description": "Friendly interactive shell with autosuggestions (prebuilt; source build needs git Cargo dependency vendoring)",
+  "homepage": "https://fishshell.com/",
+  "build": "binary",
+  "license": "GPL-2.0-only"
+}
