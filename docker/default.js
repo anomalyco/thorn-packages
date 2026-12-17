@@ -1,6 +1,6 @@
 const go = thorn.import("go")
 const version = thorn.version
-if (thorn.platform !== "linux-amd64") throw new Error(`docker builds from source only on linux-amd64; use docker-bin on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`docker builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 
 export default thorn.build({
   name: "docker",

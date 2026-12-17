@@ -1,6 +1,6 @@
 const bootstrap = thorn.import("go-bootstrap@1.26.11")
 const version = thorn.version
-if (thorn.platform !== "linux-amd64") throw new Error(`go builds from source only on linux-amd64; use go-bin on ${thorn.platform}`)
+if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`go builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 
 export default thorn.build({
   name: "go",
@@ -15,5 +15,7 @@ export default thorn.build({
     cd ..
     rm -rf pkg/obj
     cp -R bin lib pkg src VERSION go.env LICENSE "$out/"
+    mkdir -p "$out/share/licenses/go"
+    cp LICENSE "$out/share/licenses/go/"
   `,
 })
