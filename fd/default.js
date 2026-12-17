@@ -17,11 +17,7 @@ const deps = thorn.build({
   source,
   tools: [rust],
   network: true,
-  script: `
-    cargo vendor --locked "$out/vendor" > "$out/config.raw"
-    sed "s|$out/vendor|@VENDOR@|g" "$out/config.raw" > "$out/config.toml"
-    rm "$out/config.raw"
-  `,
+  script: `cargo vendor --locked "$out/vendor" > /dev/null`,
 })
 
 // Compile offline from the fetched dependencies.
@@ -33,7 +29,7 @@ export default thorn.build({
   env: { DEPS: deps.path() },
   script: `
     mkdir -p .cargo
-    sed "s|@VENDOR@|$DEPS/vendor|g" "$DEPS/config.toml" > .cargo/config.toml
+    printf '[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" > .cargo/config.toml
     cargo build --frozen --release -j6 --bin fd
     mkdir -p "$out/bin" "$out/share/licenses/fd"
     cp target/release/fd "$out/bin/fd"
