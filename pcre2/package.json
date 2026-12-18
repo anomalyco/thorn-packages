@@ -1,0 +1,6 @@
+{
+  "description": "Perl-compatible regular expression library",
+  "homepage": "https://github.com/PCRE2Project/pcre2",
+  "build": "source",
+  "license": "BSD-3-Clause WITH PCRE2-exception"
+}
