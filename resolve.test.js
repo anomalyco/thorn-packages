@@ -25,3 +25,14 @@ test("discover new Node majors without changing recipes or moving LTS", async t 
   ]))
   assert.deepEqual(await node(), { versions: ["27.1.0", "26.1.0", "25.9.0"], aliases: { lts: "26.1.0" } })
 })
+
+test("discover HAProxy releases from the download index", async t => {
+  const { default: resolve } = await import("./haproxy/resolve.js")
+  const pages = {
+    "https://www.haproxy.org/download/": '<a href="3.5/">3.5/</a><a href="2.0/">2.0/</a><a href="patches/">patches/</a>',
+    "https://www.haproxy.org/download/3.5/src/": '<a href="haproxy-3.5.1.tar.gz">haproxy-3.5.1.tar.gz</a><a href="haproxy-3.5.0.tar.gz">haproxy-3.5.0.tar.gz</a><a href="haproxy-3.6-dev1.tar.gz">dev</a>',
+    "https://www.haproxy.org/download/2.0/src/": '<a href="haproxy-2.0.10.tar.gz.sha256">sha</a><a href="haproxy-2.0.10.tar.gz">haproxy-2.0.10.tar.gz</a><a href="haproxy-2.0.2.tar.gz">haproxy-2.0.2.tar.gz</a>',
+  }
+  t.mock.method(globalThis, "fetch", async url => pages[url] ? new Response(pages[url]) : new Response("", { status: 404 }))
+  assert.deepEqual(await resolve(), { versions: ["3.5.1", "3.5.0", "2.0.10", "2.0.2"] })
+})
