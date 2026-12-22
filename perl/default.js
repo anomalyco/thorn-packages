@@ -18,7 +18,7 @@ export default thorn.build({
   source: {
     url: `https://www.cpan.org/src/5.0/perl-${version}.tar.xz`,
   },
-  requires: mac ? [] : [libc, libcrypt, zlib],
+  requires: mac ? [] : [libcrypt, libc, zlib],
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make, zlib],
   sysroot: !mac,
   script: mac ? `

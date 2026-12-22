@@ -23,7 +23,7 @@ export default thorn.build({
   source: {
     url: `https://www.haproxy.org/download/${series}/src/haproxy-${version}.tar.gz`,
   },
-  requires: mac ? [openssl, zlib, lua, pcre2] : [libc, libcrypt, openssl, zlib, lua, pcre2],
+  requires: mac ? [openssl, zlib, lua, pcre2] : [libcrypt, libc, openssl, zlib, lua, pcre2],
   tools: mac ? [coreutils, make, openssl, zlib, lua, pcre2] : [thorn.import("gcc"), make, coreutils, openssl, zlib, lua, pcre2],
   sysroot: !mac,
   env: { lua: lua.path(), openssl: openssl.path(), pcre2: pcre2.path(), zlib: zlib.path() },

@@ -26,7 +26,7 @@ export default thorn.build({
   source: {
     url: `https://cache.ruby-lang.org/pub/ruby/${series}/ruby-${version}.tar.xz`,
   },
-  requires: [libc, libcrypt, zlib, openssl, ffi, gmp, yaml],
+  requires: [libcrypt, libc, zlib, openssl, ffi, gmp, yaml],
   tools: [gcc, zlib, gmp, make, coreutils, pkgconf, openssl, ffi, yaml],
   script: `
     ./configure --prefix="$out" --disable-install-doc --disable-yjit --disable-dtrace debugflags=-g0
