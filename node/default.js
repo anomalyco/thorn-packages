@@ -14,7 +14,7 @@ export default thorn.build({
     checksums: `https://nodejs.org/dist/v${version}/SHASUMS256.txt`,
   },
   requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime"), thorn.import("coreutils")],
-  tools: mac ? [] : [thorn.import("clang-bootstrap@20261215T082954Z"), thorn.import("gcc"), thorn.import("make"), thorn.import("coreutils"), thorn.import("python"), thorn.import("perl"), thorn.import("patchelf")],
+  tools: mac ? [] : [thorn.import("clang-bootstrap@20261215T082954Z"), thorn.import("gcc"), thorn.import("make"), thorn.import("coreutils"), thorn.import("python"), thorn.import("perl")],
   script: mac ? `
     export PYTHON="$(command -v python3)"
     export CC=clang
@@ -32,16 +32,12 @@ export default thorn.build({
     mkdir -p "$out/share/licenses/node"
     cp LICENSE "$out/share/licenses/node/"
   ` : `
-    mkdir -p "$out/lib/runtime"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{atomic.so.1,gcc_s.so.1,stdc++.so.6} "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
     export PYTHON="$(command -v python3)"
     export CC=clang
     export CXX=clang++-19
     ./configure --prefix="$out"${lief}
     make
     make install
-    patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/node"
     mkdir -p "$out/share/licenses/node"
     cp LICENSE "$out/share/licenses/node/"
   `,

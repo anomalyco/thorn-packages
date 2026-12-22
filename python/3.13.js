@@ -8,6 +8,7 @@ const openssl = thorn.import("openssl@3")
 const sqlite = thorn.import("sqlite")
 const ffi = thorn.import("ffi")
 const readline = thorn.import("readline")
+const ncurses = thorn.import("ncurses")
 const compression = thorn.import("compression")
 
 const version = thorn.version
@@ -18,12 +19,9 @@ export default thorn.build({
   source: {
     url: `https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz`,
   },
-  tools: [gcc, zlib, make, coreutils, pkgconf, openssl, sqlite, ffi, readline, compression],
+  requires: [thorn.import("libc"), zlib, openssl, sqlite, ffi, readline, ncurses, compression],
+  tools: [gcc, zlib, make, coreutils, pkgconf, openssl, sqlite, ffi, readline, ncurses, compression],
   script: `
-    mkdir -p "$out/lib/runtime"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,sqlite3,ffi,ncursesw,panelw,readline,tinfo,bz2,lzma,z}.so.* "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-
     ./configure --prefix="$out" --without-ensurepip
     make
     make install

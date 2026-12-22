@@ -11,21 +11,18 @@ export default thorn.build({
   source: {
     url: `https://github.com/NixOS/patchelf/releases/download/${version}/patchelf-${version}.tar.gz`,
   },
-  requires: mac ? [] : [thorn.import("libc")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils],
   script: mac ? `
-    CC=cc CXX=c++ ./configure --prefix="$out"
+    CC=cc CXX=c++ ./configure --prefix=/usr/local
     make
-    make install
+    stage_install /usr/local make install
     mkdir -p "$out/share/licenses/patchelf"
     cp COPYING "$out/share/licenses/patchelf/"
   ` : `
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib"
     ./configure --prefix="$out"
     make
     make install
-    mkdir -p "$out/lib"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"
     mkdir -p "$out/share/licenses/patchelf"
     cp COPYING "$out/share/licenses/patchelf/"
   `,

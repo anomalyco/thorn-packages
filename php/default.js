@@ -14,12 +14,9 @@ export default thorn.build({
   source: {
     url: `https://www.php.net/distributions/php-${version}.tar.xz`,
   },
+  requires: [thorn.import("libc"), zlib, openssl],
   tools: [gcc, make, coreutils, pkgconf, zlib, openssl],
   script: `
-    mkdir -p "$out/lib/runtime"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,z}.so.* "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-
     ./configure --prefix="$out" --disable-all --enable-cli --disable-cgi --disable-fpm --disable-phpdbg --disable-embed --without-pear --with-openssl --with-zlib
     make
     make install

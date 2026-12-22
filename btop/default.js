@@ -14,19 +14,16 @@ export default thorn.build({
   source: {
     url: `https://codeload.github.com/aristocratos/btop/tar.gz/refs/tags/v${version}`,
   },
-  requires: mac ? [] : [thorn.import("libc")],
-  tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils, thorn.import("patchelf")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
+  tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils],
   script: mac ? `
     make CXX=c++ CC=cc
-    make install PREFIX="$out"
+    stage_install /usr/local make install PREFIX=/usr/local
     mkdir -p "$out/share/licenses/btop"
     cp LICENSE "$out/share/licenses/btop/"
   ` : `
     make
     make install PREFIX="$out"
-    mkdir -p "$out/lib"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"
-    patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/btop"
     mkdir -p "$out/share/licenses/btop"
     cp LICENSE "$out/share/licenses/btop/"
   `,

@@ -4,7 +4,6 @@ const ninja = thorn.import("ninja")
 const python = thorn.import("python")
 const gcc = thorn.import("gcc")
 const coreutils = thorn.import("coreutils")
-const patchelf = thorn.import("patchelf")
 
 const version = thorn.version
 
@@ -14,18 +13,14 @@ export default thorn.build({
   source: {
     url: `https://github.com/duckdb/duckdb/archive/refs/tags/v${version}.tar.gz`,
   },
-  tools: [cmake, ninja, python, gcc, coreutils, patchelf],
+  requires: [thorn.import("libc"), thorn.import("cxxruntime")],
+  tools: [cmake, ninja, python, gcc, coreutils],
   script: `
-    mkdir -p "$out/lib/runtime" "$out/bin"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{atomic.so.1,gcc_s.so.1,stdc++.so.6} "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-
     cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$out" -DDUCKDB_EXPLICIT_VERSION="v${version}" -DBUILD_UNITTESTS=OFF -DENABLE_EXTENSION_LOAD=OFF -DENABLE_BUILTIN_HTTPLIB=OFF
     ninja -C build -j "$THORN_CORES" shell
+    mkdir -p "$out/bin" "$out/share/licenses/duckdb"
     cp build/duckdb "$out/bin/duckdb"
     chmod 755 "$out/bin/duckdb"
-    patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/duckdb"
-    mkdir -p "$out/share/licenses/duckdb"
     cp LICENSE "$out/share/licenses/duckdb/"
   `,
 })

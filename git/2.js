@@ -16,17 +16,14 @@ const version = thorn.version
 export default thorn.build({
   name: "git",
   version,
+  requires: [thorn.import("libc"), zlib, zstd, curl, openssl, expat],
   tools: [gcc, zlib, zstd, gmp, make, coreutils, perl, curl, openssl, expat, ffi],
   source: {
     url: `https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz`,
     checksums: "https://www.kernel.org/pub/software/scm/git/sha256sums.asc",
   },
   script: `
-    mkdir -p "$out/lib/runtime"
-    cp -a /usr/lib/x86_64-linux-gnu/lib{curl,expat,z,zstd,ssl,crypto}.so.* "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-
-    make LDFLAGS="$LDFLAGS" prefix="$out" INSTALL_SYMLINKS=YesPlease NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
+    make prefix="$out" INSTALL_SYMLINKS=YesPlease NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
       CURL_CONFIG=/usr/bin/curl-config all install
     mkdir -p "$out/share/licenses/git"
     cp COPYING "$out/share/licenses/git/"

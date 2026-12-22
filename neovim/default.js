@@ -29,31 +29,23 @@ for (const [key, dep] of Object.entries(manifest)) {
   index += 1
 }
 
-const configure = `
-    ${copyCommands.join("\n    ")}
-    cmake -S cmake.deps -B .deps -G Ninja -DCMAKE_BUILD_TYPE=Release
-    cmake --build .deps
-    DEPS_BUILD_DIR="$PWD/.deps" cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-    cmake --build build
-    cmake --install build --prefix "$out"
-    mkdir -p "$out/share/licenses/neovim"
-    cp LICENSE.txt "$out/share/licenses/neovim/"
-`
-
 export default thorn.build({
   name: "neovim",
   version,
   source: {
     url: `https://codeload.github.com/neovim/neovim/tar.gz/refs/tags/v${version}`,
   },
-  requires: mac ? [] : [thorn.import("libc")],
-  tools: mac ? [cmake, ninja, make, coreutils] : [thorn.import("gcc"), cmake, ninja, make, coreutils, thorn.import("patchelf")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
+  tools: mac ? [cmake, ninja, make, coreutils] : [thorn.import("gcc"), cmake, ninja, make, coreutils],
   env,
-  script: mac ? configure : `${configure}
-    if [ -e /usr/lib/x86_64-linux-gnu/libstdc++.so.6 ]; then
-      mkdir -p "$out/lib"
-      cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"
-      patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/nvim"
-    fi
-`,
+  script: `
+    ${copyCommands.join("\n    ")}
+    cmake -S cmake.deps -B .deps -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build .deps
+    DEPS_BUILD_DIR="$PWD/.deps" cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build build
+    stage_install /usr/local cmake --install build --prefix /usr/local
+    mkdir -p "$out/share/licenses/neovim"
+    cp LICENSE.txt "$out/share/licenses/neovim/"
+  `,
 })

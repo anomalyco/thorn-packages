@@ -12,8 +12,8 @@ export default thorn.build({
     url: `https://github.com/LuaLS/lua-language-server/releases/download/${version}/lua-language-server-${version}-submodules.zip`,
     strip: 0,
   },
-  requires: mac ? [] : [thorn.import("libc")],
-  tools: mac ? [ninja, coreutils] : [thorn.import("gcc"), ninja, coreutils, thorn.import("patchelf")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
+  tools: mac ? [ninja, coreutils] : [thorn.import("gcc"), ninja, coreutils],
   script: mac ? `
     (cd 3rd/luamake && ninja -f compile/ninja/macos.ninja -j "$THORN_CORES" notest)
     ./3rd/luamake/luamake -notest -platform darwin-arm64
@@ -34,11 +34,6 @@ export default thorn.build({
     sed -i 's/ROOT:string() \\.\\. /cache .. /' "$out/main.lua"
     sed -i 's/fs.path(METAPATH) \\/ "spell/ROOT \\/ "meta" \\/ "spell/' "$out/script/provider/spell.lua"
     chmod 755 "$out/bin/lua-language-server"
-    if [ -e /usr/lib/x86_64-linux-gnu/libstdc++.so.6 ]; then
-      mkdir -p "$out/lib"
-      cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"
-      patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/lua-language-server"
-    fi
     mkdir -p "$out/share/licenses/lua-language-server"
     cp LICENSE "$out/share/licenses/lua-language-server/"
   `,

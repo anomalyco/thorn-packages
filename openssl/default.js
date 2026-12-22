@@ -12,24 +12,20 @@ export default thorn.build({
     url: `https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz`,
   },
   requires: mac ? [] : [thorn.import("libc")],
-  tools: mac ? [coreutils, make, perl] : [thorn.import("gcc"), coreutils, make, perl, thorn.import("patchelf")],
+  tools: mac ? [coreutils, make, perl] : [thorn.import("gcc"), coreutils, make, perl],
   sysroot: !mac,
   script: mac ? `
     perl ./Configure darwin64-arm64-cc --prefix=/usr/local --openssldir=/etc/ssl no-shared no-tests
     make
-    make DESTDIR="$out" install_sw
-    mv "$out/usr/local"/* "$out/"
-    rm -r "$out/usr"
+    stage_install /usr/local make install_sw
     sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   ` : `
+    export LDFLAGS="-Wl,--disable-new-dtags -Wl,-rpath,'\$\$ORIGIN/../lib/x86_64-linux-gnu'"
     perl ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/etc/ssl shared no-tests
     make
-    make DESTDIR="$out" install_sw
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
-    patchelf --set-rpath '$ORIGIN/../lib/x86_64-linux-gnu' "$out/bin/openssl"
+    stage_install /usr make install_sw
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   `,

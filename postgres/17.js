@@ -15,12 +15,9 @@ export default thorn.build({
   name: "postgres",
   version,
   source: { url, checksums: `${url}.sha256` },
+  requires: [thorn.import("libc"), zlib],
   tools: [gcc, zlib, make, coreutils, perl, bison, flex, m4],
   script: `
-    mkdir -p "$out/lib/runtime"
-    cp -L /usr/lib/x86_64-linux-gnu/libz.so.* "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-
     ./configure --prefix="$out" --without-icu --without-readline
     make
     make install

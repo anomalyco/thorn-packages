@@ -14,25 +14,22 @@ export default thorn.build({
   source: {
     url: `https://mirrors.ocf.berkeley.edu/gnu/wget/wget-${version}.tar.gz`,
   },
-  requires: mac ? [openssl, zlib] : [thorn.import("libc")],
-  tools: mac ? [make, coreutils, openssl, zlib, pkgconf] : [thorn.import("gcc"), make, coreutils, openssl, zlib, thorn.import("patchelf"), pkgconf],
+  requires: mac ? [openssl, zlib] : [thorn.import("libc"), openssl, zlib],
+  tools: mac ? [make, coreutils, openssl, zlib, pkgconf] : [thorn.import("gcc"), make, coreutils, openssl, zlib, pkgconf],
   env: mac ? { openssl: openssl.path(), zlib: zlib.path() } : {},
   script: mac ? `
     export PKG_CONFIG_PATH="$openssl/lib/pkgconfig:$zlib/lib/pkgconfig"
     export CPPFLAGS="-I$openssl/include -I$zlib/include"
     export LDFLAGS="-L$openssl/lib -L$zlib/lib"
-    ./configure --prefix="$out" --disable-nls --disable-pcre --without-libpsl --without-libidn2 --disable-iri --without-libmetalink --with-ssl=openssl --disable-dependency-tracking
+    ./configure --prefix=/usr/local --disable-nls --disable-pcre --without-libpsl --without-libidn2 --disable-iri --without-libmetalink --with-ssl=openssl --disable-dependency-tracking
     make
-    make install
+    stage_install /usr/local make install
     mkdir -p "$out/share/licenses/wget"
     cp COPYING "$out/share/licenses/wget/"
   ` : `
     ./configure --prefix="$out" --disable-nls --disable-pcre --without-libpsl --without-libidn2 --disable-iri --without-libmetalink --with-ssl=openssl --disable-dependency-tracking
     make
     make install
-    mkdir -p "$out/lib"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,z}.so.* "$out/lib/"
-    patchelf --set-rpath '$ORIGIN/../lib' "$out/bin/wget"
     mkdir -p "$out/share/licenses/wget"
     cp COPYING "$out/share/licenses/wget/"
   `,

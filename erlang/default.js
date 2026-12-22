@@ -7,6 +7,7 @@ const openssl = thorn.import("openssl")
 const zlib = thorn.import("zlib")
 const compression = thorn.import("compression")
 const readline = thorn.import("readline")
+const ncurses = thorn.import("ncurses")
 
 const version = thorn.version
 
@@ -16,12 +17,9 @@ export default thorn.build({
   source: {
     url: `https://github.com/erlang/otp/releases/download/OTP-${version}/otp_src_${version}.tar.gz`,
   },
+  requires: [thorn.import("libc"), openssl, zlib, ncurses],
   tools: [gcc, make, coreutils, perl, openssl, zlib, compression, readline],
   script: `
-    mkdir -p "$out/lib/runtime"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,z,tinfo}.so.* "$out/lib/runtime/"
-    export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-
     ./configure --prefix="$out" --with-ssl --without-javac --without-wx --without-debugger --without-observer --without-et --without-megaco --without-odbc --without-jinterface --without-diameter --without-snmp --without-common_test
     make
     make install
