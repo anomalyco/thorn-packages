@@ -1,7 +1,6 @@
 const mac = thorn.platform === "darwin-arm64"
 const bootstrap = thorn.import("rust-bin@{major}.{minor-1}")
 const make = thorn.import("make")
-const python = thorn.import("python")
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
 const zlib = thorn.import("zlib")
@@ -23,7 +22,7 @@ export default thorn.build({
     checksums: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz.sha256`,
   },
   requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime"), zlib],
-  tools: mac ? [make, python, cmake, ninja, zlib, perl] : [thorn.import("gcc"), thorn.import("coreutils"), make, python, cmake, ninja, zlib, perl],
+  tools: mac ? [make, cmake, ninja, zlib, perl] : [thorn.import("gcc"), thorn.import("coreutils"), make, thorn.import("python"), cmake, ninja, zlib, perl],
   env: { bootstrap: bootstrap.path() },
   script: `
     cat > bootstrap.toml <<EOF
