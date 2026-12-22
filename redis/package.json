@@ -2,5 +2,6 @@
   "description": "In-memory data store and command-line client",
   "homepage": "https://redis.io",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-3-Clause"
 }

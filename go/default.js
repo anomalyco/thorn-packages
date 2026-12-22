@@ -1,6 +1,5 @@
 const bootstrap = thorn.import("go-bin@{major}.{minor-1}")
 const version = thorn.version
-if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`go builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 
 export default thorn.build({
   name: "go",

@@ -1,9 +1,6 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`haproxy is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
 const openssl = thorn.import("openssl")
@@ -19,8 +16,8 @@ export default thorn.build({
   source: {
     url: `https://www.haproxy.org/download/${series}/src/haproxy-${version}.tar.gz`,
   },
-  requires: mac ? [openssl, zlib, lua, pcre2] : [libc, openssl, zlib, lua, pcre2],
-  tools: mac ? [coreutils, make, openssl, zlib, lua, pcre2] : [gcc, make, coreutils, openssl, zlib, lua, pcre2],
+  requires: mac ? [openssl, zlib, lua, pcre2] : [thorn.import("libc"), openssl, zlib, lua, pcre2],
+  tools: mac ? [coreutils, make, openssl, zlib, lua, pcre2] : [thorn.import("gcc"), make, coreutils, openssl, zlib, lua, pcre2],
   sysroot: !mac,
   env: { lua: lua.path(), openssl: openssl.path(), pcre2: pcre2.path(), zlib: zlib.path() },
   script: mac ? `

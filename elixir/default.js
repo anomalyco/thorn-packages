@@ -1,5 +1,4 @@
 // Linux-only: its build uses erlang, whose current source recipe is Linux-only.
-if (thorn.platform !== "linux-amd64") throw new Error(`elixir is only available for linux-amd64, not ${thorn.platform}`)
 const erlang = thorn.import("erlang")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")

@@ -1,16 +1,11 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`emacs is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
-const readline = thorn.import("readline", { platform: "linux-amd64" })
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "emacs",
-  tools: mac ? [make] : [gcc, make, coreutils, readline, patchelf],
+  tools: mac ? [make] : [thorn.import("gcc"), make, thorn.import("coreutils"), thorn.import("readline"), thorn.import("patchelf")],
   version,
   source: {
     url: `https://mirror.csclub.uwaterloo.ca/gnu/emacs/emacs-${version}.tar.xz`,

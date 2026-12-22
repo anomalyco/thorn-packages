@@ -2,5 +2,6 @@
   "description": "Foreign function interface library",
   "homepage": "https://sourceware.org/libffi/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

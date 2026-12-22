@@ -2,5 +2,6 @@
   "description": "Language server for Lua",
   "homepage": "https://luals.github.io/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

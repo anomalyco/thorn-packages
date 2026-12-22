@@ -2,5 +2,6 @@
   "description": "Python type checker and language server",
   "homepage": "https://docs.astral.sh/ty/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

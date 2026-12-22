@@ -2,5 +2,6 @@
   "description": "Asynchronous event notification library",
   "homepage": "https://libevent.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-3-Clause"
 }

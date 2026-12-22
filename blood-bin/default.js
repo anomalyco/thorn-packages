@@ -1,7 +1,5 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`blood-bin supports linux-amd64 and darwin-arm64, not ${thorn.platform}`)
-const libc = thorn.import("libc", { platform: "linux-amd64" })
 
 // Upstream's release archive, used only as the seed that blood compiles itself with.
 // Release assets need private GitHub access: THORN_GITHUB_REPO=anomalyco/blood-private and gh.
@@ -10,7 +8,7 @@ const release = `https://github.com/anomalyco/blood-private/releases/download/v$
 export default thorn.build({
   name: "blood-bin",
   version,
-  requires: mac ? [] : [libc],
+  requires: mac ? [] : [thorn.import("libc")],
   source: {
     url: `${release}/blood-${version}-${mac ? "macos-arm64" : "linux-x86_64"}.tar.gz`,
     checksums: `${release}/SHA256SUMS.txt`,

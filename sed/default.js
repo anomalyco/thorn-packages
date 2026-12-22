@@ -1,9 +1,6 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`sed is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
@@ -13,8 +10,8 @@ export default thorn.build({
   source: {
     url: `https://gnu.mirror.constant.com/sed/sed-${version}.tar.xz`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [coreutils, make] : [gcc, coreutils, make],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls

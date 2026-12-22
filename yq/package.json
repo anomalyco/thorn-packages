@@ -2,5 +2,6 @@
   "description": "Query and edit YAML, JSON, XML and other data formats",
   "homepage": "https://github.com/mikefarah/yq",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

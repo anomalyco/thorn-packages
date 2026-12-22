@@ -2,5 +2,6 @@
   "description": "GNU C and C++ compiler built from upstream source using the gcc-bootstrap seed",
   "homepage": "https://gcc.gnu.org/",
   "build": "source",
+  "platforms": ["linux-amd64"],
   "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
 }

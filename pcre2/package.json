@@ -2,5 +2,6 @@
   "description": "Perl-compatible regular expression library",
   "homepage": "https://github.com/PCRE2Project/pcre2",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-3-Clause WITH PCRE2-exception"
 }

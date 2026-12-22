@@ -2,5 +2,6 @@
   "description": "Interactively filter files, command history and other lists",
   "homepage": "https://github.com/junegunn/fzf",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

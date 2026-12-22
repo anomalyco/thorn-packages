@@ -2,5 +2,6 @@
   "description": "Look up command examples from the tldr pages",
   "homepage": "https://github.com/tealdeer-rs/tealdeer",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

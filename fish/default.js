@@ -2,12 +2,9 @@
 // macOS build sandbox has no C compiler or linker, so the source build runs on
 // linux-amd64 only for now.
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`fish builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
-const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const version = thorn.version
 const source = { url: `https://codeload.github.com/fish-shell/fish-shell/tar.gz/refs/tags/${version}` }
 
@@ -29,7 +26,7 @@ export default thorn.build({
   name: "fish",
   version,
   source,
-  tools: mac ? [rust, cmake, ninja] : [rust, gcc, coreutils, cmake, ninja],
+  tools: mac ? [rust, cmake, ninja] : [rust, thorn.import("gcc"), thorn.import("coreutils"), cmake, ninja],
   env: { DEPS: deps.path(), FISH_BUILD_VERSION: version },
   script: `
     mkdir -p .cargo

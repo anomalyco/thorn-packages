@@ -1,4 +1,3 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`pipx is only available for linux-amd64 because it requires the registry python build, not ${thorn.platform}`)
 // pipx is a pure Python package; its runtime dependencies are installed as source modules alongside it.
 const python = thorn.import("python")
 const argcomplete = thorn.import("argcomplete")

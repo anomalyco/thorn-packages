@@ -1,6 +1,5 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`gcc builds from source only on linux-amd64: it self-hosts with the Debian x86-64 gcc-bootstrap seed and Linux libc; darwin-arm64 uses Apple's toolchain`)
 // On macOS Thorn's runtime provides Apple's toolchain; GCC self-hosting here is Linux-only.
-const bootstrap = thorn.import("gcc-bootstrap@20261215T082954Z", { platform: "linux-amd64" })
+const bootstrap = thorn.import("gcc-bootstrap@20261215T082954Z")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
 const gmp = thorn.import("gmp")

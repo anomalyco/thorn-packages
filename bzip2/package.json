@@ -2,5 +2,6 @@
   "description": "Block-sorting compression library and utilities",
   "homepage": "https://sourceware.org/bzip2/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "bzip2-1.0.6"
 }

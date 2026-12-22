@@ -2,5 +2,6 @@
   "description": "GNU Hello example program",
   "homepage": "https://www.gnu.org/software/hello/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "GPL-3.0-or-later"
 }

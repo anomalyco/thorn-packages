@@ -2,5 +2,6 @@
   "description": "libyaml headers and shared library seed",
   "homepage": "https://pyyaml.org/wiki/LibYAML",
   "build": "bootstrap",
+  "platforms": ["linux-amd64"],
   "license": "MIT"
 }

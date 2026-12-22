@@ -1,12 +1,8 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`curl is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 const openssl = thorn.import("openssl@3.0")
 const zlib = thorn.import("zlib")
 const zstd = thorn.import("zstd")
@@ -17,8 +13,8 @@ export default thorn.build({
   source: {
     url: `https://curl.se/download/curl-${version}.tar.xz`,
   },
-  requires: mac ? [openssl, zlib, zstd] : [libc, openssl, zlib, zstd],
-  tools: mac ? [coreutils, make, openssl, zlib, zstd] : [gcc, coreutils, make, openssl, zlib, zstd, patchelf],
+  requires: mac ? [openssl, zlib, zstd] : [thorn.import("libc"), openssl, zlib, zstd],
+  tools: mac ? [coreutils, make, openssl, zlib, zstd] : [thorn.import("gcc"), coreutils, make, openssl, zlib, zstd, thorn.import("patchelf")],
   sysroot: !mac,
   env: mac ? { openssl: openssl.path(), zlib: zlib.path(), zstd: zstd.path() } : {},
   script: mac ? `

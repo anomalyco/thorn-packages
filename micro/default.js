@@ -1,4 +1,3 @@
-if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`micro is not available for ${thorn.platform}`)
 const go = thorn.import("go")
 const version = thorn.version
 const source = {

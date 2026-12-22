@@ -1,9 +1,6 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`biome builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const rust = thorn.import("rust")
 const make = thorn.import("make")
-const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const version = thorn.version
 const [major] = version.split(".").map(Number)
 const tag = major >= 2 ? `@biomejs/biome@${version}` : `cli/v${version}`
@@ -30,7 +27,7 @@ export default thorn.build({
   name: "biome",
   version,
   source,
-  tools: mac ? [rust, make] : [rust, gcc, make, coreutils],
+  tools: mac ? [rust, make] : [rust, thorn.import("gcc"), make, thorn.import("coreutils")],
   env: { BIOME_VERSION: version, DEPS: deps.path() },
   script: `
     mkdir -p .cargo

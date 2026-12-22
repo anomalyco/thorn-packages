@@ -2,5 +2,6 @@
   "description": "PHP command-line interpreter",
   "homepage": "https://www.php.net/",
   "build": "source",
+  "platforms": ["linux-amd64"],
   "license": "PHP-3.01"
 }

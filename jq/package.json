@@ -2,5 +2,6 @@
   "description": "Process JSON on the command line",
   "homepage": "https://github.com/jqlang/jq",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

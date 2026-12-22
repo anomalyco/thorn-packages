@@ -2,5 +2,6 @@
   "description": "Switch between Kubernetes contexts",
   "homepage": "https://github.com/ahmetb/kubectx",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

@@ -2,5 +2,6 @@
   "description": "Elixir compiler, interactive shell and Mix build tool",
   "homepage": "https://elixir-lang.org/",
   "build": "source",
+  "platforms": ["linux-amd64"],
   "license": "Apache-2.0"
 }

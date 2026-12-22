@@ -2,5 +2,6 @@
   "description": "Terminal multiplexer and workspace manager",
   "homepage": "https://zellij.dev/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

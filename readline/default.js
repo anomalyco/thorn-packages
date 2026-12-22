@@ -1,9 +1,6 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`readline is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const ncurses = thorn.import("ncurses")
@@ -14,8 +11,8 @@ export default thorn.build({
   source: {
     url: `https://gnu.mirror.constant.com/readline/readline-${version}.tar.gz`,
   },
-  requires: mac ? [ncurses] : [libc, ncurses],
-  tools: mac ? [coreutils, make, ncurses] : [gcc, coreutils, make, ncurses],
+  requires: mac ? [ncurses] : [thorn.import("libc"), ncurses],
+  tools: mac ? [coreutils, make, ncurses] : [thorn.import("gcc"), coreutils, make, ncurses],
   sysroot: !mac,
   env: mac ? { ncurses: ncurses.path() } : {},
   script: mac ? `

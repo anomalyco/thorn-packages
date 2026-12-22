@@ -1,5 +1,4 @@
 // Linux-only: uses the Debian x86-64 sysroot tool packages and /usr/lib/x86_64-linux-gnu runtime libraries.
-if (thorn.platform !== "linux-amd64") throw new Error(`ruby is only available for linux-amd64, not ${thorn.platform}`)
 const yaml = thorn.import("libyaml-bootstrap@20261215T082954Z")
 
 const gcc = thorn.import("gcc")

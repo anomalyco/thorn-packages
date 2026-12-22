@@ -2,5 +2,6 @@
   "description": "Resolve compiler and linker flags using pkg-config",
   "homepage": "https://pkgconf.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "ISC"
 }

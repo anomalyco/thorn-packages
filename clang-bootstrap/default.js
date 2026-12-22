@@ -10,7 +10,6 @@ const zlib = thorn.import("zlib")
 const zstd = thorn.import("zstd")
 const liblzma = thorn.import("liblzma")
 const ncurses = thorn.import("ncurses")
-if (thorn.platform !== "linux-amd64") throw new Error(`clang-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 
 export default thorn.unpack({
   name: "clang-bootstrap",

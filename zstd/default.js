@@ -1,8 +1,6 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`zstd is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
@@ -12,7 +10,7 @@ export default thorn.build({
   source: {
     url: `https://github.com/facebook/zstd/releases/download/v${version}/zstd-${version}.tar.gz`,
   },
-  tools: mac ? [make] : [gcc, coreutils, make],
+  tools: mac ? [make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
     make -C lib -j6

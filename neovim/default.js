@@ -1,13 +1,9 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`neovim is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
-const libc = thorn.import("libc", { platform: "linux-amd64" })
 const manifests = thorn.import("./deps.js")
 
 const version = thorn.version
@@ -50,8 +46,8 @@ export default thorn.build({
   source: {
     url: `https://codeload.github.com/neovim/neovim/tar.gz/refs/tags/v${version}`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [cmake, ninja, make, coreutils] : [gcc, cmake, ninja, make, coreutils, patchelf],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [cmake, ninja, make, coreutils] : [thorn.import("gcc"), cmake, ninja, make, coreutils, thorn.import("patchelf")],
   env,
   script: mac ? configure : `${configure}
     if [ -e /usr/lib/x86_64-linux-gnu/libstdc++.so.6 ]; then

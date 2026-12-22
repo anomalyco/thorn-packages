@@ -1,12 +1,8 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`cmake is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "cmake",
@@ -14,8 +10,8 @@ export default thorn.build({
   source: {
     url: `https://github.com/Kitware/CMake/releases/download/v${version}/cmake-${version}.tar.gz`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [coreutils, make] : [gcc, coreutils, make, patchelf],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make, thorn.import("patchelf")],
   script: mac ? `
     CC=cc CXX=c++ ./bootstrap --prefix="$out" --parallel=4 -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
     make -j8

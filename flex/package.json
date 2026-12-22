@@ -2,5 +2,6 @@
   "description": "Lexical scanner generator",
   "homepage": "https://github.com/westes/flex",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-3-Clause"
 }

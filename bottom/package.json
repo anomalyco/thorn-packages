@@ -2,5 +2,6 @@
   "description": "Monitor CPU, memory, disks and processes in the terminal",
   "homepage": "https://github.com/ClementTsang/bottom",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

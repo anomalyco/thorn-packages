@@ -3,7 +3,6 @@
 // Xrandr/Xtst/Xt/Xi); darwin-arm64 uses Apple's SDK libraries instead.
 const version = thorn.version
 const libc = thorn.import("libc")
-if (thorn.platform !== "linux-amd64") throw new Error(`jdk-deps-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "jdk-deps-bootstrap",
   version,

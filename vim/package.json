@@ -2,5 +2,6 @@
   "description": "Extensible modal text editor",
   "homepage": "https://www.vim.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Vim"
 }

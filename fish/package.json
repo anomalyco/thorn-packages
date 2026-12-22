@@ -2,5 +2,6 @@
   "description": "Friendly interactive shell with autosuggestions",
   "homepage": "https://fishshell.com/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "GPL-2.0-only AND LGPL-2.0-or-later AND MIT AND PSF-2.0"
 }

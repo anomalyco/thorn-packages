@@ -2,5 +2,6 @@
   "description": "Terminal interface for Git",
   "homepage": "https://github.com/jesseduffield/lazygit",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

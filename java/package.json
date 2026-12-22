@@ -2,5 +2,6 @@
   "description": "OpenJDK Java development kit and runtime built from source on linux-amd64",
   "homepage": "https://openjdk.org/",
   "build": "source",
+  "platforms": ["linux-amd64"],
   "license": "GPL-2.0-only WITH Classpath-exception-2.0"
 }

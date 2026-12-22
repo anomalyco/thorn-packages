@@ -2,5 +2,6 @@
   "description": "Query and transform CSV, JSON, and other structured data with mlr",
   "homepage": "https://miller.readthedocs.io",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-2-Clause"
 }

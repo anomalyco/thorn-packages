@@ -1,16 +1,12 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`tmux is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const bison = thorn.import("bison")
 const ncurses = thorn.import("ncurses")
 const libevent = thorn.import("libevent")
 const pkgconf = thorn.import("pkgconf")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "tmux",
@@ -18,8 +14,8 @@ export default thorn.build({
   source: {
     url: `https://github.com/tmux/tmux/releases/download/${version}/tmux-${version}.tar.gz`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [bison, coreutils, make, ncurses, libevent, pkgconf] : [gcc, coreutils, make, bison, ncurses, libevent, pkgconf, patchelf],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [bison, coreutils, make, ncurses, libevent, pkgconf] : [thorn.import("gcc"), coreutils, make, bison, ncurses, libevent, pkgconf, thorn.import("patchelf")],
   env: mac ? { ncurses: ncurses.path(), libevent: libevent.path() } : {},
   script: mac ? `
     export PKG_CONFIG_PATH="$libevent/lib/pkgconfig:$ncurses/lib/pkgconfig"

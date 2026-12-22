@@ -2,5 +2,6 @@
   "description": "Node.js JavaScript runtime and npm",
   "homepage": "https://nodejs.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

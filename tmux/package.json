@@ -2,5 +2,6 @@
   "description": "Terminal multiplexer",
   "homepage": "https://tmux.github.io/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "ISC"
 }

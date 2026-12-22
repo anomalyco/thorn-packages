@@ -2,5 +2,6 @@
   "description": "Format shell scripts",
   "homepage": "https://github.com/mvdan/sh",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-3-Clause"
 }

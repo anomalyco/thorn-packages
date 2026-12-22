@@ -2,5 +2,6 @@
   "description": "Fast build tool for generated build files",
   "homepage": "https://ninja-build.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

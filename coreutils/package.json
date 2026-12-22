@@ -2,5 +2,6 @@
   "description": "GNU command-line utilities for files and text",
   "homepage": "https://www.gnu.org/software/coreutils/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "GPL-3.0-or-later"
 }

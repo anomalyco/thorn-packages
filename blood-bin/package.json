@@ -2,5 +2,6 @@
   "description": "Upstream prebuilt Blood compiler and standard library, used as the seed to build blood from source (private GitHub access required)",
   "homepage": "https://blood-lang.org/",
   "build": "binary",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

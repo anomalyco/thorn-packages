@@ -2,5 +2,6 @@
   "description": "GCC C/C++ seed with prebuilt support libraries (pinned Debian bootstrap for self-hosting)",
   "homepage": "https://gcc.gnu.org/",
   "build": "bootstrap",
+  "platforms": ["linux-amd64"],
   "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
 }

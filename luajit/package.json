@@ -2,5 +2,6 @@
   "description": "Just-in-time compiler for Lua",
   "homepage": "https://luajit.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

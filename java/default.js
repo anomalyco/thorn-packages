@@ -1,4 +1,3 @@
-if (thorn.platform !== "linux-amd64") throw new Error(`java builds from source only on linux-amd64 because the java-bin boot JDK seed is linux-amd64, not ${thorn.platform}`)
 // OpenJDK N bootstraps with JDK N-1; the seed version is derived from this package version.
 const bootjdk = thorn.import("java-bin@{major-1}")
 const gcc = thorn.import("gcc")

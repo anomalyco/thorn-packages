@@ -1,11 +1,7 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`zsh is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
-const readline = thorn.import("readline", { platform: "linux-amd64" })
-const libc = thorn.import("libc", { platform: "linux-amd64" })
 
 const version = thorn.version
 const parts = version.split(".").map(Number)
@@ -16,8 +12,8 @@ export default thorn.build({
   name: "zsh",
   version,
   source: { url: `${folder}/zsh-${version}.tar.xz` },
-  requires: mac ? [] : [libc],
-  tools: mac ? [make, coreutils] : [gcc, make, coreutils, readline],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils, thorn.import("readline")],
   script: mac ? `
     ./configure --prefix="$out" --sysconfdir=/etc --disable-gdbm --disable-nls --without-tcsetpgrp --with-term-lib="ncurses"
     make -j6

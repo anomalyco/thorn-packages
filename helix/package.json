@@ -2,5 +2,6 @@
   "description": "Modal editor with built-in language server support",
   "homepage": "https://helix-editor.com/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MPL-2.0"
 }

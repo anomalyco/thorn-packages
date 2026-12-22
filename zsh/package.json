@@ -2,5 +2,6 @@
   "description": "Interactive shell with programmable completion",
   "homepage": "https://www.zsh.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT-Modern-Variant"
 }

@@ -2,5 +2,6 @@
   "description": "Run project commands defined in a justfile",
   "homepage": "https://github.com/casey/just",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "CC0-1.0"
 }

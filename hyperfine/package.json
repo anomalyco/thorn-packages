@@ -2,5 +2,6 @@
   "description": "Benchmark command-line programs",
   "homepage": "https://github.com/sharkdp/hyperfine",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

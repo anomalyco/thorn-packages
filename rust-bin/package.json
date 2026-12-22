@@ -2,5 +2,6 @@
   "description": "Minimal prebuilt Rust compiler, standard library and Cargo seed for building rust from source",
   "homepage": "https://www.rust-lang.org/",
   "build": "binary",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

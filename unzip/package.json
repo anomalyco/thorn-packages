@@ -2,5 +2,6 @@
   "description": "Extract and test ZIP archives",
   "homepage": "https://infozip.sourceforge.net/UnZip.html",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Info-ZIP"
 }

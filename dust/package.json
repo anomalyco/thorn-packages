@@ -2,5 +2,6 @@
   "description": "Visualize disk usage by directory",
   "homepage": "https://github.com/bootandy/dust",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

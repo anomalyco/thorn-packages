@@ -4,7 +4,6 @@
 // prebuilt C++ toolchain seeds. Pinned because it is a system seed, not built
 // from source. Kept minimal: only the shared runtime libraries compiler seeds
 // and C++ programs link against.
-if (thorn.platform !== "linux-amd64") throw new Error(`cxxruntime: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "cxxruntime",
   version: "12.2.0",

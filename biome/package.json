@@ -2,5 +2,6 @@
   "description": "Formatter and linter for web projects",
   "homepage": "https://biomejs.dev/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

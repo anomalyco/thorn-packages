@@ -2,5 +2,6 @@
   "description": "Streaming XML parser library",
   "homepage": "https://libexpat.github.io/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

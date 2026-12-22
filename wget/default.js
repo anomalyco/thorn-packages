@@ -1,14 +1,10 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`wget is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
 const openssl = thorn.import("openssl")
 const zlib = thorn.import("zlib")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 const pkgconf = thorn.import("pkgconf")
-const libc = thorn.import("libc", { platform: "linux-amd64" })
 
 const version = thorn.version
 
@@ -18,8 +14,8 @@ export default thorn.build({
   source: {
     url: `https://mirrors.ocf.berkeley.edu/gnu/wget/wget-${version}.tar.gz`,
   },
-  requires: mac ? [openssl, zlib] : [libc],
-  tools: mac ? [make, coreutils, openssl, zlib, pkgconf] : [gcc, make, coreutils, openssl, zlib, patchelf, pkgconf],
+  requires: mac ? [openssl, zlib] : [thorn.import("libc")],
+  tools: mac ? [make, coreutils, openssl, zlib, pkgconf] : [thorn.import("gcc"), make, coreutils, openssl, zlib, thorn.import("patchelf"), pkgconf],
   env: mac ? { openssl: openssl.path(), zlib: zlib.path() } : {},
   script: mac ? `
     export PKG_CONFIG_PATH="$openssl/lib/pkgconfig:$zlib/lib/pkgconfig"

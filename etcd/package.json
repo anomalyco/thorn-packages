@@ -2,5 +2,6 @@
   "description": "Distributed key-value store with etcdctl and etcdutl",
   "homepage": "https://etcd.io",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

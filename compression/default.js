@@ -1,5 +1,4 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`compression is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const bzip2 = thorn.import("bzip2")
 const liblzma = thorn.import("liblzma")
 

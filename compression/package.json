@@ -2,5 +2,6 @@
   "description": "Development libraries for bzip2 and XZ (compatibility bundle over bzip2 and liblzma)",
   "homepage": "https://tukaani.org/xz/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "bzip2-1.0.6 AND LicenseRef-public-domain"
 }

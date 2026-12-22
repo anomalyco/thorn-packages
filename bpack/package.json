@@ -1,5 +1,6 @@
 {
   "build": "source",
+  "platforms": ["linux-amd64"],
   "delegate": {
     "0.1.0": "github.com/anomalyco/bpack@commit:ff336377bf32cf382e479ee249d9a65304fa5a4d"
   },

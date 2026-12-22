@@ -1,4 +1,4 @@
-const gcc = thorn.import("gcc")
+const mac = thorn.platform === "darwin-arm64"
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
 
@@ -10,7 +10,7 @@ export default thorn.build({
   source: {
     url: `https://astron.com/pub/file/file-${version}.tar.gz`,
   },
-  tools: [gcc, make, coreutils],
+  tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils],
   script: `
     ./configure --prefix="$out" --disable-shared --enable-static --disable-bzlib --disable-zlib --disable-xzlib --disable-zstd
     make -j4

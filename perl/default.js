@@ -1,13 +1,8 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`perl is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const zlib = thorn.import("zlib", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "perl",
@@ -15,8 +10,8 @@ export default thorn.build({
   source: {
     url: `https://www.cpan.org/src/5.0/perl-${version}.tar.xz`,
   },
-  requires: mac ? [] : [libc, zlib],
-  tools: mac ? [coreutils, make] : [gcc, coreutils, make, zlib, patchelf],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("zlib")],
+  tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make, thorn.import("zlib"), thorn.import("patchelf")],
   sysroot: !mac,
   script: mac ? `
     sh Configure -des -Dprefix=/usr/local -Duserelocatableinc -Dcc=cc -Uuseshrplib -Dpager=/bin/cat -Dman1dir=/usr/local/share/man/man1 -Dman3dir=/usr/local/share/man/man3 -Dman1ext=1 -Dman3ext=3pm

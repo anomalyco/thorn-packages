@@ -2,5 +2,6 @@
   "description": "Manage infrastructure as code",
   "homepage": "https://developer.hashicorp.com/terraform",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BUSL-1.1"
 }

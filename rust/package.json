@@ -2,5 +2,6 @@
   "description": "Rust compiler, standard library and Cargo",
   "homepage": "https://www.rust-lang.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

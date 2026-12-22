@@ -2,5 +2,6 @@
   "description": "DEFLATE compression library",
   "homepage": "https://zlib.net/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Zlib"
 }

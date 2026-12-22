@@ -2,5 +2,6 @@
   "description": "Terminal UI for managing Kubernetes clusters",
   "homepage": "https://k9scli.io/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

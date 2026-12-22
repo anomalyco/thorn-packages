@@ -2,5 +2,6 @@
   "description": "Run local Kubernetes clusters in containers",
   "homepage": "https://kind.sigs.k8s.io/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

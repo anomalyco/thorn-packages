@@ -2,5 +2,6 @@
   "description": "Display directory contents as a tree",
   "homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "GPL-2.0-or-later"
 }

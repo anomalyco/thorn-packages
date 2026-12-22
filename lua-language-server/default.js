@@ -1,11 +1,7 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`lua-language-server is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const ninja = thorn.import("ninja")
 const coreutils = thorn.import("coreutils")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
-const libc = thorn.import("libc", { platform: "linux-amd64" })
 
 const version = thorn.version
 
@@ -16,8 +12,8 @@ export default thorn.build({
     url: `https://github.com/LuaLS/lua-language-server/releases/download/${version}/lua-language-server-${version}-submodules.zip`,
     strip: 0,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [ninja, coreutils] : [gcc, ninja, coreutils, patchelf],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [ninja, coreutils] : [thorn.import("gcc"), ninja, coreutils, thorn.import("patchelf")],
   script: mac ? `
     (cd 3rd/luamake && ninja -f compile/ninja/macos.ninja notest)
     ./3rd/luamake/luamake -notest -platform darwin-arm64

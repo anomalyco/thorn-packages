@@ -2,5 +2,6 @@
   "description": "XZ and LZMA compression utilities",
   "homepage": "https://tukaani.org/xz/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "LicenseRef-public-domain AND GPL-2.0-or-later"
 }

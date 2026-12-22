@@ -2,5 +2,6 @@
   "description": "Load and unload environment variables as you change directories",
   "homepage": "https://github.com/direnv/direnv",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

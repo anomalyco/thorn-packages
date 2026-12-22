@@ -1,9 +1,6 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`liblzma is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
@@ -13,8 +10,8 @@ export default thorn.build({
   source: {
     url: `https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [make] : [gcc, coreutils, make],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1

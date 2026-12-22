@@ -2,5 +2,6 @@
   "description": "Open-source infrastructure as code CLI",
   "homepage": "https://opentofu.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MPL-2.0"
 }

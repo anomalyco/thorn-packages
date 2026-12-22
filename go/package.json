@@ -2,5 +2,6 @@
   "description": "Go compiler and developer tools",
   "homepage": "https://go.dev/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "BSD-3-Clause"
 }

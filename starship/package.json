@@ -2,5 +2,6 @@
   "description": "Customize your shell prompt across shells",
   "homepage": "https://github.com/starship/starship",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "ISC"
 }

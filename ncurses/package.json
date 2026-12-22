@@ -2,5 +2,6 @@
   "description": "Terminal cursor movement and screen updating library",
   "homepage": "https://invisible-island.net/ncurses/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "X11"
 }

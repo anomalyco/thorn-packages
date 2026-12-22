@@ -2,5 +2,6 @@
   "description": "Find files and directories by name or pattern",
   "homepage": "https://github.com/sharkdp/fd",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

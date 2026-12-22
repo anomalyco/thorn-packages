@@ -2,5 +2,6 @@
   "description": "Interactive line editing library and terminal headers",
   "homepage": "https://tiswww.case.edu/php/chet/readline/rltop.html",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "GPL-3.0-or-later"
 }

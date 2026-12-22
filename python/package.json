@@ -2,5 +2,6 @@
   "description": "Python interpreter and standard library",
   "homepage": "https://www.python.org/",
   "build": "source",
+  "platforms": ["linux-amd64"],
   "license": "PSF-2.0"
 }

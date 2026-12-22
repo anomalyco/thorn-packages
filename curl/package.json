@@ -2,5 +2,6 @@
   "description": "HTTP and URL transfer library and development headers",
   "homepage": "https://curl.se/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "curl"
 }

@@ -2,5 +2,6 @@
   "description": "Count lines of code and estimate code complexity",
   "homepage": "https://github.com/boyter/scc",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Unlicense"
 }

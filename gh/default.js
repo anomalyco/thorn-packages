@@ -1,6 +1,5 @@
 const go = thorn.import("go")
 const version = thorn.version
-if (thorn.platform !== "linux-amd64" && thorn.platform !== "darwin-arm64") throw new Error(`gh builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const source = {
   url: `https://codeload.github.com/cli/cli/tar.gz/refs/tags/v${version}`,
 }

@@ -2,5 +2,6 @@
   "description": "GNU file search tools and xargs",
   "homepage": "https://www.gnu.org/software/findutils/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "GPL-3.0-or-later"
 }

@@ -2,5 +2,6 @@
   "description": "Time series monitoring server and promtool CLI",
   "homepage": "https://prometheus.io",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

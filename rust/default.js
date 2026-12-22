@@ -1,16 +1,11 @@
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`rust builds from source on linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 const bootstrap = thorn.import("rust-bin@{major}.{minor-1}")
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
-const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const make = thorn.import("make")
 const python = thorn.import("python")
 const cmake = thorn.import("cmake")
 const ninja = thorn.import("ninja")
 const zlib = thorn.import("zlib")
 const perl = thorn.import("perl")
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const cxxruntime = thorn.import("cxxruntime", { platform: "linux-amd64" })
 const version = thorn.version
 const triple = mac ? "aarch64-apple-darwin" : "x86_64-unknown-linux-gnu"
 const llvmTargets = mac ? "AArch64" : "X86"
@@ -27,8 +22,8 @@ export default thorn.build({
     url: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz`,
     checksums: `https://static.rust-lang.org/dist/rustc-${version}-src.tar.xz.sha256`,
   },
-  requires: mac ? [] : [libc, cxxruntime, zlib],
-  tools: mac ? [make, python, cmake, ninja, zlib, perl] : [gcc, coreutils, make, python, cmake, ninja, zlib, perl],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime"), zlib],
+  tools: mac ? [make, python, cmake, ninja, zlib, perl] : [thorn.import("gcc"), thorn.import("coreutils"), make, python, cmake, ninja, zlib, perl],
   env: { bootstrap: bootstrap.path() },
   script: `
     cat > bootstrap.toml <<EOF

@@ -1,14 +1,10 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`htop is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const ncurses = thorn.import("ncurses")
 const pkgconf = thorn.import("pkgconf")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "htop",
@@ -16,8 +12,8 @@ export default thorn.build({
   source: {
     url: `https://github.com/htop-dev/htop/releases/download/${version}/htop-${version}.tar.xz`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [coreutils, make, ncurses, pkgconf] : [gcc, coreutils, make, ncurses, pkgconf, patchelf],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [coreutils, make, ncurses, pkgconf] : [thorn.import("gcc"), coreutils, make, ncurses, pkgconf, thorn.import("patchelf")],
   env: mac ? { ncurses: ncurses.path() } : {},
   script: mac ? `
     export PKG_CONFIG_PATH="$ncurses/lib/pkgconfig"

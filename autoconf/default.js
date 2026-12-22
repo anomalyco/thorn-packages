@@ -1,4 +1,4 @@
-const gcc = thorn.import("gcc")
+const mac = thorn.platform === "darwin-arm64"
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
 const perl = thorn.import("perl")
@@ -13,7 +13,7 @@ export default thorn.build({
     url: `https://mirrors.ocf.berkeley.edu/gnu/autoconf/autoconf-${version}.tar.xz`,
   },
   requires: [perl, m4],
-  tools: [gcc, make, coreutils, perl, m4],
+  tools: mac ? [make, coreutils, perl, m4] : [thorn.import("gcc"), make, coreutils, perl, m4],
   script: `
     ./configure --prefix="$out"
     make -j4

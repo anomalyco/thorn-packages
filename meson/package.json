@@ -2,5 +2,6 @@
   "description": "Build system for native software projects",
   "homepage": "https://mesonbuild.com/",
   "build": "source",
+  "platforms": ["linux-amd64"],
   "license": "Apache-2.0"
 }

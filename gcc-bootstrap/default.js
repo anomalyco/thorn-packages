@@ -7,7 +7,6 @@
 const version = thorn.version
 const cxxruntime = thorn.import("cxxruntime")
 const libc = thorn.import("libc")
-if (thorn.platform !== "linux-amd64") throw new Error(`gcc-bootstrap: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "gcc-bootstrap",
   version,

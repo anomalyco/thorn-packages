@@ -2,5 +2,6 @@
   "description": "Embedded SQL database library and headers",
   "homepage": "https://sqlite.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "blessing"
 }

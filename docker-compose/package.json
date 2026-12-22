@@ -2,5 +2,6 @@
   "description": "Define and run multi-container Docker applications",
   "homepage": "https://docs.docker.com/compose/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "Apache-2.0"
 }

@@ -5,7 +5,6 @@
 // compile glibc from source against. Kept minimal: runtime loader/libc,
 // development headers and crt objects, kernel headers and libcrypt (split out
 // of glibc in Debian 12).
-if (thorn.platform !== "linux-amd64") throw new Error(`libc: these Linux x86-64 archives don't run on ${thorn.platform}`)
 export default thorn.unpack({
   name: "libc",
   version: "2.36",

@@ -2,5 +2,6 @@
   "description": "Blood compiler and standard library, built from source with the previous release as its seed (private GitHub access required)",
   "homepage": "https://blood-lang.org/",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT"
 }

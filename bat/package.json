@@ -2,5 +2,6 @@
   "description": "View files with syntax highlighting and Git annotations",
   "homepage": "https://github.com/sharkdp/bat",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "MIT OR Apache-2.0"
 }

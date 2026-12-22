@@ -2,5 +2,6 @@
   "description": "List files with colors, icons and Git status",
   "homepage": "https://github.com/eza-community/eza",
   "build": "source",
+  "platforms": ["linux-amd64","darwin-arm64"],
   "license": "EUPL-1.2"
 }

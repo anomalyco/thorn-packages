@@ -1,13 +1,9 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-if (!mac && thorn.platform !== "linux-amd64") throw new Error(`openssl is only available for linux-amd64 and darwin-arm64, not ${thorn.platform}`)
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
-const libc = thorn.import("libc", { platform: "linux-amd64" })
-const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const perl = thorn.import("perl")
-const patchelf = thorn.import("patchelf", { platform: "linux-amd64" })
 
 export default thorn.build({
   name: "openssl",
@@ -15,8 +11,8 @@ export default thorn.build({
   source: {
     url: `https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz`,
   },
-  requires: mac ? [] : [libc],
-  tools: mac ? [coreutils, make, perl] : [gcc, coreutils, make, perl, patchelf],
+  requires: mac ? [] : [thorn.import("libc")],
+  tools: mac ? [coreutils, make, perl] : [thorn.import("gcc"), coreutils, make, perl, thorn.import("patchelf")],
   sysroot: !mac,
   script: mac ? `
     perl ./Configure darwin64-arm64-cc --prefix=/usr/local --openssldir=/etc/ssl no-shared no-tests

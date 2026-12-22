@@ -2,5 +2,6 @@
   "description": "Clang and LLD seed for building compilers (pinned Debian bootstrap)",
   "homepage": "https://clang.llvm.org/",
   "build": "bootstrap",
+  "platforms": ["linux-amd64"],
   "license": "Apache-2.0 WITH LLVM-exception"
 }

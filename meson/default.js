@@ -1,5 +1,4 @@
 // Meson runs on Thorn's source-built python package, which is currently Linux-only.
-if (thorn.platform !== "linux-amd64") throw new Error(`meson is only available for linux-amd64, not ${thorn.platform}`)
 const python = thorn.import("python@3.13")
 
 const version = thorn.version
