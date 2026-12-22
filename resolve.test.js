@@ -36,3 +36,25 @@ test("discover HAProxy releases from the download index", async t => {
   t.mock.method(globalThis, "fetch", async url => pages[url] ? new Response(pages[url]) : new Response("", { status: 404 }))
   assert.deepEqual(await resolve(), { versions: ["3.5.1", "3.5.0", "2.0.10", "2.0.2"] })
 })
+
+test("discover Blood releases that ship both archives and checksums", async t => {
+  const { default: resolve } = await import("./blood-bin/resolve.js")
+  const token = process.env.GITHUB_TOKEN
+  process.env.GITHUB_TOKEN = "test"
+  t.after(() => { if (token === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = token })
+  const assets = v => [`blood-${v}-linux-x86_64.tar.gz`, `blood-${v}-macos-arm64.tar.gz`, "SHA256SUMS.txt"].map(name => ({ name }))
+  let auth
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    auth = init.headers.Authorization
+    return Response.json([
+      { tag_name: "v0.0.10", assets: assets("0.0.10") },
+      { tag_name: "v0.0.9", assets: assets("0.0.9").slice(1) },
+      { tag_name: "v0.0.8", draft: true, assets: assets("0.0.8") },
+      { tag_name: "v0.0.2", prerelease: true, assets: assets("0.0.2") },
+      { tag_name: "s54", assets: [] },
+      { tag_name: "v0.0.7", assets: assets("0.0.7") },
+    ])
+  })
+  assert.deepEqual(await resolve(), { versions: ["0.0.10", "0.0.7"] })
+  assert.equal(auth, "Bearer test")
+})
