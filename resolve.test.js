@@ -58,3 +58,13 @@ test("discover Blood releases that ship both archives and checksums", async t =>
   assert.deepEqual(await resolve(), { versions: ["0.0.10", "0.0.7"] })
   assert.equal(auth, "Bearer test")
 })
+
+test("build Blood only where the previous patch release can seed it", async t => {
+  const { default: resolve } = await import("./blood/resolve.js")
+  const token = process.env.GITHUB_TOKEN
+  process.env.GITHUB_TOKEN = "test"
+  t.after(() => { if (token === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = token })
+  const release = v => ({ tag_name: `v${v}`, assets: [`blood-${v}-linux-x86_64.tar.gz`, `blood-${v}-macos-arm64.tar.gz`, "SHA256SUMS.txt"].map(name => ({ name })) })
+  t.mock.method(globalThis, "fetch", async () => Response.json(["0.0.10", "0.0.9", "0.0.7", "0.0.4", "0.0.3"].map(release)))
+  assert.deepEqual(await resolve(), { versions: ["0.0.10", "0.0.4"] })
+})
