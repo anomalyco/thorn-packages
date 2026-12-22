@@ -19,14 +19,14 @@ export default thorn.build({
     export FORCE_UNSAFE_CONFIGURE=1
     CFLAGS="-I$ncurses/include" LDFLAGS="-L$ncurses/lib" ./configure --prefix=/usr/local --with-curses --enable-shared
     make SHLIB_LIBS="-lncursesw"
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/readline"
     cp COPYING "$out/share/licenses/readline/"
   ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --with-curses --enable-shared
     make SHLIB_LIBS="-lncursesw -ltinfo"
-    stage_install /usr make install
+    stage_install /usr make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/readline"
     cp COPYING "$out/share/licenses/readline/"
   `,

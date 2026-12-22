@@ -15,13 +15,13 @@ export default thorn.build({
   script: mac ? `
     CC=cc CXX=c++ ./bootstrap --prefix=/usr/local --parallel="$THORN_CORES" -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/cmake"
     if [ -f Copyright.txt ]; then cp Copyright.txt "$out/share/licenses/cmake/"; elif [ -f LICENSE.rst ]; then cp LICENSE.rst "$out/share/licenses/cmake/"; fi
   ` : `
     ./bootstrap --prefix=/usr --parallel="$THORN_CORES" -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
     make
-    stage_install /usr make install
+    stage_install /usr make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/cmake"
     if [ -f Copyright.txt ]; then cp Copyright.txt "$out/share/licenses/cmake/"; elif [ -f LICENSE.rst ]; then cp LICENSE.rst "$out/share/licenses/cmake/"; fi
   `,

@@ -14,7 +14,7 @@ export default thorn.build({
   script: mac ? `
     ./configure --prefix=/usr/local --without-all --without-x --without-ns --without-native-compilation --without-compress-install --with-dumping=none
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/emacs"
     cp COPYING "$out/share/licenses/emacs/"
   ` : `

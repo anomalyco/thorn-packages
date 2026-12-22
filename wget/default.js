@@ -23,7 +23,7 @@ export default thorn.build({
     export LDFLAGS="-L$openssl/lib -L$zlib/lib"
     ./configure --prefix=/usr/local --disable-nls --disable-pcre --without-libpsl --without-libidn2 --disable-iri --without-libmetalink --with-ssl=openssl --disable-dependency-tracking
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/wget"
     cp COPYING "$out/share/licenses/wget/"
   ` : `

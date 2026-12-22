@@ -16,7 +16,7 @@ export default thorn.build({
   script: `
     ./configure --prefix=/usr/local --with-oniguruma=builtin --disable-shared --disable-docs --disable-maintainer-mode
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     "$out/bin/jq" -en '"thorn" | test("^thorn$")'
     mkdir -p "$out/share/licenses/jq"
     cp COPYING "$out/share/licenses/jq/"

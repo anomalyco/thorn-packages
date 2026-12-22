@@ -15,7 +15,7 @@ export default thorn.build({
   script: mac ? `
     ./configure --prefix=/usr/local --with-tlib=ncurses --disable-gui --without-x --disable-nls
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/vim"
     cp LICENSE "$out/share/licenses/vim/"
   ` : `

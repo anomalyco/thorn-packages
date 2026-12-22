@@ -17,13 +17,13 @@ export default thorn.build({
   script: mac ? `
     ./configure --prefix=/usr/local --disable-nls
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/flex"
     cp COPYING "$out/share/licenses/flex/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls
     make
-    stage_install /usr make install
+    stage_install /usr make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/flex"
     cp COPYING "$out/share/licenses/flex/"
   `,

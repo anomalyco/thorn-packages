@@ -16,7 +16,7 @@ export default thorn.build({
   script: mac ? `
     CC=cc CXX=c++ ./configure --prefix=/usr/local
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/patchelf"
     cp COPYING "$out/share/licenses/patchelf/"
   ` : `

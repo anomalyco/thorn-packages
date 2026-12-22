@@ -1,7 +1,7 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
 const prefix = mac ? "/usr/local" : "$out"
-const install = mac ? "stage_install /usr/local make install" : "make install"
+const install = mac ? 'stage_install /usr/local make DESTDIR="$out" install' : "make install"
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
 const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")

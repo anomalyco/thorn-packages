@@ -18,7 +18,7 @@ export default thorn.build({
   tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils],
   script: mac ? `
     make CXX=c++ CC=cc
-    stage_install /usr/local make install PREFIX=/usr/local
+    stage_install /usr/local make DESTDIR="$out" install PREFIX=/usr/local
     mkdir -p "$out/share/licenses/btop"
     cp LICENSE "$out/share/licenses/btop/"
   ` : `

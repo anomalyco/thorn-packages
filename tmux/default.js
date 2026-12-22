@@ -23,13 +23,13 @@ export default thorn.build({
     export LDFLAGS="-L$libevent/lib -L$ncurses/lib"
     ./configure --prefix=/usr/local --disable-utempter
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/tmux"
     cp COPYING "$out/share/licenses/tmux/"
   ` : `
     ./configure --prefix=/usr --disable-utempter
     make
-    stage_install /usr make install
+    stage_install /usr make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/tmux"
     cp COPYING "$out/share/licenses/tmux/"
   `,

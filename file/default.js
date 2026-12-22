@@ -4,7 +4,7 @@ const coreutils = thorn.import("coreutils")
 
 const version = thorn.version
 const prefix = mac ? "/usr/local" : "$out"
-const install = mac ? "stage_install /usr/local make install" : "make install"
+const install = mac ? 'stage_install /usr/local make DESTDIR="$out" install' : "make install"
 
 export default thorn.build({
   name: "file",

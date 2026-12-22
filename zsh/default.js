@@ -17,7 +17,7 @@ export default thorn.build({
   script: mac ? `
     ./configure --prefix=/usr/local --sysconfdir=/etc --disable-gdbm --disable-nls --without-tcsetpgrp --with-term-lib="ncurses"
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/zsh"
     cp LICENCE "$out/share/licenses/zsh/"
   ` : `

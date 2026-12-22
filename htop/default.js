@@ -21,13 +21,13 @@ export default thorn.build({
     export LDFLAGS="-L$ncurses/lib"
     ./configure --prefix=/usr/local
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/htop"
     cp COPYING "$out/share/licenses/htop/"
   ` : `
     ./configure --prefix=/usr
     make
-    stage_install /usr make install
+    stage_install /usr make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/htop"
     cp COPYING "$out/share/licenses/htop/"
   `,

@@ -14,7 +14,7 @@ export default thorn.build({
   script: mac ? `
     ./configure --prefix=/usr/local --disable-shared
     make
-    stage_install /usr/local make install
+    stage_install /usr/local make DESTDIR="$out" install
     ln -s pkgconf "$out/bin/pkg-config"
     mkdir -p "$out/share/licenses/pkgconf"
     cp COPYING "$out/share/licenses/pkgconf/"
