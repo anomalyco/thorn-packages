@@ -9,6 +9,8 @@ const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
 const libc = thorn.import("libc", { platform: "linux-amd64" })
 
 // The tagged source needs private GitHub access: THORN_GITHUB_REPO=anomalyco/blood-private and gh.
+// On darwin-arm64 the seed needs Apple's clang inside the build sandbox, which needs
+// a Thorn whose Casket grants the Command Line Tools.
 export default thorn.build({
   name: "blood",
   version,
