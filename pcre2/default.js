@@ -15,9 +15,13 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [gcc, make, coreutils],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out" --enable-shared --disable-static --disable-pcre2-16 --disable-pcre2-32 --disable-pcre2grep-jit
+    ./configure --prefix=/usr/local --disable-shared --enable-static --disable-pcre2-16 --disable-pcre2-32 --disable-pcre2grep-jit
     make -j8
-    make install
+    make DESTDIR="$out" install
+    mv "$out/usr/local"/* "$out/"
+    rm -r "$out/usr"
+    sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc
+    sed -i '' 's|^prefix=.*|prefix=$(cd "$(dirname "$0")/.."; pwd)|' "$out/bin/pcre2-config"
     mkdir -p "$out/share/licenses/pcre2"
     cp LICENCE.md "$out/share/licenses/pcre2/"
   ` : `

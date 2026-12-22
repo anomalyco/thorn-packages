@@ -19,9 +19,12 @@ export default thorn.build({
   tools: mac ? [coreutils, make, perl] : [gcc, coreutils, make, perl, patchelf],
   sysroot: !mac,
   script: mac ? `
-    perl ./Configure darwin64-arm64-cc --prefix="$out" --openssldir="$out/etc/ssl" shared no-tests
+    perl ./Configure darwin64-arm64-cc --prefix=/usr/local --openssldir=/etc/ssl no-shared no-tests
     make -j8
-    make install_sw
+    make DESTDIR="$out" install_sw
+    mv "$out/usr/local"/* "$out/"
+    rm -r "$out/usr"
+    sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   ` : `

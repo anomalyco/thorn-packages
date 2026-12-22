@@ -16,12 +16,14 @@ export default thorn.build({
     url: `https://www.cpan.org/src/5.0/perl-${version}.tar.xz`,
   },
   requires: mac ? [] : [libc, zlib],
-  tools: mac ? [make] : [gcc, coreutils, make, zlib, patchelf],
+  tools: mac ? [coreutils, make] : [gcc, coreutils, make, zlib, patchelf],
   sysroot: !mac,
   script: mac ? `
-    sh Configure -des -Dprefix="$out" -Dcc=cc -Uuseshrplib -Dpager=/bin/cat -Dman1dir="$out/share/man/man1" -Dman3dir="$out/share/man/man3" -Dman1ext=1 -Dman3ext=3pm
+    sh Configure -des -Dprefix=/usr/local -Duserelocatableinc -Dcc=cc -Uuseshrplib -Dpager=/bin/cat -Dman1dir=/usr/local/share/man/man1 -Dman3dir=/usr/local/share/man/man3 -Dman1ext=1 -Dman3ext=3pm
     make -j8
-    make install
+    make DESTDIR="$out" install
+    mv "$out/usr/local"/* "$out/"
+    rm -r "$out/usr"
     mkdir -p "$out/share/licenses/perl"
     cp Artistic Copying "$out/share/licenses/perl/" 2>/dev/null || true
   ` : `

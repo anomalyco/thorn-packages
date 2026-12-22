@@ -16,7 +16,17 @@ export default thorn.build({
   source: {
     url: `https://mirror.csclub.uwaterloo.ca/gnu/coreutils/coreutils-${version}.tar.xz`,
   },
-  script: `
+  script: mac ? `
+    export FORCE_UNSAFE_CONFIGURE=1
+    ./configure --prefix=/usr/local --disable-nls
+    make -j6
+    make DESTDIR="$out" install
+    mv "$out/usr/local"/* "$out/"
+    rm -r "$out/usr"
+    rm -f "$out/share/info/dir"
+    mkdir -p "$out/share/licenses/coreutils"
+    cp COPYING "$out/share/licenses/coreutils/"
+  ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls
     make -j6
