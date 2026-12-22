@@ -42,27 +42,34 @@ function validate(name, result) {
 
 // A literal URL pins a checksum. A URL built from the requested version may
 // rely on upstream's checksum file or on the digest Thorn records in the
-// consumer's thorn.lock, so any version can be installed. A prebuilt Linux
-// download must refuse other platforms rather than install an unusable binary.
+// consumer's thorn.lock, so any version can be installed. Supported platforms
+// are declared in package.json, so recipes don't throw their own guards.
 async function lint(name, files) {
   for (const recipe of files.filter(file => file.endsWith(".js") && file !== "resolve.js")) {
     const code = await readFile(`${name}/${recipe}`, "utf8")
     const literal = [...code.matchAll(/\b(?:url|source):\s*(["'`])(https:[^"'`]*)\1/g)].filter(m => !m[2].includes("${"))
     const pins = code.match(/\b(sha256|checksums):/g)?.length ?? 0
     if (literal.length > pins) throw new Error(`${name}/${recipe} has a literal URL source without a pinned checksum`)
-    if (/thorn\.(build|unpack)\(/.test(code) && /https:\/\/[^"'`\s]*(linux|x86_64|amd64|x64)/i.test(code) && !code.includes("thorn.platform")) {
-      throw new Error(`${name}/${recipe} downloads a Linux archive without checking thorn.platform`)
-    }
   }
 }
 
 const builds = ["source", "binary", "bootstrap", "source on Linux, binary on Apple Silicon"]
+const knownPlatforms = ["linux-amd64", "linux-arm64", "darwin-arm64", "windows-amd64"]
 function metadata(name, pkg) {
   if (!builds.includes(pkg.build)) throw new Error(`missing or invalid build method for ${name}`)
   for (const key of ["description", "homepage", "license"]) {
     if (typeof pkg[key] !== "string" || !pkg[key]) throw new Error(`missing ${key} in ${name}/package.json`)
   }
   if (!pkg.homepage.startsWith("https://")) throw new Error(`invalid homepage for ${name}`)
+  if (pkg.platforms !== undefined) {
+    if (!Array.isArray(pkg.platforms) || pkg.platforms.length === 0) throw new Error(`platforms in ${name}/package.json must be a non-empty array`)
+    const seen = new Set()
+    for (const platform of pkg.platforms) {
+      if (typeof platform !== "string" || !knownPlatforms.includes(platform)) throw new Error(`invalid platform ${platform} in ${name}/package.json`)
+      if (seen.has(platform)) throw new Error(`duplicate platform ${platform} in ${name}/package.json`)
+      seen.add(platform)
+    }
+  }
 }
 
 const [mode] = process.argv.slice(2)

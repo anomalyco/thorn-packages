@@ -15,12 +15,24 @@ Run `thorn registry update` to fetch the latest snapshot of this repository. To 
 
 | File | Purpose |
 | --- | --- |
-| `package.json` | `description`, `homepage`, SPDX `license`, `build` (`source`, `binary` or `bootstrap`) and optional `delegate` routing rules. Thorn reads it for search and `info` without evaluating a recipe. |
+| `package.json` | `description`, `homepage`, SPDX `license`, `build` (`source`, `binary` or `bootstrap`), optional `platforms` and optional `delegate` routing rules. Thorn reads it for search and `info` without evaluating a recipe. |
 | `default.js` | The recipe. It reads `thorn.version` and builds whatever version was requested. |
 | `MAJOR.js`, `MAJOR.MINOR.js` | Only when a release line needs different build instructions. |
 | `resolve.js` | Lists upstream releases for the index. Run by maintainers, never by the Thorn CLI. |
 
 `.index/NAME.json` is generated from `resolve.js` and committed with the recipes.
+
+## Platforms
+
+A package that only supports some platforms lists them in `package.json`:
+
+```json
+{
+  "platforms": ["linux-amd64", "darwin-arm64"]
+}
+```
+
+Valid platform names are `linux-amd64`, `linux-arm64`, `darwin-arm64` and `windows-amd64`. Omitting `"platforms"` means the package works on all platforms. Recipes use `thorn.platform` for per-platform build differences, and platform-only tools or requirements are imported conditionally inside the branch that uses them, for example `requires: mac ? [] : [thorn.import("libc")]`, instead of passing a fake platform such as `{ platform: "linux-amd64" }` to `thorn.import(...)`.
 
 ## Resolution
 
@@ -38,7 +50,7 @@ Projects record the chosen recipe, version, source digests and Git pins in their
 ./registry resolve NAME   # print one package's index data (Node 22.18+)
 ./registry index          # regenerate every .index/NAME.json
 ./registry index --check  # verify snapshots without contacting upstream
-./registry check          # metadata, delegations, checksums, platform guards
+./registry check          # metadata, delegations, checksums, platforms
 ```
 
 Don't run resolvers from an untrusted checkout.
