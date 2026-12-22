@@ -26,9 +26,16 @@ export default thorn.build({
     export PYTHON="$(command -v python3)"
     export CC=clang
     export CXX=clang++
-    ./configure --prefix="$out"${lief}
+    # GYP asks xcodebuild or pkgutil for the toolchain version; neither is in the sandbox.
+    mkdir -p "$TMPDIR/xcode"
+    printf '#!/bin/sh\n[ "$1" = -version ] || exit 1\necho "Xcode %s"\necho "Build version CLT"\n' "$(xcrun --show-sdk-version)" > "$TMPDIR/xcode/xcodebuild"
+    chmod +x "$TMPDIR/xcode/xcodebuild"
+    export PATH="$PATH:$TMPDIR/xcode"
+    ./configure --prefix=/usr/local${lief}
     make -j8
-    make install
+    make DESTDIR="$out" PREFIX=/usr/local install
+    mv "$out/usr/local"/* "$out/"
+    rm -r "$out/usr"
     mkdir -p "$out/share/licenses/node"
     cp LICENSE "$out/share/licenses/node/"
   ` : `

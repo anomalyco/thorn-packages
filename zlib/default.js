@@ -15,10 +15,13 @@ export default thorn.build({
   tools: mac ? [make] : [gcc, coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out"
+    ./configure --prefix=/usr/local --static
     make -j6
     make test
-    make install
+    make DESTDIR="$out" install
+    mv "$out/usr/local"/* "$out/"
+    rm -r "$out/usr"
+    sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc
     mkdir -p "$out/share/licenses/zlib"
     cp LICENSE "$out/share/licenses/zlib/"
   ` : `

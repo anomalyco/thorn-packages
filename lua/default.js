@@ -5,6 +5,7 @@ if (!mac && thorn.platform !== "linux-amd64") throw new Error(`lua is only avail
 const gcc = thorn.import("gcc", { platform: "linux-amd64" })
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils", { platform: "linux-amd64" })
+const install = thorn.import("coreutils")
 
 export default thorn.build({
   name: "lua",
@@ -12,9 +13,8 @@ export default thorn.build({
   source: {
     url: `https://www.lua.org/ftp/lua-${version}.tar.gz`,
   },
-  tools: mac ? [make] : [gcc, make, coreutils],
+  tools: mac ? [make, install] : [gcc, make, coreutils],
   script: mac ? `
-    sed -i '' "s|/usr/local/|$out/|g" src/luaconf.h
     make -j8 macosx
     make install INSTALL_TOP="$out"
   ` : `
