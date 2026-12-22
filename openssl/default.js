@@ -28,7 +28,7 @@ export default thorn.build({
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   ` : `
-    perl ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/usr/etc/ssl shared no-tests
+    perl ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/etc/ssl shared no-tests
     make -j8
     make DESTDIR="$out" install_sw
     mv "$out/usr"/* "$out/"
