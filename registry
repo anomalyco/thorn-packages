@@ -3,12 +3,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 die() { echo "registry: $*" >&2; exit 1; }
-validate() {
-  jq -e '
+rules='
     type=="object" and (to_entries | all(
       (.key | test("^(latest|lts|[*]|[0-9]+([.][0-9]+)*([.][*])?)$")) and
       (.value | type=="string" and test("^github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[A-Za-z0-9_./:+-]*([{]version[}])?[A-Za-z0-9_./+-]*$") and (endswith("@")|not) and (contains("..")|not))
-    ))' "$1" >/dev/null || die "invalid delegation: $1"
+    ))'
+validate_package() {
+  jq -e ".delegate | ($rules)" "$1" >/dev/null || die "invalid delegation: $1"
 }
 case ${1:-} in
   index) shift; exec node index.mjs "$@" ;;
@@ -20,19 +21,23 @@ case ${1:-} in
     ' "$2" ;;
   check)
     for dir in */; do
-      if [[ -f ${dir}delegate.json ]];then validate "${dir}delegate.json";fi
-      compgen -G "${dir}*.js" >/dev/null || [[ -f ${dir}delegate.json ]] || die "no recipe or delegation under $dir"
+      pkg=${dir}package.json
+      if [[ -f $pkg ]] && jq -e 'has("delegate")' "$pkg" >/dev/null 2>&1;then
+        validate_package "$pkg"
+      fi
+      if ! compgen -G "${dir}*.js" >/dev/null && ! jq -e '.delegate | type=="object" and length>0' "$pkg" >/dev/null 2>&1;then
+        die "no recipe or delegation under $dir"
+      fi
     done
     exec node index.mjs --check ;;
   delegate)
     [[ $# == 4 && $2 =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || die "expected NAME PATTERN TARGET"
     [[ -f $2/package.json ]] || die "add $2/package.json with build, description, homepage and license first"
-    file="$2/delegate.json"
-    tmp=$(mktemp "$2/.delegate.XXXXXXXX")
+    file="$2/package.json"
+    tmp=$(mktemp "$2/.package.XXXXXXXX")
     trap 'rm -f "$tmp"' EXIT
-    if [[ -f $file ]];then cat "$file";else echo '{}';fi |
-      jq -S --arg pattern "$3" --arg target "$4" '.[$pattern]=$target' > "$tmp"
-    validate "$tmp"
+    jq -S --arg pattern "$3" --arg target "$4" '.delegate = ((.delegate // {}) + {($pattern): $target})' "$file" > "$tmp"
+    validate_package "$tmp"
     chmod 644 "$tmp"
     mv "$tmp" "$file"
     echo "updated $file; review and commit the diff" ;;

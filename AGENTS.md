@@ -43,7 +43,7 @@ The whole point of `thorn-packages` is that a user can run `thorn install foo@1.
   - Prefer `source.checksums` pointing at upstream's published checksum file (like `node`, `git`, `postgres`) when upstream publishes one.
   - Otherwise, use `source: { url }` parameterized by `thorn.version` and let Thorn record the verified digest in the consumer's `thorn.lock` on first fetch (`source_pin`).
   - Do not hardcode a single `sha256` in `default.js` or maintain a hand-edited `checksums.js` just to satisfy a linter. A literal URL that can never change (such as a Debian snapshot archive) still pins its `sha256`.
-  - Note on `delegate.json`: prefer version-pattern rules (e.g., `"*": "github.com/owner/repo@tag:v{version}"`) when upstream publishes matching tags; avoid locking `delegate.json` to a single stale commit unless necessary.
+  - Note on the `delegate` field in `package.json`: prefer version-pattern rules (e.g., `"*": "github.com/owner/repo@tag:v{version}"`) when upstream publishes matching tags; avoid locking a delegation to a single stale commit unless necessary.
 
 ---
 

@@ -15,11 +15,10 @@ Run `thorn registry update` to fetch the latest snapshot of this repository. To 
 
 | File | Purpose |
 | --- | --- |
-| `package.json` | `description`, `homepage`, SPDX `license` and `build` (`source`, `binary` or `bootstrap`). Thorn reads it for search and `info` without evaluating a recipe. |
+| `package.json` | `description`, `homepage`, SPDX `license`, `build` (`source`, `binary` or `bootstrap`) and optional `delegate` routing rules. Thorn reads it for search and `info` without evaluating a recipe. |
 | `default.js` | The recipe. It reads `thorn.version` and builds whatever version was requested. |
 | `MAJOR.js`, `MAJOR.MINOR.js` | Only when a release line needs different build instructions. |
 | `resolve.js` | Lists upstream releases for the index. Run by maintainers, never by the Thorn CLI. |
-| `delegate.json` | Hands versions to a recipe maintained in the upstream repository. |
 
 `.index/NAME.json` is generated from `resolve.js` and committed with the recipes.
 
@@ -46,10 +45,16 @@ Don't run resolvers from an untrusted checkout.
 
 ## Delegation
 
-When an upstream project maintains its own `thorn.js`, route versions to it with a pattern instead of listing releases:
+When an upstream project maintains its own `thorn.js`, route versions to it with a `delegate` object in `package.json` instead of listing releases:
 
 ```json
-{ "*": "github.com/example/widget@tag:v{version}" }
+{
+  "description": "Example widget",
+  "homepage": "https://example.org",
+  "build": "source",
+  "license": "MIT",
+  "delegate": { "*": "github.com/example/widget@tag:v{version}" }
+}
 ```
 
 `{version}` is replaced with the requested version, so a new upstream release needs no change here. More specific rules (`"2.*"`, `"2"`, `"latest"`) win over `*`, and a local recipe beats a rule of equal specificity. The consuming project's lock pins the actual commit.
