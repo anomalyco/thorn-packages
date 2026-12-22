@@ -1,6 +1,4 @@
-const mac = thorn.platform === "darwin-arm64"
 const node = thorn.import("node")
-const tools = mac ? [node] : [node, thorn.import("libc"), thorn.import("cxxruntime"), thorn.import("coreutils")]
 const version = thorn.version
 const source = {
   url: `https://github.com/mongodb-js/mongosh/archive/refs/tags/v${version}.tar.gz`,
@@ -11,7 +9,7 @@ const deps = thorn.build({
   name: "mongosh-deps",
   version,
   source,
-  tools,
+  tools: [node],
   network: true,
   script: `
     npm ci --ignore-scripts --no-audit --no-fund
@@ -32,7 +30,7 @@ export default thorn.build({
   name: "mongosh",
   version,
   source,
-  tools,
+  tools: [node],
   env: { NODE: node.path("bin/node"), DEPS: deps.path(), VERSION: version },
   script: `
     cp -a "$DEPS/node_modules" .

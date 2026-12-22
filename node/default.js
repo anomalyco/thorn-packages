@@ -13,6 +13,7 @@ export default thorn.build({
     url: `https://nodejs.org/dist/v${version}/node-v${version}.tar.xz`,
     checksums: `https://nodejs.org/dist/v${version}/SHASUMS256.txt`,
   },
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime"), thorn.import("coreutils")],
   tools: mac ? [] : [thorn.import("clang-bootstrap@20261215T082954Z"), thorn.import("gcc"), thorn.import("make"), thorn.import("coreutils"), thorn.import("python"), thorn.import("perl"), thorn.import("patchelf")],
   script: mac ? `
     export PYTHON="$(command -v python3)"
