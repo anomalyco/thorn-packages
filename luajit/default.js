@@ -3,6 +3,9 @@ const mac = thorn.platform === "darwin-arm64"
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const make = thorn.import("make")
 
+const prefix = mac ? "/usr/local" : "$out"
+const install = mac ? "stage_install /usr/local make install PREFIX=/usr/local" : 'make install PREFIX="$out"'
+
 export default thorn.build({
   name: "luajit",
   version,
@@ -11,8 +14,8 @@ export default thorn.build({
   },
   tools: mac ? [make] : [thorn.import("gcc"), make, thorn.import("coreutils")],
   script: `
-    make PREFIX="$out"
-    make install PREFIX="$out"
+    make PREFIX=${prefix}
+    ${install}
     mkdir -p "$out/share/licenses/luajit"
     cp COPYRIGHT "$out/share/licenses/luajit/"
   `,

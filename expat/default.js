@@ -12,17 +12,16 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out" --without-docbook --without-tests --without-examples --without-xmlwf
+    ./configure --prefix=/usr/local --without-docbook --without-tests --without-examples --without-xmlwf
     make
-    make install
+    stage_install /usr/local make install
+    if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi
     mkdir -p "$out/share/licenses/expat"
     cp COPYING "$out/share/licenses/expat/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --without-docbook --without-tests --without-examples --without-xmlwf
     make
-    make DESTDIR="$out" install
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
+    stage_install /usr make install
     mkdir -p "$out/share/licenses/expat"
     cp COPYING "$out/share/licenses/expat/"
   `,

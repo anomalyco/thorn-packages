@@ -12,9 +12,9 @@ export default thorn.build({
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   script: mac ? `
-    ./configure --prefix="$out" --disable-shared
+    ./configure --prefix=/usr/local --disable-shared
     make
-    make install
+    stage_install /usr/local make install
     ln -s pkgconf "$out/bin/pkg-config"
     mkdir -p "$out/share/licenses/pkgconf"
     cp COPYING "$out/share/licenses/pkgconf/"

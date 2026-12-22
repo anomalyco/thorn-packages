@@ -1,6 +1,7 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
+const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 
 export default thorn.build({
@@ -11,13 +12,11 @@ export default thorn.build({
     checksums: `https://github.com/jqlang/jq/releases/download/jq-${version}/sha256sum.txt`,
   },
   requires: mac ? [] : [thorn.import("libc")],
-  tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
+  tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   script: `
-    ./configure --prefix="$out" --with-oniguruma=builtin --disable-shared --disable-docs --disable-maintainer-mode
+    ./configure --prefix=/usr/local --with-oniguruma=builtin --disable-shared --disable-docs --disable-maintainer-mode
     make
-    mkdir -p "$out/bin"
-    cp jq "$out/bin/jq"
-    chmod 755 "$out/bin/jq"
+    stage_install /usr/local make install
     "$out/bin/jq" -en '"thorn" | test("^thorn$")'
     mkdir -p "$out/share/licenses/jq"
     cp COPYING "$out/share/licenses/jq/"

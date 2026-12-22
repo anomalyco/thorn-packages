@@ -14,17 +14,15 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out" --disable-readline --disable-load-extension --soname=legacy
+    ./configure --prefix=/usr/local --disable-readline --disable-load-extension --soname=legacy
     make
-    make install
+    stage_install /usr/local make install
     mkdir -p "$out/share/licenses/sqlite"
     cp LICENSE.md "$out/share/licenses/sqlite/" 2>/dev/null || true
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-readline --disable-load-extension --soname=legacy
     make
-    make DESTDIR="$out" install
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
+    stage_install /usr make install
     mkdir -p "$out/share/licenses/sqlite"
     cp LICENSE.md "$out/share/licenses/sqlite/" 2>/dev/null || true
   `,

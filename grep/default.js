@@ -1,5 +1,7 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
+const prefix = mac ? "/usr/local" : "$out"
+const install = mac ? "stage_install /usr/local make install" : "make install"
 const make = thorn.import("make")
 
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
@@ -13,9 +15,9 @@ export default thorn.build({
   },
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
-    ./configure --prefix="$out" --disable-nls
+    ./configure --prefix=${prefix} --disable-nls
     make
-    make install
+    ${install}
     mkdir -p "$out/share/licenses/grep"
     cp COPYING "$out/share/licenses/grep/"
   `,

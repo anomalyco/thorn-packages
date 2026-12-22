@@ -15,17 +15,15 @@ export default thorn.build({
   tools: mac ? [coreutils, make, m4] : [thorn.import("gcc"), coreutils, make, m4],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out" --disable-nls
+    ./configure --prefix=/usr/local --disable-nls
     make
-    make install
+    stage_install /usr/local make install
     mkdir -p "$out/share/licenses/flex"
     cp COPYING "$out/share/licenses/flex/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls
     make
-    make DESTDIR="$out" install
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
+    stage_install /usr make install
     mkdir -p "$out/share/licenses/flex"
     cp COPYING "$out/share/licenses/flex/"
   `,

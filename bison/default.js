@@ -16,18 +16,16 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1
-    ./configure --prefix="$out" --disable-nls
+    ./configure --prefix=/usr/local --disable-nls
     make
-    make install
+    stage_install /usr/local make install
     mkdir -p "$out/share/licenses/bison"
     cp COPYING "$out/share/licenses/bison/"
   ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls
     make
-    make DESTDIR="$out" install
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
+    stage_install /usr make install
     mkdir -p "$out/share/licenses/bison"
     cp COPYING "$out/share/licenses/bison/"
   `,

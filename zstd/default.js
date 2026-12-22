@@ -14,14 +14,12 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     make -C lib
-    make -C lib install PREFIX="$out"
+    stage_install /usr/local make -C lib install PREFIX=/usr/local
     mkdir -p "$out/share/licenses/zstd"
     cp LICENSE COPYING "$out/share/licenses/zstd/"
   ` : `
     make -C lib
-    make -C lib install PREFIX=/usr LIBDIR=/usr/lib/x86_64-linux-gnu DESTDIR="$out"
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
+    stage_install /usr make -C lib install PREFIX=/usr LIBDIR=/usr/lib/x86_64-linux-gnu
     mkdir -p "$out/share/licenses/zstd"
     cp LICENSE COPYING "$out/share/licenses/zstd/"
   `,

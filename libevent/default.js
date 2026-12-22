@@ -14,17 +14,16 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out" --disable-openssl --disable-samples --disable-debug-mode
+    ./configure --prefix=/usr/local --disable-openssl --disable-samples --disable-debug-mode
     make
-    make install
+    stage_install /usr/local make install
+    if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi
     mkdir -p "$out/share/licenses/libevent"
     cp LICENSE "$out/share/licenses/libevent/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-openssl --disable-samples --disable-debug-mode
     make
-    make DESTDIR="$out" install
-    mv "$out/usr"/* "$out/"
-    rmdir "$out/usr"
+    stage_install /usr make install
     mkdir -p "$out/share/licenses/libevent"
     cp LICENSE "$out/share/licenses/libevent/"
   `,

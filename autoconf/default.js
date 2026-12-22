@@ -5,6 +5,8 @@ const perl = thorn.import("perl")
 const m4 = thorn.import("m4")
 
 const version = thorn.version
+const prefix = mac ? "/usr/local" : "$out"
+const install = mac ? "stage_install /usr/local make install" : "make install"
 
 export default thorn.build({
   name: "autoconf",
@@ -15,9 +17,9 @@ export default thorn.build({
   requires: [perl, m4],
   tools: mac ? [make, coreutils, perl, m4] : [thorn.import("gcc"), make, coreutils, perl, m4],
   script: `
-    ./configure --prefix="$out"
+    ./configure --prefix=${prefix}
     make
-    make install
+    ${install}
     mkdir -p "$out/share/licenses/autoconf"
     cp COPYING "$out/share/licenses/autoconf/"
   `,
