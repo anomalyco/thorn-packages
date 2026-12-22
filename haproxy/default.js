@@ -7,6 +7,13 @@ const openssl = thorn.import("openssl")
 const zlib = thorn.import("zlib")
 const lua = thorn.import("lua")
 const pcre2 = thorn.import("pcre2")
+const libc = mac ? null : thorn.import("libc")
+// libcrypt lives in the libc seed; expose its runtime library separately so
+// the RPATH does not point at the seed's glibc directory.
+const libcrypt = mac ? null : thorn.compose({
+  "lib/libcrypt.so.1.1.0": libc.path("lib/x86_64-linux-gnu/libcrypt.so.1.1.0"),
+  "lib/libcrypt.so.1": libc.path("lib/x86_64-linux-gnu/libcrypt.so.1"),
+})
 
 const series = version.split(".").slice(0, 2).join(".")
 
@@ -16,7 +23,7 @@ export default thorn.build({
   source: {
     url: `https://www.haproxy.org/download/${series}/src/haproxy-${version}.tar.gz`,
   },
-  requires: mac ? [openssl, zlib, lua, pcre2] : [thorn.import("libc"), openssl, zlib, lua, pcre2],
+  requires: mac ? [openssl, zlib, lua, pcre2] : [libc, libcrypt, openssl, zlib, lua, pcre2],
   tools: mac ? [coreutils, make, openssl, zlib, lua, pcre2] : [thorn.import("gcc"), make, coreutils, openssl, zlib, lua, pcre2],
   sysroot: !mac,
   env: { lua: lua.path(), openssl: openssl.path(), pcre2: pcre2.path(), zlib: zlib.path() },
@@ -34,11 +41,9 @@ export default thorn.build({
       SSL_INC=/usr/include SSL_LIB=/usr/lib/x86_64-linux-gnu \
       ZLIB_INC=/usr/include ZLIB_LIB=/usr/lib/x86_64-linux-gnu \
       PCRE2_INC=/usr/include PCRE2_LIB=/usr/lib/x86_64-linux-gnu \
-      LUA_INC="$lua/include" LUA_LIB="$lua/lib" LUA_LIB_NAME=lua \
-      LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
-    mkdir -p "$out/bin" "$out/lib/runtime" "$out/share/licenses/haproxy"
+      LUA_INC="$lua/include" LUA_LIB="$lua/lib" LUA_LIB_NAME=lua
+    mkdir -p "$out/bin" "$out/share/licenses/haproxy"
     install -m755 haproxy "$out/bin/"
-    cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,crypt,z,pcre2-8,pcre2-posix}.so.* "$out/lib/runtime/"
     cp LICENSE "$out/share/licenses/haproxy/"
   `,
 })

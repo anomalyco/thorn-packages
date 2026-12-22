@@ -14,7 +14,7 @@ export default thorn.build({
     url: `https://curl.se/download/curl-${version}.tar.xz`,
   },
   requires: mac ? [openssl, zlib, zstd] : [thorn.import("libc"), openssl, zlib, zstd],
-  tools: mac ? [coreutils, make, openssl, zlib, zstd] : [thorn.import("gcc"), coreutils, make, openssl, zlib, zstd, thorn.import("patchelf")],
+  tools: mac ? [coreutils, make, openssl, zlib, zstd] : [thorn.import("gcc"), coreutils, make, openssl, zlib, zstd],
   sysroot: !mac,
   env: mac ? { openssl: openssl.path(), zlib: zlib.path(), zstd: zstd.path() } : {},
   script: mac ? `
@@ -30,11 +30,7 @@ export default thorn.build({
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"
-    mkdir -p "$out/lib/runtime" "$out/share/licenses/curl"
-    cp -L /usr/lib/x86_64-linux-gnu/libssl.so.* /usr/lib/x86_64-linux-gnu/libcrypto.so.* /usr/lib/x86_64-linux-gnu/libz.so.* /usr/lib/x86_64-linux-gnu/libzstd.so.* "$out/lib/runtime/"
-    cp -L "$out/lib/x86_64-linux-gnu/libcurl.so.4" "$out/lib/runtime/libcurl.so.4"
-    patchelf --set-rpath '$ORIGIN' "$out/lib/runtime/libcurl.so.4"
-    patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/curl"
+    mkdir -p "$out/share/licenses/curl"
     cp COPYING "$out/share/licenses/curl/"
   `,
 })
