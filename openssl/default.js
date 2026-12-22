@@ -17,7 +17,7 @@ export default thorn.build({
   script: mac ? `
     perl ./Configure darwin64-arm64-cc --prefix=/usr/local --openssldir=/etc/ssl no-shared no-tests
     make
-    stage_install /usr/local make install_sw
+    stage_install /usr/local make DESTDIR="$out" install_sw
     sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
@@ -25,7 +25,7 @@ export default thorn.build({
     export LDFLAGS="-Wl,--disable-new-dtags -Wl,-rpath,'\$\$ORIGIN/../lib/x86_64-linux-gnu'"
     perl ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/etc/ssl shared no-tests
     make
-    stage_install /usr make install_sw
+    stage_install /usr make DESTDIR="$out" install_sw
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   `,
