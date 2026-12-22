@@ -22,7 +22,7 @@ export default thorn.build({
     mkdir -p "$out/share/licenses/openssl"
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   ` : `
-    export LDFLAGS="-Wl,--disable-new-dtags -Wl,-rpath,'\$\$ORIGIN/../lib/x86_64-linux-gnu'"
+    export LDFLAGS="-Wl,--disable-new-dtags -Wl,-rpath,'\\$\\$ORIGIN/../lib/x86_64-linux-gnu'"
     perl ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/etc/ssl shared no-tests
     make
     stage_install /usr make DESTDIR="$out" install_sw
