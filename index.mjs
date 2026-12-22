@@ -2,7 +2,7 @@ import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promise
 
 // Fixed releases carry the pin in the recipe. Read it as data, without loading
 // a build script or keeping a second inventory of versions by hand.
-async function fixed(name, files) {
+async function fixed(name, files, pkg) {
   const recipes = files.filter(file => file.endsWith(".js"))
   const versions = []
   for (const recipe of recipes) {
@@ -13,11 +13,13 @@ async function fixed(name, files) {
     if (!match) throw new Error(`expected a literal version or resolve.js for ${name}/${recipe}`)
     versions.push(match[1])
   }
-  if (!versions.length && files.includes("delegate.json")) {
-    const rules = JSON.parse(await readFile(`${name}/delegate.json`, "utf8"))
+  if (!versions.length && pkg.delegate !== undefined) {
+    if (!pkg.delegate || typeof pkg.delegate !== "object" || Array.isArray(pkg.delegate)) {
+      throw new Error(`invalid delegation in ${name}/package.json`)
+    }
     // Exact release delegations already contain the entire version inventory.
     // Leave patterns and floating refs to the normal delegation selector.
-    const selectors = Object.keys(rules)
+    const selectors = Object.keys(pkg.delegate)
     if (!selectors.every(s => /^\d+\.\d+\.\d+$/.test(s))) return
     versions.push(...selectors)
   }
@@ -73,7 +75,8 @@ try {
     if (!folder.isDirectory() || folder.name.startsWith(".")) continue
     const name = folder.name
     const files = await readdir(name)
-    metadata(name, JSON.parse(await readFile(`${name}/package.json`, "utf8")))
+    const pkg = JSON.parse(await readFile(`${name}/package.json`, "utf8"))
+    metadata(name, pkg)
     await lint(name, files)
     const path = `.index/${name}.json`
     let result
@@ -84,7 +87,7 @@ try {
         const { default: resolve } = await import(`./${name}/resolve.js`)
         result = await resolve()
       }
-    } else result = await fixed(name, files)
+    } else result = await fixed(name, files, pkg)
     if (!result) continue
     validate(name, result)
     const data = JSON.stringify(result) + "\n"

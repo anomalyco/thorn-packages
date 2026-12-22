@@ -1,6 +1,9 @@
 {
+  "build": "source",
+  "delegate": {
+    "0.1.0": "github.com/anomalyco/bpack@commit:ff336377bf32cf382e479ee249d9a65304fa5a4d"
+  },
   "description": "Standalone OCI image builder (Linux x86-64, private Blood access required to build)",
   "homepage": "https://github.com/anomalyco/bpack",
-  "build": "source",
   "license": "MIT"
 }
