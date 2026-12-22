@@ -26,7 +26,7 @@ export default thorn.build({
     cp -a /usr/lib/x86_64-linux-gnu/lib{curl,expat,z,zstd,ssl,crypto}.so.* "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
-    make -j8 LDFLAGS="$LDFLAGS" prefix="$out" INSTALL_SYMLINKS=YesPlease NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
+    make LDFLAGS="$LDFLAGS" prefix="$out" INSTALL_SYMLINKS=YesPlease NO_RUST=YesPlease NO_TCLTK=YesPlease NO_GETTEXT=YesPlease NO_PERL=YesPlease NO_PYTHON=YesPlease \
       CURL_CONFIG=/usr/bin/curl-config all install
     mkdir -p "$out/share/licenses/git"
     cp COPYING "$out/share/licenses/git/"

@@ -11,7 +11,7 @@ const deps = thorn.build({
   source,
   tools: [go],
   network: true,
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0" },
   script: `
     cp vendor.mod go.mod
     cp vendor.sum go.sum
@@ -28,7 +28,7 @@ export default thorn.build({
   version,
   source,
   tools: [go],
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6", DEPS: deps.path() },
+  env: { CGO_ENABLED: "0", DEPS: deps.path() },
   script: `
     cp vendor.mod go.mod
     cp vendor.sum go.sum

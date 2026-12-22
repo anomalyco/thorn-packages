@@ -14,7 +14,7 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   script: `
     ./configure --prefix="$out" --with-included-popt --with-included-zlib --disable-rsync-ssl --disable-openssl --disable-xxhash --disable-zstd --disable-lz4
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/rsync"
     cp COPYING "$out/share/licenses/rsync/"

@@ -13,14 +13,14 @@ export default thorn.build({
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make, thorn.import("patchelf")],
   script: mac ? `
-    CC=cc CXX=c++ ./bootstrap --prefix="$out" --parallel=4 -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
-    make -j8
+    CC=cc CXX=c++ ./bootstrap --prefix="$out" --parallel="$THORN_CORES" -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
+    make
     make install
     mkdir -p "$out/share/licenses/cmake"
     if [ -f Copyright.txt ]; then cp Copyright.txt "$out/share/licenses/cmake/"; elif [ -f LICENSE.rst ]; then cp LICENSE.rst "$out/share/licenses/cmake/"; fi
   ` : `
-    ./bootstrap --prefix=/usr --parallel=4 -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
-    make -j8
+    ./bootstrap --prefix=/usr --parallel="$THORN_CORES" -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_USE_OPENSSL=OFF -DBUILD_TESTING=OFF
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

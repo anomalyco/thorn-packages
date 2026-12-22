@@ -14,7 +14,7 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    make CC=cc CFLAGS="-O2 -Wall" -j4
+    make CC=cc CFLAGS="-O2 -Wall"
     mkdir -p "$out/bin" "$out/include" "$out/lib" "$out/share/licenses/bzip2"
     cp bzip2 "$out/bin/bzip2"
     chmod 755 "$out/bin/bzip2"
@@ -25,7 +25,7 @@ export default thorn.build({
     cp LICENSE "$out/share/licenses/bzip2/"
   ` : `
     make -f Makefile-libbz2_so CC=gcc CFLAGS="-fPIC -O2 -Wall"
-    make CC=gcc CFLAGS="-fPIC -O2 -Wall" -j4
+    make CC=gcc CFLAGS="-fPIC -O2 -Wall"
     mkdir -p "$out/bin" "$out/include" "$out/lib/x86_64-linux-gnu" "$out/share/licenses/bzip2"
     install -m755 bzip2 "$out/bin/"
     ln -s bzip2 "$out/bin/bunzip2"

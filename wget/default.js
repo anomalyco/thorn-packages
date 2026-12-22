@@ -22,13 +22,13 @@ export default thorn.build({
     export CPPFLAGS="-I$openssl/include -I$zlib/include"
     export LDFLAGS="-L$openssl/lib -L$zlib/lib"
     ./configure --prefix="$out" --disable-nls --disable-pcre --without-libpsl --without-libidn2 --disable-iri --without-libmetalink --with-ssl=openssl --disable-dependency-tracking
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/wget"
     cp COPYING "$out/share/licenses/wget/"
   ` : `
     ./configure --prefix="$out" --disable-nls --disable-pcre --without-libpsl --without-libidn2 --disable-iri --without-libmetalink --with-ssl=openssl --disable-dependency-tracking
-    make -j6
+    make
     make install
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,z}.so.* "$out/lib/"

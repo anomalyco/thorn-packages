@@ -20,7 +20,7 @@ export default thorn.build({
     export CPATH="$gmp/include"
     export LDFLAGS="-L$gmp/lib"
     ./configure --prefix="$out" --with-gmp-prefix="$gmp"
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/isl"
     for license in COPYING LICENSE; do
@@ -35,7 +35,7 @@ export default thorn.build({
     export CPATH="$deps/include"
     export LDFLAGS="-L$deps/lib -Wl,-rpath,$deps/lib"
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --build=x86_64-linux-gnu --with-gmp-prefix="$deps"
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

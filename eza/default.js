@@ -26,7 +26,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     printf '[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" > .cargo/config.toml
-    cargo build --frozen --release -j6 --bin eza
+    cargo build --frozen --release --bin eza
     mkdir -p "$out/bin" "$out/share/licenses/eza"
     cp target/release/eza "$out/bin/eza"
     chmod 755 "$out/bin/eza"

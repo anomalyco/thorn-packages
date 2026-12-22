@@ -20,7 +20,7 @@ export default thorn.build({
     export CPATH="$gmp/include"
     export LDFLAGS="-L$gmp/lib"
     ./configure --prefix="$out" --with-gmp="$gmp"
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/mpfr"
     cp COPYING COPYING.LESSER "$out/share/licenses/mpfr/"
@@ -33,7 +33,7 @@ export default thorn.build({
     export CPATH="$deps/include"
     export LDFLAGS="-L$deps/lib -Wl,-rpath,$deps/lib"
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --build=x86_64-linux-gnu --with-gmp="$deps"
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

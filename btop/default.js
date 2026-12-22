@@ -17,12 +17,12 @@ export default thorn.build({
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils, thorn.import("patchelf")],
   script: mac ? `
-    make -j6 CXX=c++ CC=cc
+    make CXX=c++ CC=cc
     make install PREFIX="$out"
     mkdir -p "$out/share/licenses/btop"
     cp LICENSE "$out/share/licenses/btop/"
   ` : `
-    make -j6
+    make
     make install PREFIX="$out"
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"

@@ -13,13 +13,13 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     ./configure --prefix="$out" --disable-multi-os-directory --disable-docs
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/ffi"
     cp LICENSE "$out/share/licenses/ffi/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-multi-os-directory --disable-docs
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

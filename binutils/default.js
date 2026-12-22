@@ -15,13 +15,13 @@ export default thorn.build({
   tools: mac ? [make, coreutils] : [thorn.import("gcc-bootstrap@20261215T082954Z"), make, coreutils],
   script: mac ? `
     ./configure --prefix="$out" --disable-nls --disable-werror --disable-gprofng --disable-gold --disable-shared --enable-static --with-debuginfod=no
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/binutils"
     cp COPYING COPYING.LIB COPYING3 COPYING3.LIB "$out/share/licenses/binutils/"
   ` : `
     ./configure --prefix="$out" --disable-nls --disable-werror --disable-gprofng --disable-gold --disable-shared --enable-static --with-debuginfod=no
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/binutils"
     cp COPYING COPYING.LIB COPYING3 COPYING3.LIB "$out/share/licenses/binutils/"

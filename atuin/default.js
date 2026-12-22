@@ -27,7 +27,7 @@ export default thorn.build({
     mkdir -p .cargo
     printf '\n[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" >> .cargo/config.toml
     # Build portable binaries with OpenSSL vendored; openssl-src needs perl and make on Linux.
-    cargo build --release --locked --offline -j6 -p atuin --bin atuin --features vendored-tls
+    cargo build --release --locked --offline -p atuin --bin atuin --features vendored-tls
     mkdir -p "$out/bin" "$out/share/licenses/atuin"
     cp target/release/atuin "$out/bin/atuin"
     chmod 755 "$out/bin/atuin"

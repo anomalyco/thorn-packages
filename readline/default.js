@@ -18,14 +18,14 @@ export default thorn.build({
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1
     CFLAGS="-I$ncurses/include" LDFLAGS="-L$ncurses/lib" ./configure --prefix="$out" --with-curses --enable-shared
-    make -j6 SHLIB_LIBS="-lncursesw"
+    make SHLIB_LIBS="-lncursesw"
     make install
     mkdir -p "$out/share/licenses/readline"
     cp COPYING "$out/share/licenses/readline/"
   ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --with-curses --enable-shared
-    make -j6 SHLIB_LIBS="-lncursesw -ltinfo"
+    make SHLIB_LIBS="-lncursesw -ltinfo"
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

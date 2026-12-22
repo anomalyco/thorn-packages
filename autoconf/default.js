@@ -16,7 +16,7 @@ export default thorn.build({
   tools: mac ? [make, coreutils, perl, m4] : [thorn.import("gcc"), make, coreutils, perl, m4],
   script: `
     ./configure --prefix="$out"
-    make -j4
+    make
     make install
     mkdir -p "$out/share/licenses/autoconf"
     cp COPYING "$out/share/licenses/autoconf/"

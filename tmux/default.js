@@ -22,13 +22,13 @@ export default thorn.build({
     export CPPFLAGS="-I$libevent/include -I$ncurses/include"
     export LDFLAGS="-L$libevent/lib -L$ncurses/lib -Wl,-rpath,$out/lib"
     ./configure --prefix="$out" --disable-utempter
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/tmux"
     cp COPYING "$out/share/licenses/tmux/"
   ` : `
     ./configure --prefix=/usr --disable-utempter
-    make -j8
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

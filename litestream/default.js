@@ -11,7 +11,7 @@ const deps = thorn.build({
   source,
   tools: [go],
   network: true,
-  env: { CGO_ENABLED: "0", GOTOOLCHAIN: "local", GOWORK: "off", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0", GOTOOLCHAIN: "local", GOWORK: "off" },
   script: `GOMODCACHE="$out" GOFLAGS=-modcacherw go mod download`,
 })
 
@@ -20,7 +20,7 @@ export default thorn.build({
   version,
   source,
   tools: [go],
-  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6", DEPS: deps.path() },
+  env: { CGO_ENABLED: "0", GOWORK: "off", DEPS: deps.path() },
   script: `
     mkdir -p "$out/bin" "$out/share/licenses/litestream"
     GOMODCACHE="$DEPS" GOFLAGS=-mod=mod GOPROXY=off GOTOOLCHAIN=local go build -trimpath -buildvcs=false -ldflags "-X main.Version=${version}" -o "$out/bin/litestream" ./cmd/litestream

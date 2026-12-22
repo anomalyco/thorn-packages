@@ -11,7 +11,7 @@ const deps = thorn.build({
   source,
   tools: [go],
   network: true,
-  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6", GOTOOLCHAIN: "local" },
+  env: { CGO_ENABLED: "0", GOWORK: "off", GOTOOLCHAIN: "local" },
   script: `
     GOMODCACHE="$out" GOFLAGS=-modcacherw go mod download
   `,
@@ -23,7 +23,7 @@ export default thorn.build({
   version,
   source,
   tools: [go],
-  env: { DEPS: deps.path(), CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
+  env: { DEPS: deps.path(), CGO_ENABLED: "0", GOWORK: "off" },
   script: `
     export GOMODCACHE="$DEPS" GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=mod
     mkdir -p "$out/bin" "$out/share/licenses/terragrunt"

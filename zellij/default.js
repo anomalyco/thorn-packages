@@ -23,7 +23,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     printf '\n[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" >> .cargo/config.toml
-    cargo build --release --locked --offline -j4 --bin zellij
+    cargo build --release --locked --offline --bin zellij
     mkdir -p "$out/bin" "$out/share/licenses/zellij"
     cp target/release/zellij "$out/bin/zellij"
     chmod 755 "$out/bin/zellij"

@@ -13,7 +13,7 @@ export default thorn.build({
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   script: `
-    make -j4
+    make
     mkdir -p "$out/bin"
     install -m755 tree "$out/bin/tree"
     mkdir -p "$out/share/licenses/tree"

@@ -16,7 +16,7 @@ export default thorn.build({
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr/local --disable-nls
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr/local"/* "$out/"
     rm -r "$out/usr"
@@ -26,7 +26,7 @@ export default thorn.build({
   ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls
-    make -j6
+    make
     make install
     rm -f "$out/share/info/dir"
     mkdir -p "$out/share/licenses/coreutils"

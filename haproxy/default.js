@@ -21,7 +21,7 @@ export default thorn.build({
   sysroot: !mac,
   env: { lua: lua.path(), openssl: openssl.path(), pcre2: pcre2.path(), zlib: zlib.path() },
   script: mac ? `
-    make -j8 TARGET=osx USE_OPENSSL=1 USE_ZLIB=1 USE_PCRE2=1 USE_LUA=1 \
+    make TARGET=osx USE_OPENSSL=1 USE_ZLIB=1 USE_PCRE2=1 USE_LUA=1 \
       SSL_INC="$openssl/include" SSL_LIB="$openssl/lib" \
       ZLIB_INC="$zlib/include" ZLIB_LIB="$zlib/lib" \
       PCRE2_INC="$pcre2/include" PCRE2_LIB="$pcre2/lib" \
@@ -30,7 +30,7 @@ export default thorn.build({
     install -m755 haproxy "$out/bin/"
     cp LICENSE "$out/share/licenses/haproxy/"
   ` : `
-    make -j8 TARGET=linux-glibc USE_OPENSSL=1 USE_ZLIB=1 USE_PCRE2=1 USE_LUA=1 \
+    make TARGET=linux-glibc USE_OPENSSL=1 USE_ZLIB=1 USE_PCRE2=1 USE_LUA=1 \
       SSL_INC=/usr/include SSL_LIB=/usr/lib/x86_64-linux-gnu \
       ZLIB_INC=/usr/include ZLIB_LIB=/usr/lib/x86_64-linux-gnu \
       PCRE2_INC=/usr/include PCRE2_LIB=/usr/lib/x86_64-linux-gnu \

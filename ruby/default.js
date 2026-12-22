@@ -25,7 +25,7 @@ export default thorn.build({
     cp -L /usr/lib/x86_64-linux-gnu/lib{ssl,crypto,crypt,z,ffi,yaml-0,gmp}.so.* "$out/lib/runtime/"
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
     ./configure --prefix="$out" --disable-install-doc --disable-yjit --disable-dtrace debugflags=-g0
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/ruby"
     cp COPYING "$out/share/licenses/ruby/"

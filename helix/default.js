@@ -31,7 +31,7 @@ export default thorn.build({
     # that Thorn's Linux toolchain does not provide, so only the editor core and
     # runtime data are built here; compiled grammars are omitted.
     export HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1
-    cargo build --release --locked --offline -j6 --bin hx
+    cargo build --release --locked --offline --bin hx
     mkdir -p "$out/bin/runtime" "$out/share/licenses/helix"
     cp target/release/hx "$out/bin/hx"
     cp -R runtime/queries runtime/themes runtime/tutor "$out/bin/runtime/"

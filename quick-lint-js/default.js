@@ -17,14 +17,14 @@ export default thorn.build({
   script: mac ? `
     CC=cc CXX=c++ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DBUILD_TESTING=OFF -DQUICK_LINT_JS_ENABLE_BENCHMARKS=OFF -DQUICK_LINT_JS_ENABLE_VSCODE=OFF
-    cmake --build build --target quick-lint-js -j6
+    cmake --build build --target quick-lint-js
     install -Dm755 build/quick-lint-js "$out/bin/quick-lint-js"
     mkdir -p "$out/share/licenses/quick-lint-js"
     cp COPYING "$out/share/licenses/quick-lint-js/"
   ` : `
     CC=gcc CXX=g++ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DBUILD_TESTING=OFF -DQUICK_LINT_JS_ENABLE_BENCHMARKS=OFF -DQUICK_LINT_JS_ENABLE_VSCODE=OFF
-    cmake --build build --target quick-lint-js -j6
+    cmake --build build --target quick-lint-js
     install -Dm755 build/quick-lint-js "$out/bin/quick-lint-js"
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"

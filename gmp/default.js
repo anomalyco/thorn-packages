@@ -15,13 +15,13 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     ./configure --prefix="$out" --disable-assembly
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/gmp"
     cp COPYING COPYING.LESSERv3 "$out/share/licenses/gmp/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --build=x86_64-linux-gnu --disable-assembly
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

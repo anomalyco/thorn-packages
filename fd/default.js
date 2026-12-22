@@ -26,7 +26,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     printf '[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" > .cargo/config.toml
-    cargo build --frozen --release -j6 --bin fd
+    cargo build --frozen --release --bin fd
     mkdir -p "$out/bin" "$out/share/licenses/fd"
     cp target/release/fd "$out/bin/fd"
     chmod 755 "$out/bin/fd"

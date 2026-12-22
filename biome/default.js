@@ -32,7 +32,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     sed "s|@VENDOR@|$DEPS/vendor|g" "$DEPS/config.toml" > .cargo/config.toml
-    cargo build --frozen --release -j4 -p biome_cli --bin biome
+    cargo build --frozen --release -p biome_cli --bin biome
     mkdir -p "$out/bin" "$out/share/licenses/biome"
     cp target/release/biome "$out/bin/biome"
     chmod 755 "$out/bin/biome"

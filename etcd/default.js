@@ -11,7 +11,7 @@ const deps = thorn.build({
   source,
   tools: [go],
   network: true,
-  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0", GOWORK: "off" },
   script: `
     mkdir -p "$out"
     export GOMODCACHE="$out" GOSUMDB=off GOTOOLCHAIN=local GOFLAGS=-modcacherw
@@ -29,7 +29,7 @@ export default thorn.build({
   version,
   source,
   tools: [go],
-  env: { CGO_ENABLED: "0", GOWORK: "off", GOMAXPROCS: "6", DEPS: deps.path() },
+  env: { CGO_ENABLED: "0", GOWORK: "off", DEPS: deps.path() },
   script: `
     mkdir -p "$out/bin" "$out/share/licenses/etcd"
     export GOMODCACHE="$DEPS" GOSUMDB=off GOFLAGS=-mod=mod GOPROXY=off GOTOOLCHAIN=local

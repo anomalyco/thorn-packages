@@ -25,7 +25,7 @@ export default thorn.build({
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
     ./configure --prefix="$out" --without-ensurepip
-    make -j8
+    make
     make install
     ln -s python3 "$out/bin/python"
     mkdir -p "$out/share/licenses/python"

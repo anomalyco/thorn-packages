@@ -11,7 +11,7 @@ export default thorn.build({
   },
   tools: mac ? [make] : [thorn.import("gcc"), make, thorn.import("coreutils")],
   script: `
-    make -j8 PREFIX="$out"
+    make PREFIX="$out"
     make install PREFIX="$out"
     mkdir -p "$out/share/licenses/luajit"
     cp COPYRIGHT "$out/share/licenses/luajit/"

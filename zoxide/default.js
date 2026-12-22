@@ -25,7 +25,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     printf '\n[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" >> .cargo/config.toml
-    cargo build --release --locked --offline -j6 --bin zoxide
+    cargo build --release --locked --offline --bin zoxide
     mkdir -p "$out/bin" "$out/share/licenses/zoxide"
     cp target/release/zoxide "$out/bin/zoxide"
     chmod 755 "$out/bin/zoxide"

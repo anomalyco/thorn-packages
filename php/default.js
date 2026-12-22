@@ -21,7 +21,7 @@ export default thorn.build({
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
     ./configure --prefix="$out" --disable-all --enable-cli --disable-cgi --disable-fpm --disable-phpdbg --disable-embed --without-pear --with-openssl --with-zlib
-    make -j4
+    make
     make install
     mkdir -p "$out/share/licenses/php"
     cp LICENSE "$out/share/licenses/php/"

@@ -22,7 +22,7 @@ export default thorn.build({
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
     ./configure --prefix="$out" --without-icu --without-readline
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/postgres"
     cp COPYRIGHT "$out/share/licenses/postgres/"

@@ -13,14 +13,14 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   script: mac ? `
     ./configure --prefix="$out" --disable-shared
-    make -j6
+    make
     make install
     ln -s pkgconf "$out/bin/pkg-config"
     mkdir -p "$out/share/licenses/pkgconf"
     cp COPYING "$out/share/licenses/pkgconf/"
   ` : `
     ./configure --prefix="$out" --disable-shared --with-pkg-config-dir=/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig
-    make -j6
+    make
     make install
     ln -s pkgconf "$out/bin/pkg-config"
     mkdir -p "$out/share/licenses/pkgconf"

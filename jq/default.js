@@ -14,7 +14,7 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   script: `
     ./configure --prefix="$out" --with-oniguruma=builtin --disable-shared --disable-docs --disable-maintainer-mode
-    make -j6
+    make
     mkdir -p "$out/bin"
     cp jq "$out/bin/jq"
     chmod 755 "$out/bin/jq"

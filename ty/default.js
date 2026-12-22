@@ -37,7 +37,7 @@ export default thorn.build({
     rm crates/ty/build.rs.bak
     mkdir -p .cargo
     printf '\n[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" >> .cargo/config.toml
-    cargo build --release --locked --offline -j6 -p ty --bin ty
+    cargo build --release --locked --offline -p ty --bin ty
     mkdir -p "$out/bin" "$out/share/licenses/ty"
     cp target/release/ty "$out/bin/ty"
     chmod 755 "$out/bin/ty"

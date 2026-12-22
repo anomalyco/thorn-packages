@@ -25,7 +25,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     printf '\\n[source.crates-io]\\nreplace-with = "vendored"\\n[source.vendored]\\ndirectory = "%s"\\n' "$DEPS/vendor" >> .cargo/config.toml
-    cargo build --release --locked --offline -j6 --bin hyperfine
+    cargo build --release --locked --offline --bin hyperfine
     mkdir -p "$out/bin" "$out/share/licenses/hyperfine"
     cp target/release/hyperfine "$out/bin/hyperfine"
     chmod 755 "$out/bin/hyperfine"

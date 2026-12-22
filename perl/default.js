@@ -15,7 +15,7 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     sh Configure -des -Dprefix=/usr/local -Duserelocatableinc -Dcc=cc -Uuseshrplib -Dpager=/bin/cat -Dman1dir=/usr/local/share/man/man1 -Dman3dir=/usr/local/share/man/man3 -Dman1ext=1 -Dman3ext=3pm
-    make -j8
+    make
     make DESTDIR="$out" install
     mv "$out/usr/local"/* "$out/"
     rm -r "$out/usr"
@@ -23,7 +23,7 @@ export default thorn.build({
     cp Artistic Copying "$out/share/licenses/perl/" 2>/dev/null || true
   ` : `
     sh Configure -des -Dprefix="$out" -Dcc=gcc -Uuseshrplib -Dpager=/bin/cat -Dman1dir="$out/share/man/man1" -Dman3dir="$out/share/man/man3" -Dman1ext=1 -Dman3ext=3pm
-    make -j8
+    make
     make install
     mkdir -p "$out/lib" "$out/share/licenses/perl"
     cp -L /usr/lib/x86_64-linux-gnu/libcrypt.so.1 "$out/lib/"

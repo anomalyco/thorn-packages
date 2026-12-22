@@ -25,7 +25,7 @@ export default thorn.build({
     chmod +x "$TMPDIR/xcode/xcodebuild"
     export PATH="$PATH:$TMPDIR/xcode"
     ./configure --prefix=/usr/local${lief}
-    make -j8
+    make
     make DESTDIR="$out" PREFIX=/usr/local install
     mv "$out/usr/local"/* "$out/"
     rm -r "$out/usr"
@@ -39,7 +39,7 @@ export default thorn.build({
     export CC=clang
     export CXX=clang++-19
     ./configure --prefix="$out"${lief}
-    make -j4
+    make
     make install
     patchelf --set-rpath '$ORIGIN/../lib/runtime' "$out/bin/node"
     mkdir -p "$out/share/licenses/node"

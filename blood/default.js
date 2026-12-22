@@ -14,7 +14,7 @@ export default thorn.build({
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [seed] : [seed, thorn.import("clang-bootstrap"), thorn.import("coreutils")],
   script: `
-    export BLOOD_JOBS=4 B2_JOBS=4
+    export BLOOD_JOBS="$THORN_CORES" B2_JOBS="$THORN_CORES"
     work=$(mktemp -d)
     mkdir -p "$out/bin" "$out/lib/blood" "$out/share/licenses/blood"
     # Only the compiler's bootstrap closure (std, compiler and its pkg dependencies).

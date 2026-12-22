@@ -14,7 +14,7 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     ./configure --prefix=/usr/local --static
-    make -j6
+    make
     make test
     make DESTDIR="$out" install
     mv "$out/usr/local"/* "$out/"
@@ -24,7 +24,7 @@ export default thorn.build({
     cp LICENSE "$out/share/licenses/zlib/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
-    make -j6
+    make
     make test
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"

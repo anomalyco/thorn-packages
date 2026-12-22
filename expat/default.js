@@ -13,13 +13,13 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     ./configure --prefix="$out" --without-docbook --without-tests --without-examples --without-xmlwf
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/expat"
     cp COPYING "$out/share/licenses/expat/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --without-docbook --without-tests --without-examples --without-xmlwf
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

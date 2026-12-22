@@ -16,7 +16,7 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     perl ./Configure darwin64-arm64-cc --prefix=/usr/local --openssldir=/etc/ssl no-shared no-tests
-    make -j8
+    make
     make DESTDIR="$out" install_sw
     mv "$out/usr/local"/* "$out/"
     rm -r "$out/usr"
@@ -25,7 +25,7 @@ export default thorn.build({
     cp LICENSE "$out/share/licenses/openssl/" 2>/dev/null || cp LICENSE.txt "$out/share/licenses/openssl/"
   ` : `
     perl ./Configure linux-x86_64 --prefix=/usr --libdir=lib/x86_64-linux-gnu --openssldir=/etc/ssl shared no-tests
-    make -j8
+    make
     make DESTDIR="$out" install_sw
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

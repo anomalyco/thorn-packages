@@ -16,7 +16,7 @@ export default thorn.build({
   tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils, thorn.import("readline")],
   script: mac ? `
     ./configure --prefix="$out" --sysconfdir=/etc --disable-gdbm --disable-nls --without-tcsetpgrp --with-term-lib="ncurses"
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/zsh"
     cp LICENCE "$out/share/licenses/zsh/"
@@ -26,7 +26,7 @@ export default thorn.build({
     export ac_cv_search_tigetflag="none required"
     export ac_cv_search_tgetent="none required"
     ./configure --prefix="$out" --sysconfdir=/etc --disable-gdbm --disable-nls --without-tcsetpgrp --with-term-lib="tinfo"
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/zsh"
     cp LICENCE "$out/share/licenses/zsh/"

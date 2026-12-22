@@ -15,7 +15,7 @@ export default thorn.build({
   script: `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/tar"
     cp COPYING "$out/share/licenses/tar/"

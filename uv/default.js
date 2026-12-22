@@ -25,7 +25,7 @@ export default thorn.build({
   script: `
     mkdir -p .cargo
     printf '\n[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "%s"\n' "$DEPS/vendor" >> .cargo/config.toml
-    cargo build --release --locked --offline -j6 -p uv --bin uv --bin uvx
+    cargo build --release --locked --offline -p uv --bin uv --bin uvx
     mkdir -p "$out/bin" "$out/share/licenses/uv"
     cp target/release/uv "$out/bin/uv"
     cp target/release/uvx "$out/bin/uvx"

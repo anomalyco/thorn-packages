@@ -16,14 +16,14 @@ export default thorn.build({
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix="$out" --disable-nls --disable-doc --disable-scripts
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/liblzma"
     cp COPYING "$out/share/licenses/liblzma/"
   ` : `
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls --disable-doc --disable-scripts
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

@@ -46,7 +46,7 @@ export default thorn.build({
       --disable-libsanitizer --disable-libssp --disable-libquadmath --disable-libvtv \
       --disable-libgomp --disable-libitm --disable-libstdcxx-pch \
       --disable-werror --enable-symvers=gnu --with-gmp="$deps" --with-mpfr="$deps" --with-mpc="$deps" --with-isl="$deps"
-    make -j12
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

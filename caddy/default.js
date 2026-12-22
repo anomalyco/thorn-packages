@@ -11,7 +11,7 @@ const deps = thorn.build({
   source,
   tools: [go],
   network: true,
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0" },
   script: `
     mkdir -p "$out"
     GOMODCACHE="$out" GOSUMDB=off GOTOOLCHAIN=local GOFLAGS=-modcacherw go mod download
@@ -26,7 +26,7 @@ export default thorn.build({
   version,
   source,
   tools: [go],
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6", DEPS: deps.path() },
+  env: { CGO_ENABLED: "0", DEPS: deps.path() },
   script: `
     mkdir -p "$out/bin" "$out/share/licenses/caddy"
     GOMODCACHE="$DEPS" GOSUMDB=off GOFLAGS=-mod=mod GOPROXY=off GOTOOLCHAIN=local go build -trimpath -buildvcs=false -ldflags="-X github.com/caddyserver/caddy/v2.CustomVersion=v${version}" -o "$out/bin/caddy" ./cmd/caddy

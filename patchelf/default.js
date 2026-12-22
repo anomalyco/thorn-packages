@@ -15,14 +15,14 @@ export default thorn.build({
   tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils],
   script: mac ? `
     CC=cc CXX=c++ ./configure --prefix="$out"
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/patchelf"
     cp COPYING "$out/share/licenses/patchelf/"
   ` : `
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib"
     ./configure --prefix="$out"
-    make -j6
+    make
     make install
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/lib{stdc++,gcc_s}.so.* "$out/lib/"

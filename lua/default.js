@@ -12,11 +12,11 @@ export default thorn.build({
   },
   tools: mac ? [make, coreutils] : [thorn.import("gcc"), make, coreutils],
   script: mac ? `
-    make -j8 macosx
+    make macosx
     make install INSTALL_TOP="$out"
   ` : `
     sed -i "s|/usr/local/|$out/|g" src/luaconf.h
-    make -j8 linux
+    make linux
     make install INSTALL_TOP="$out"
   `,
 })

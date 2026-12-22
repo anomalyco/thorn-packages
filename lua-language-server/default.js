@@ -15,7 +15,7 @@ export default thorn.build({
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [ninja, coreutils] : [thorn.import("gcc"), ninja, coreutils, thorn.import("patchelf")],
   script: mac ? `
-    (cd 3rd/luamake && ninja -f compile/ninja/macos.ninja notest)
+    (cd 3rd/luamake && ninja -f compile/ninja/macos.ninja -j "$THORN_CORES" notest)
     ./3rd/luamake/luamake -notest -platform darwin-arm64
     mkdir -p "$out"
     cp -R bin locale meta script main.lua debugger.lua changelog.md "$out/"
@@ -26,7 +26,7 @@ export default thorn.build({
     mkdir -p "$out/share/licenses/lua-language-server"
     cp LICENSE "$out/share/licenses/lua-language-server/"
   ` : `
-    (cd 3rd/luamake && ninja -f compile/ninja/linux.ninja notest)
+    (cd 3rd/luamake && ninja -f compile/ninja/linux.ninja -j "$THORN_CORES" notest)
     ./3rd/luamake/luamake -notest -platform linux-x64
     mkdir -p "$out"
     cp -R bin locale meta script main.lua debugger.lua changelog.md "$out/"

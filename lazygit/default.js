@@ -11,7 +11,7 @@ const deps = thorn.build({
   source,
   tools: [go],
   network: true,
-  env: { CGO_ENABLED: "0", GOTOOLCHAIN: "local", GOMAXPROCS: "6" },
+  env: { CGO_ENABLED: "0", GOTOOLCHAIN: "local" },
   script: `GOMODCACHE="$out" GOFLAGS=-modcacherw go mod download`,
 })
 
@@ -20,7 +20,7 @@ export default thorn.build({
   version,
   source,
   tools: [go],
-  env: { CGO_ENABLED: "0", GOMAXPROCS: "6", DEPS: deps.path() },
+  env: { CGO_ENABLED: "0", DEPS: deps.path() },
   script: `
     mkdir -p "$out/bin"
     GOMODCACHE="$DEPS" GOFLAGS=-mod=mod GOPROXY=off GOTOOLCHAIN=local go build -trimpath -buildvcs=false -ldflags="-X main.version=${version} -X main.buildSource=thorn" -o "$out/bin/lazygit" .

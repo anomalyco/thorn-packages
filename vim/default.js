@@ -13,13 +13,13 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), make, coreutils, thorn.import("readline"), thorn.import("patchelf")],
   script: mac ? `
     ./configure --prefix="$out" --with-tlib=ncurses --disable-gui --without-x --disable-nls
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/vim"
     cp LICENSE "$out/share/licenses/vim/"
   ` : `
     ./configure --prefix="$out" --with-tlib=tinfo --disable-gui --without-x --disable-nls
-    make -j8
+    make
     make install
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/libtinfo.so.6 "$out/lib/"

@@ -7,7 +7,7 @@ export default thorn.build({
   source: {
     url: `https://dl.google.com/go/go${version}.src.tar.gz`,
   },
-  env: { GOROOT_BOOTSTRAP: bootstrap.path(), GOTOOLCHAIN: "local", GOPROXY: "off", GOMAXPROCS: "8" },
+  env: { GOROOT_BOOTSTRAP: bootstrap.path(), GOTOOLCHAIN: "local", GOPROXY: "off" },
   script: `
     cd src
     CGO_ENABLED=0 ./make.bash

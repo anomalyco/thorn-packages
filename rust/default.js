@@ -39,7 +39,7 @@ tools = ["cargo", "rustdoc"]
 vendor = true
 locked-deps = true
 cargo-native-static = true
-jobs = 4
+jobs = \${THORN_CORES}
 [install]
 prefix = "$out"
 sysconfdir = "etc"

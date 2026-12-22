@@ -20,13 +20,13 @@ export default thorn.build({
     export CPPFLAGS="-I$ncurses/include"
     export LDFLAGS="-L$ncurses/lib -Wl,-rpath,$out/lib"
     ./configure --prefix="$out"
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/htop"
     cp COPYING "$out/share/licenses/htop/"
   ` : `
     ./configure --prefix=/usr
-    make -j8
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

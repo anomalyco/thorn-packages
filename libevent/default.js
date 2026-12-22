@@ -15,13 +15,13 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     ./configure --prefix="$out" --disable-openssl --disable-samples --disable-debug-mode
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/libevent"
     cp LICENSE "$out/share/licenses/libevent/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-openssl --disable-samples --disable-debug-mode
-    make -j8
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

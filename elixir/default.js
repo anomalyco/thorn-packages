@@ -14,7 +14,7 @@ export default thorn.build({
   tools: [erlang, make, coreutils],
   env: { erlbin: erlang.path("bin") },
   script: `
-    make -j4
+    make
     make install PREFIX="$out"
     sed -i "s|^ERTS_BIN=$|ERTS_BIN='$erlbin/'|" "$out/lib/elixir/bin/elixir"
     OUT="$out" erl -noshell -eval 'filelib:fold_files(os:getenv("OUT"), ".*[.]beam$", true, fun(F, A) -> beam_lib:strip(F), A end, []), halt().'

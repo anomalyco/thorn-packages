@@ -16,13 +16,13 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     ./configure --prefix="$out" --disable-nls
-    make -j6
+    make
     make install
     mkdir -p "$out/share/licenses/flex"
     cp COPYING "$out/share/licenses/flex/"
   ` : `
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls
-    make -j6
+    make
     make DESTDIR="$out" install
     mv "$out/usr"/* "$out/"
     rmdir "$out/usr"

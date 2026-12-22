@@ -23,7 +23,7 @@ export default thorn.build({
     export LDFLAGS="-Wl,--disable-new-dtags,-rpath,$out/lib/runtime"
 
     ./configure --prefix="$out" --with-ssl --without-javac --without-wx --without-debugger --without-observer --without-et --without-megaco --without-odbc --without-jinterface --without-diameter --without-snmp --without-common_test
-    make -j4
+    make
     make install
     mkdir -p "$out/share/licenses/erlang"
     cp LICENSE.txt "$out/share/licenses/erlang/"

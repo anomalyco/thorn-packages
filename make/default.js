@@ -14,7 +14,7 @@ export default thorn.build({
   script: mac ? `
     ./configure --prefix=/usr/local --disable-dependency-tracking --disable-nls --without-guile
     sh build.sh
-    ./make -j4
+    ./make
     ./make DESTDIR="$out" install
     mv "$out/usr/local"/* "$out/"
     rm -r "$out/usr"
@@ -23,7 +23,7 @@ export default thorn.build({
   ` : `
     ./configure --prefix="$out" --disable-dependency-tracking --disable-nls --without-guile
     sh build.sh
-    ./make -j4
+    ./make
     ./make install
     mkdir -p "$out/share/licenses/make"
     cp COPYING "$out/share/licenses/make/"

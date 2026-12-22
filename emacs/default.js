@@ -12,13 +12,13 @@ export default thorn.build({
   },
   script: mac ? `
     ./configure --prefix="$out" --without-all --without-x --without-ns --without-native-compilation --without-compress-install --with-dumping=none
-    make -j8
+    make
     make install
     mkdir -p "$out/share/licenses/emacs"
     cp COPYING "$out/share/licenses/emacs/"
   ` : `
     ./configure --prefix="$out" --without-all --without-x --without-native-compilation --without-compress-install --with-dumping=none
-    make -j8
+    make
     make install
     mkdir -p "$out/lib"
     cp -L /usr/lib/x86_64-linux-gnu/libtinfo.so.6 "$out/lib/"

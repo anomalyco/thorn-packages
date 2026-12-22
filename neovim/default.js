@@ -32,9 +32,9 @@ for (const [key, dep] of Object.entries(manifest)) {
 const configure = `
     ${copyCommands.join("\n    ")}
     cmake -S cmake.deps -B .deps -G Ninja -DCMAKE_BUILD_TYPE=Release
-    cmake --build .deps -j6
+    cmake --build .deps
     DEPS_BUILD_DIR="$PWD/.deps" cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-    cmake --build build -j6
+    cmake --build build
     cmake --install build --prefix "$out"
     mkdir -p "$out/share/licenses/neovim"
     cp LICENSE.txt "$out/share/licenses/neovim/"
