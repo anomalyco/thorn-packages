@@ -5,12 +5,7 @@ const coreutils = thorn.import("coreutils")
 const make = thorn.import("make")
 const zlib = thorn.import("zlib")
 const libc = mac ? null : thorn.import("libc")
-// libcrypt lives in the libc seed; expose its runtime library separately so
-// the RPATH does not point at the seed's glibc directory.
-const libcrypt = mac ? null : thorn.compose({
-  "lib/libcrypt.so.1.1.0": libc.path("lib/x86_64-linux-gnu/libcrypt.so.1.1.0"),
-  "lib/libcrypt.so.1": libc.path("lib/x86_64-linux-gnu/libcrypt.so.1"),
-})
+const libcrypt = mac ? null : thorn.import("libcrypt")
 
 export default thorn.build({
   name: "perl",
@@ -19,7 +14,7 @@ export default thorn.build({
     url: `https://www.cpan.org/src/5.0/perl-${version}.tar.xz`,
   },
   requires: mac ? [] : [libcrypt, libc, zlib],
-  tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make, zlib],
+  tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make, libcrypt, zlib],
   sysroot: !mac,
   script: mac ? `
     sh Configure -des -Dprefix=/usr/local -Duserelocatableinc -Dcc=cc -Uuseshrplib -Dpager=/bin/cat -Dman1dir=/usr/local/share/man/man1 -Dman3dir=/usr/local/share/man/man3 -Dman1ext=1 -Dman3ext=3pm

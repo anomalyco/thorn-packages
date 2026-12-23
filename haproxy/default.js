@@ -8,12 +8,7 @@ const zlib = thorn.import("zlib")
 const lua = thorn.import("lua")
 const pcre2 = thorn.import("pcre2")
 const libc = mac ? null : thorn.import("libc")
-// libcrypt lives in the libc seed; expose its runtime library separately so
-// the RPATH does not point at the seed's glibc directory.
-const libcrypt = mac ? null : thorn.compose({
-  "lib/libcrypt.so.1.1.0": libc.path("lib/x86_64-linux-gnu/libcrypt.so.1.1.0"),
-  "lib/libcrypt.so.1": libc.path("lib/x86_64-linux-gnu/libcrypt.so.1"),
-})
+const libcrypt = mac ? null : thorn.import("libcrypt")
 
 const series = version.split(".").slice(0, 2).join(".")
 
@@ -24,7 +19,7 @@ export default thorn.build({
     url: `https://www.haproxy.org/download/${series}/src/haproxy-${version}.tar.gz`,
   },
   requires: mac ? [openssl, zlib, lua, pcre2] : [libcrypt, libc, openssl, zlib, lua, pcre2],
-  tools: mac ? [coreutils, make, openssl, zlib, lua, pcre2] : [thorn.import("gcc"), make, coreutils, openssl, zlib, lua, pcre2],
+  tools: mac ? [coreutils, make, openssl, zlib, lua, pcre2] : [thorn.import("gcc"), make, coreutils, libcrypt, openssl, zlib, lua, pcre2],
   sysroot: !mac,
   env: { lua: lua.path(), openssl: openssl.path(), pcre2: pcre2.path(), zlib: zlib.path() },
   script: mac ? `

@@ -1,0 +1,7 @@
+{
+  "description": "libxcrypt runtime library and development headers (pinned Debian system bootstrap)",
+  "homepage": "https://github.com/besser82/libxcrypt",
+  "build": "bootstrap",
+  "platforms": ["linux-amd64"],
+  "license": "LGPL-2.1-or-later"
+}
