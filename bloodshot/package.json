@@ -2,7 +2,7 @@
   "build": "source",
   "platforms": ["linux-amd64", "darwin-arm64"],
   "delegate": {
-    "0.1.0": "github.com/anomalyco/bloodshot@commit:d69d822446edf01d696e4cc8f5d2246d5dd2b27b"
+    "0.1.0": "github.com/anomalyco/bloodshot@commit:9822847c88bff882f20cf8e190c54ae232d1c1e9"
   },
   "description": "Deterministic GPU motion graphics and film studio CLI",
   "homepage": "https://github.com/anomalyco/bloodshot",
