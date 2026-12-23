@@ -2,7 +2,7 @@ const mac = thorn.platform === "darwin-arm64"
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the pinned bootstrap.
 const make = thorn.import("make")
 const coreutils = thorn.import("coreutils")
-const openssl = thorn.import("openssl")
+const openssl = thorn.import("openssl@3")
 const zlib = thorn.import("zlib")
 const pkgconf = thorn.import("pkgconf")
 
