@@ -8,7 +8,7 @@ const version = thorn.version
 export default thorn.build({
   name: "bun-bin",
   version,
-  requires: mac ? [] : [thorn.import("libc")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   source: mac ? {
     url: `https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip`,
   } : {

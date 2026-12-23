@@ -28,6 +28,7 @@ export default thorn.build({
   name: "fish",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust, cmake, ninja] : [rust, thorn.import("gcc"), thorn.import("coreutils"), cmake, ninja],
   env: { DEPS: deps.path(), FISH_BUILD_VERSION: version },
   script: `

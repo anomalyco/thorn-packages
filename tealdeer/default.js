@@ -20,6 +20,7 @@ export default thorn.build({
   name: "tealdeer",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust] : [rust, thorn.import("gcc"), thorn.import("coreutils")],
   env: { DEPS: deps.path() },
   script: `

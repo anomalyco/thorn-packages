@@ -21,6 +21,7 @@ export default thorn.build({
   name: "eza",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust] : [rust, thorn.import("gcc"), thorn.import("coreutils")],
   env: { DEPS: deps.path() },
   script: `

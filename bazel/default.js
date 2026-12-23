@@ -17,6 +17,7 @@ export default thorn.build({
     url: `https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip`,
     strip: 0,
   },
+  requires: [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: [java, gcc, unzip, zip, coreutils, perl, python],
   env: { JAVA_HOME: java.path() },
   script: `

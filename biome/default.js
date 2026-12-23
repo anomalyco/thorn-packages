@@ -27,6 +27,7 @@ export default thorn.build({
   name: "biome",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust, make] : [rust, thorn.import("gcc"), make, thorn.import("coreutils")],
   env: { BIOME_VERSION: version, DEPS: deps.path() },
   script: `

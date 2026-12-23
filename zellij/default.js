@@ -18,6 +18,7 @@ export default thorn.build({
   name: "zellij",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust, make] : [rust, thorn.import("gcc"), make, thorn.import("perl"), thorn.import("coreutils")],
   env: { DEPS: deps.path() },
   script: `

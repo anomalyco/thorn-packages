@@ -21,6 +21,7 @@ export default thorn.build({
   name: "atuin",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust] : [rust, thorn.import("gcc"), thorn.import("coreutils"), make, thorn.import("perl")],
   env: { DEPS: deps.path() },
   script: `

@@ -21,6 +21,7 @@ export default thorn.build({
   source: {
     url: `https://github.com/openjdk/jdk${major}u/archive/refs/tags/jdk-${version}-ga.tar.gz`,
   },
+  requires: [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: [bootjdk, gcc, make, coreutils, zip, unzip, perl, autoconf, file, gzip, tar, jdkDeps],
   env: { bootjdk: bootjdk.path() },
   script: `

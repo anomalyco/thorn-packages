@@ -17,6 +17,7 @@ export default thorn.build({
   name: "ripgrep",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust] : [thorn.import("gcc"), rust, thorn.import("coreutils")],
   env: { DEPS: deps.path() },
   script: `

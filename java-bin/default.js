@@ -14,6 +14,7 @@ export default thorn.build({
   source: {
     url: `https://github.com/adoptium/temurin${major}-binaries/releases/download/jdk-${release}%2B${build}/OpenJDK${major}U-jdk_x64_linux_hotspot_${dotted}_${build}.tar.gz`,
   },
+  requires: [thorn.import("libc"), thorn.import("cxxruntime")],
   script: `
     for dir in bin conf include jmods legal lib man release; do
       if [ -d "$dir" ]; then cp -R "$dir" "$out/"; fi

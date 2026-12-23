@@ -29,6 +29,7 @@ export default thorn.build({
   name: "ty",
   version,
   source,
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [rust] : [rust, thorn.import("gcc"), thorn.import("coreutils"), thorn.import("make")],
   env: { DEPS: deps.path() },
   script: `

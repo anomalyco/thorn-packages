@@ -7,7 +7,7 @@ const release = `https://github.com/anomalyco/blood/releases/download/v${version
 export default thorn.build({
   name: "blood-bin",
   version,
-  requires: mac ? [] : [thorn.import("libc")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   source: {
     url: `${release}/blood-${version}-${mac ? "macos-arm64" : "linux-x86_64"}.tar.gz`,
     checksums: `${release}/SHA256SUMS.txt`,
