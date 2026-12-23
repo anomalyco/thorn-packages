@@ -1,0 +1,7 @@
+{
+  "description": "Audio and video processing libraries and command-line tools",
+  "homepage": "https://ffmpeg.org/",
+  "build": "source",
+  "platforms": ["linux-amd64", "darwin-arm64"],
+  "license": "LGPL-2.1-or-later"
+}

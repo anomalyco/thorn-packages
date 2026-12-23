@@ -65,3 +65,9 @@ test("resolve Blood source versions from public Blood release archives", async t
   t.mock.method(globalThis, "fetch", async () => Response.json(["0.0.19", "0.0.20"].map(release)))
   assert.deepEqual(await resolve(), { versions: ["0.0.20", "0.0.19"] })
 })
+test("discover FFmpeg releases from the tarball index", async t => {
+  const { default: resolve } = await import("./ffmpeg/resolve.js")
+  const html = '<a href="ffmpeg-8.1.4.tar.xz">x</a><a href="ffmpeg-8.1.2.tar.xz">x</a><a href="ffmpeg-8.0.1.tar.xz">x</a><a href="ffmpeg-8.1.3.tar.xz.sha256">h</a><a href="ffmpeg-9.1.tar.xz">x</a>'
+  t.mock.method(globalThis, "fetch", async () => new Response(html))
+  assert.deepEqual(await resolve(), { versions: ["9.1", "8.1.4", "8.1.2", "8.0.1"] })
+})
