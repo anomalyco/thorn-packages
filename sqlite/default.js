@@ -14,7 +14,7 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix=/usr/local --disable-readline --disable-load-extension --soname=legacy
+    ./configure --prefix=/usr/local --disable-shared --enable-static --disable-readline --disable-load-extension --soname=legacy
     make
     stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/sqlite"

@@ -14,7 +14,7 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix=/usr/local --disable-openssl --disable-samples --disable-debug-mode
+    ./configure --prefix=/usr/local --disable-shared --enable-static --disable-openssl --disable-samples --disable-debug-mode
     make
     stage_install /usr/local make DESTDIR="$out" install
     if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi

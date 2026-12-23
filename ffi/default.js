@@ -12,7 +12,7 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix=/usr/local --disable-multi-os-directory --disable-docs
+    ./configure --prefix=/usr/local --disable-shared --enable-static --disable-multi-os-directory --disable-docs
     make
     stage_install /usr/local make DESTDIR="$out" install
     if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi

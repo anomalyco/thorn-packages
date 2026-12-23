@@ -22,8 +22,16 @@ Existing single-version or binary-unpack recipes (including most entries added i
   - Pin Debian archives via `snapshot.debian.org/archive/debian/<timestamp>/pool/...` — never `deb.debian.org`, which drops superseded builds.
 - **Source recipes build on every supported platform.** Declare the supported platforms in `package.json` with `"platforms"` (for example `["linux-amd64", "darwin-arm64"]`); omit it for platform-independent packages. Use `thorn.platform` for per-platform differences, document any concrete reason a package can only build on fewer platforms, and put platform-specific imports in conditionals so they are only evaluated on the platforms that use them.
 - **Software that can't be built from source** (closed source, or blocked by a missing Thorn feature) doesn't belong under a bare name. Leave it out, or build the missing support in Thorn first, and write down the blocker.
-- **Temporary exception: `libc` and `cxxruntime`** are the Debian-built platform base every Linux build links against (glibc, loader, Linux headers, libstdc++, libgcc). They stay as they are until `gcc` builds from source; then they come from source too, with the Debian copies as `-bootstrap` seeds.
+- **Temporary exception: `libc`, `libcrypt`, and `cxxruntime`** are the Debian-built platform base every Linux build links against (glibc, loader, Linux headers, libxcrypt, libstdc++, libgcc). They stay as they are until `gcc` builds from source; then they come from source too, with the Debian copies as `-bootstrap` seeds.
 - **Never silently fall back** from a failing source build to a prebuilt binary.
+
+---
+
+## Linking
+
+- Packages must never depend on host userland libraries. On Linux, every `DT_NEEDED` entry beyond the host loader and glibc must be provided by a package in `requires`, which Thorn wires into the store RPATH; declare `libcrypt` and other libraries explicitly instead of copying them out of the `libc` seed or relying on host `/usr/lib`.
+- On macOS, library packages build static-only by default (`--disable-shared --enable-static`, `--static`, or the equivalent) so they never bake an `LC_ID_DYLIB` such as `/usr/local/lib/lib*.dylib` into consumers. Use an intra-package `@loader_path` reference only when a shared library is genuinely required.
+- The strict post-build audit rejects any `DT_NEEDED` or `LC_LOAD_DYLIB` that resolves outside the package's `requires` closure (or its own `$ORIGIN` / `@loader_path` closure).
 
 ---
 

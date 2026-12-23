@@ -17,8 +17,8 @@ export default thorn.build({
   env: mac ? { ncurses: ncurses.path() } : {},
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1
-    CFLAGS="-I$ncurses/include" LDFLAGS="-L$ncurses/lib" ./configure --prefix=/usr/local --with-curses --enable-shared
-    make SHLIB_LIBS="-lncursesw"
+    CFLAGS="-I$ncurses/include" LDFLAGS="-L$ncurses/lib" ./configure --prefix=/usr/local --with-curses --disable-shared --enable-static
+    make
     stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/readline"
     cp COPYING "$out/share/licenses/readline/"

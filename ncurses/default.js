@@ -15,7 +15,7 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     export CFLAGS="-O2 -fPIC"
-    ./configure --prefix=/usr/local --with-shared --with-normal --without-debug --without-ada --without-cxx --without-cxx-binding --without-manpages --enable-pc-files --enable-overwrite --enable-widec
+    ./configure --prefix=/usr/local --without-shared --with-normal --without-debug --without-ada --without-cxx --without-cxx-binding --without-manpages --enable-pc-files --enable-overwrite --enable-widec
     make
     stage_install /usr/local make DESTDIR="$out" install
     if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi

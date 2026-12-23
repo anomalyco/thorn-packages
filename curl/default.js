@@ -18,7 +18,7 @@ export default thorn.build({
   sysroot: !mac,
   env: mac ? { openssl: openssl.path(), zlib: zlib.path(), zstd: zstd.path() } : {},
   script: mac ? `
-    CPPFLAGS="-I$openssl/include -I$zlib/include -I$zstd/include" LDFLAGS="-L$openssl/lib -L$zlib/lib -L$zstd/lib" ./configure --prefix=/usr/local --with-openssl="$openssl" --with-zlib="$zlib" --with-zstd="$zstd" --without-libpsl --without-libidn2 --without-brotli --without-nghttp2 --without-libssh2 --without-rtmp --without-gssapi --without-ldap --without-librtmp --disable-ldap --disable-ldaps --disable-manual --disable-docs
+    CPPFLAGS="-I$openssl/include -I$zlib/include -I$zstd/include" LDFLAGS="-L$openssl/lib -L$zlib/lib -L$zstd/lib" ./configure --prefix=/usr/local --disable-shared --enable-static --with-openssl="$openssl" --with-zlib="$zlib" --with-zstd="$zstd" --without-libpsl --without-libidn2 --without-brotli --without-nghttp2 --without-libssh2 --without-rtmp --without-gssapi --without-ldap --without-librtmp --disable-ldap --disable-ldaps --disable-manual --disable-docs
     make
     stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/curl"

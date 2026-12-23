@@ -13,8 +13,8 @@ export default thorn.build({
   tools: mac ? [make] : [thorn.import("gcc"), coreutils, make],
   sysroot: !mac,
   script: mac ? `
-    make -C lib
-    stage_install /usr/local make -C lib DESTDIR="$out" install PREFIX=/usr/local
+    make -C lib libzstd.a
+    stage_install /usr/local make -C lib DESTDIR="$out" install-pc install-static install-includes PREFIX=/usr/local
     mkdir -p "$out/share/licenses/zstd"
     cp LICENSE COPYING "$out/share/licenses/zstd/"
   ` : `
