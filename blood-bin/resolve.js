@@ -1,24 +1,16 @@
-import { execFileSync } from "node:child_process"
-
-const repo = "anomalyco/blood-private"
+const repo = "anomalyco/blood"
 const cmp = (a, b) => {
   const x = a.split(".").map(Number)
   const y = b.split(".").map(Number)
   return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
 }
 
-// The repository is private: use GITHUB_TOKEN, or the maintainer's gh login.
-function token() {
-  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN
-  try {
-    return execFileSync("gh", ["auth", "token", "--hostname", "github.com"], { encoding: "utf8" }).trim()
-  } catch {
-    throw new Error(`${repo} releases need GITHUB_TOKEN or gh auth login`)
-  }
-}
-
 export default async function resolve() {
-  const headers = { Accept: "application/vnd.github+json", "User-Agent": "thorn-packages", Authorization: `Bearer ${token()}` }
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "thorn-packages",
+    ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+  }
   const versions = []
   for (let page = 1; page <= 10; page++) {
     const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`, { headers })

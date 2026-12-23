@@ -1,16 +1,14 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
-// Blood compiles itself. Each release's own build uses the previous release as its seed
-// (.github/release/seed.json at the tag), so import that upstream archive.
-const seed = thorn.import("blood-bin@{major}.{minor}.{patch-1}")
+// Blood compiles itself. Seed from the matching public release binary.
+const seed = thorn.import("blood-bin@{version}")
 
-// The tagged source needs private GitHub access: THORN_GITHUB_REPO=anomalyco/blood-private and gh.
 // On darwin-arm64 the seed needs Apple's clang inside the build sandbox, which needs
 // a Thorn whose Casket grants the Command Line Tools.
 export default thorn.build({
   name: "blood",
   version,
-  source: { url: `https://github.com/anomalyco/blood-private/archive/refs/tags/v${version}.tar.gz` },
+  source: { url: `https://github.com/anomalyco/blood/archive/refs/tags/v${version}.tar.gz` },
   requires: mac ? [] : [thorn.import("libc")],
   tools: mac ? [seed] : [seed, thorn.import("clang-bootstrap"), thorn.import("coreutils")],
   script: `

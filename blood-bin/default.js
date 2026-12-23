@@ -1,9 +1,8 @@
 const version = thorn.version
 const mac = thorn.platform === "darwin-arm64"
 
-// Upstream's release archive, used only as the seed that blood compiles itself with.
-// Release assets need private GitHub access: THORN_GITHUB_REPO=anomalyco/blood-private and gh.
-const release = `https://github.com/anomalyco/blood-private/releases/download/v${version}`
+// Upstream's release archive, also used as the seed that blood compiles itself with.
+const release = `https://github.com/anomalyco/blood/releases/download/v${version}`
 
 export default thorn.build({
   name: "blood-bin",

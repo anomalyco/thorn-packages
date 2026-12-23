@@ -40,31 +40,28 @@ test("discover HAProxy releases from the download index", async t => {
 test("discover Blood releases that ship both archives and checksums", async t => {
   const { default: resolve } = await import("./blood-bin/resolve.js")
   const token = process.env.GITHUB_TOKEN
-  process.env.GITHUB_TOKEN = "test"
+  delete process.env.GITHUB_TOKEN
   t.after(() => { if (token === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = token })
   const assets = v => [`blood-${v}-linux-x86_64.tar.gz`, `blood-${v}-macos-arm64.tar.gz`, "SHA256SUMS.txt"].map(name => ({ name }))
   let auth
   t.mock.method(globalThis, "fetch", async (url, init) => {
     auth = init.headers.Authorization
     return Response.json([
-      { tag_name: "v0.0.10", assets: assets("0.0.10") },
-      { tag_name: "v0.0.9", assets: assets("0.0.9").slice(1) },
-      { tag_name: "v0.0.8", draft: true, assets: assets("0.0.8") },
+      { tag_name: "v0.0.19", assets: assets("0.0.19") },
+      { tag_name: "v0.0.18", assets: assets("0.0.18").slice(1) },
+      { tag_name: "v0.0.17", draft: true, assets: assets("0.0.17") },
       { tag_name: "v0.0.2", prerelease: true, assets: assets("0.0.2") },
       { tag_name: "s54", assets: [] },
-      { tag_name: "v0.0.7", assets: assets("0.0.7") },
+      { tag_name: "v0.0.20", assets: assets("0.0.20") },
     ])
   })
-  assert.deepEqual(await resolve(), { versions: ["0.0.10", "0.0.7"] })
-  assert.equal(auth, "Bearer test")
+  assert.deepEqual(await resolve(), { versions: ["0.0.20", "0.0.19"] })
+  assert.equal(auth, undefined)
 })
 
-test("build Blood only where the previous patch release can seed it", async t => {
+test("resolve Blood source versions from public Blood release archives", async t => {
   const { default: resolve } = await import("./blood/resolve.js")
-  const token = process.env.GITHUB_TOKEN
-  process.env.GITHUB_TOKEN = "test"
-  t.after(() => { if (token === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = token })
   const release = v => ({ tag_name: `v${v}`, assets: [`blood-${v}-linux-x86_64.tar.gz`, `blood-${v}-macos-arm64.tar.gz`, "SHA256SUMS.txt"].map(name => ({ name })) })
-  t.mock.method(globalThis, "fetch", async () => Response.json(["0.0.10", "0.0.9", "0.0.7", "0.0.4", "0.0.3"].map(release)))
-  assert.deepEqual(await resolve(), { versions: ["0.0.10", "0.0.4"] })
+  t.mock.method(globalThis, "fetch", async () => Response.json(["0.0.19", "0.0.20"].map(release)))
+  assert.deepEqual(await resolve(), { versions: ["0.0.20", "0.0.19"] })
 })
