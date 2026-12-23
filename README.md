@@ -81,13 +81,3 @@ The command only edits the checkout. It doesn't grant repository access, run ups
 ## Bootstraps and binaries
 
 Every package builds from source. Prebuilt packages exist only as seeds: `NAME-bin` is upstream's own release of `NAME` that the source recipe compiles itself with (`go-bin`, `rust-bin`, `java-bin`), and `NAME-bootstrap` is a special-purpose seed such as a Debian-assembled compiler. The consumer picks the seed version in its import, for example `thorn.import("rust-bin@{major}.{minor-1}")`. Every archive in a bootstrap pins its SHA-256, and Debian archives come from `snapshot.debian.org`, which never deletes superseded builds. `thorn.unpack()` installs archives without running their scripts. With `sysroot: true`, an unpacked or source-built library is merged under the sandbox's `/usr` when used as a build tool.
-
-## Cache hints
-
-`cache.json` maps build IDs to canonical output digests, including build tools, so Thorn can look up a signed program before installing its compiler. Update it from reviewed public pack indexes after publication, and keep older entries for locked recipes. It contains no URLs or executable code.
-
-```sh
-jq -s '.[0] + (.[1].records | map({key: .id, value: .digest}) | from_entries)' \
-  cache.json /path/to/reviewed-index.json | jq -S . > cache.json.new &&
-  mv cache.json.new cache.json
-```
