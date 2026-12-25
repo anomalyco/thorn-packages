@@ -21,6 +21,7 @@ export default thorn.build({
     mkdir -p "$out/share/licenses/liblzma"
     cp COPYING "$out/share/licenses/liblzma/"
   ` : `
+    export LDFLAGS="-Wl,-rpath,'\\$\\$ORIGIN/../lib/x86_64-linux-gnu'"
     export FORCE_UNSAFE_CONFIGURE=1
     ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls --disable-doc --disable-scripts
     make
