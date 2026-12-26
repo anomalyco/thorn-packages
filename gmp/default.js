@@ -14,9 +14,10 @@ export default thorn.build({
   tools: mac ? [coreutils, make] : [thorn.import("gcc-bootstrap@20261215T082954Z"), coreutils, make, thorn.import("m4")],
   sysroot: !mac,
   script: mac ? `
-    ./configure --prefix="$out" --disable-assembly
+    ./configure --prefix=/usr/local --disable-shared --enable-static --disable-assembly
     make
-    make install
+    stage_install /usr/local make DESTDIR="$out" install
+    if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi
     mkdir -p "$out/share/licenses/gmp"
     cp COPYING COPYING.LESSERv3 "$out/share/licenses/gmp/"
   ` : `

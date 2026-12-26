@@ -19,9 +19,10 @@ export default thorn.build({
   script: mac ? `
     export CPATH="$gmp/include"
     export LDFLAGS="-L$gmp/lib"
-    ./configure --prefix="$out" --with-gmp="$gmp"
+    ./configure --prefix=/usr/local --disable-shared --enable-static --with-gmp="$gmp"
     make
-    make install
+    stage_install /usr/local make DESTDIR="$out" install
+    if [ -d "$out/lib/pkgconfig" ]; then sed -i '' 's|^prefix=.*|prefix=\${pcfiledir}/../..|' "$out"/lib/pkgconfig/*.pc; fi
     mkdir -p "$out/share/licenses/mpfr"
     cp COPYING COPYING.LESSER "$out/share/licenses/mpfr/"
   ` : `
