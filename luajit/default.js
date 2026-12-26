@@ -12,6 +12,7 @@ export default thorn.build({
   source: {
     url: `https://codeload.github.com/LuaJIT/LuaJIT/tar.gz/${version}`,
   },
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("cxxruntime")],
   tools: mac ? [make] : [thorn.import("gcc"), make, thorn.import("coreutils")],
   script: `
     make PREFIX=${prefix}

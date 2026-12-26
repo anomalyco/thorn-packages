@@ -11,10 +11,10 @@ export default thorn.build({
   },
   tools: mac ? [coreutils, make] : [thorn.import("gcc"), make, coreutils],
   script: `
-    make MALLOC=libc BUILD_TLS=no OPTIMIZATION=-O2
+    make -C src MALLOC=libc BUILD_TLS=no OPTIMIZATION=-O2
     mkdir -p "$out/bin"
     install -m755 src/redis-server src/redis-cli src/redis-benchmark "$out/bin/"
     mkdir -p "$out/share/licenses/redis"
-    cp COPYING "$out/share/licenses/redis/"
+    cp LICENSE.txt "$out/share/licenses/redis/" 2>/dev/null || cp COPYING "$out/share/licenses/redis/"
   `,
 })
