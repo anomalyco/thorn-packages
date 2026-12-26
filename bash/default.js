@@ -8,7 +8,7 @@ const make = thorn.import("make")
 export default thorn.build({
   name: "bash",
   requires: mac ? [] : [thorn.import("libc")],
-  tools: mac ? [make] : [thorn.import("coreutils"), make],
+  tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   version,
   source: {
     url: `https://mirror.csclub.uwaterloo.ca/gnu/bash/bash-${version}.tar.gz`,

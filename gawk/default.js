@@ -7,7 +7,7 @@ const make = thorn.import("make")
 // On macOS Thorn's runtime provides Apple's toolchain; Linux uses the source-built gcc.
 export default thorn.build({
   name: "gawk",
-  requires: mac ? [] : [thorn.import("libc")],
+  requires: mac ? [] : [thorn.import("libc"), thorn.import("mpfr"), thorn.import("gmp")],
   tools: mac ? [make] : [thorn.import("gcc"), thorn.import("coreutils"), make],
   version,
   source: {
