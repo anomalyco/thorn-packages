@@ -15,14 +15,14 @@ export default thorn.build({
   sysroot: !mac,
   script: mac ? `
     export FORCE_UNSAFE_CONFIGURE=1
-    ./configure --prefix=/usr/local --disable-nls --disable-doc --disable-scripts
+    ./configure --prefix=/usr/local --disable-nls --disable-doc --disable-scripts --disable-xz --disable-xzdec --disable-lzmadec --disable-lzmainfo
     make
     stage_install /usr/local make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/liblzma"
     cp COPYING "$out/share/licenses/liblzma/"
   ` : `
     export FORCE_UNSAFE_CONFIGURE=1
-    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls --disable-doc --disable-scripts
+    ./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu --disable-nls --disable-doc --disable-scripts --disable-xz --disable-xzdec --disable-lzmadec --disable-lzmainfo
     make
     stage_install /usr make DESTDIR="$out" install
     mkdir -p "$out/share/licenses/liblzma"
