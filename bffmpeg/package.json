@@ -1,0 +1,7 @@
+{
+  "description": "Pure-Blood zero-FFI media CLI for WAV/PCM, ISO BMFF/MP4, and image filters",
+  "homepage": "https://github.com/ChargingTrex/bffmpeg",
+  "build": "source",
+  "platforms": ["linux-amd64", "darwin-arm64"],
+  "license": "MIT"
+}

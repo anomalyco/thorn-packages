@@ -1,0 +1,7 @@
+{
+  "description": "Pure-Blood RFC 1952 gzip and RFC 1951 DEFLATE/INFLATE CLI",
+  "homepage": "https://github.com/ChargingTrex/bgzip",
+  "build": "source",
+  "platforms": ["linux-amd64", "darwin-arm64"],
+  "license": "MIT"
+}
