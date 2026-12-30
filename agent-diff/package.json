@@ -1,0 +1,10 @@
+{
+  "description": "Fast pure-Blood structural and line diff checker, error spotter, root-cause tracer, and Git worktree conflict detector for coding agents",
+  "homepage": "https://github.com/ChargingTrex/agent-diff",
+  "build": "source",
+  "platforms": ["linux-amd64", "darwin-arm64"],
+  "license": "MIT",
+  "delegate": {
+    "*": "github.com/ChargingTrex/agent-diff@tag:v{version}"
+  }
+}
