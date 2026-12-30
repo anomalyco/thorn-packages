@@ -1,0 +1,7 @@
+{
+  "description": "Pure-Blood Docusaurus-style MDX docs engine with opt-in Kanban, Chat Boards, blind-round Agent Council, memory, and 5S/TPS add-ons",
+  "homepage": "https://github.com/ChargingTrex/marrow",
+  "build": "source",
+  "platforms": ["linux-amd64", "darwin-arm64"],
+  "license": "MIT"
+}
