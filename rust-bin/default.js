@@ -18,7 +18,11 @@ export default thorn.build({
     for component in cargo rustc ${std}; do
       cp -a "$component/." "$out/"
     done
-    ${mac ? "" : `# Upstream librustc_driver and libLLVM are BOLT-optimized with a trailing R E
+    ${mac ? `# Upstream's rust-objcopy searches @loader_path/../lib for libLLVM.dylib,
+    # which rustc ships only in $out/lib. Releases without that file need no link.
+    if [ -f "$out/lib/libLLVM.dylib" ]; then
+      ln -s ../../../libLLVM.dylib "$out/lib/rustlib/${triple}/lib/libLLVM.dylib"
+    fi` : `# Upstream librustc_driver and libLLVM are BOLT-optimized with a trailing R E
     # PT_LOAD segment; Thorn's ELF RPATH rewriter relocates PT_DYNAMIC into that
     # non-writable segment when appending store paths, causing ld.so to SIGSEGV.
     # Bundle libgcc_s.so.1 and libz.so.1 from requires into $out/lib so their
