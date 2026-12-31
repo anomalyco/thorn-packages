@@ -22,6 +22,7 @@ export default thorn.build({
     mkdir -p "$out/share/licenses/ncurses"
     cp COPYING "$out/share/licenses/ncurses/"
   ` : `
+    export LD_RUN_PATH='$ORIGIN:$ORIGIN/../lib/x86_64-linux-gnu'
     export CFLAGS="-O2 -fPIC"
     cp -a . "$TMPDIR/nc-normal"
     cp -a . "$TMPDIR/nc-wide"
