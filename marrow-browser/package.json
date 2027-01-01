@@ -1,0 +1,7 @@
+{
+  "description": "Marrow headless browser and daemon for AI agents",
+  "homepage": "https://github.com/New1Direction/marrow",
+  "license": "Apache-2.0",
+  "build": "source",
+  "platforms": ["linux-amd64", "darwin-arm64"]
+}
